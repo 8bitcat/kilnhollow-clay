@@ -1,0 +1,7 @@
+* text=auto
+*.sh text eol=lf
+ios-linux/** text eol=lf
+*.png binary
+*.jpg binary
+*.m4a binary
+*.zip binary
