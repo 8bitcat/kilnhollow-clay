@@ -1,9 +1,9 @@
 {
-  "name": "cafe-tycoon",
+  "name": "kilnhollow-clay",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Cafe Tycoon (io.eightbitcat.cafetycoon)",
+  "description": "Kilnhollow (io.eightbitcat.kilnclay)",
   "scripts": {
     "serve": "node tools/serve.mjs",
     "shots": "node tools/shot.mjs",

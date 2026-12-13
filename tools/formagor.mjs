@@ -1,4 +1,4 @@
-// Cafe Tycoon: kollar App ID:t och slår på push via App Store Connect API (kopia av Earn Your Times formagor.mjs).
+// Kilnhollow: kollar App ID:t och slår på push via App Store Connect API (kopia av Earn Your Times formagor.mjs).
 //   node tools/formagor.mjs
 import fs from 'fs';
 import crypto from 'crypto';
@@ -11,7 +11,7 @@ async function asc(method, p, body) {
   const t = await r.text(); if (!r.ok) throw new Error(`${method} ${p} → ${r.status}: ${t.slice(0, 3000)}`); return t ? JSON.parse(t) : null;
 }
 const APPAR = [
-  { id: 'io.eightbitcat.cafetycoon', namn: 'Cafe Tycoon', formagor: ['PUSH_NOTIFICATIONS'] },
+  { id: 'io.eightbitcat.kilnclay', namn: 'Kilnhollow', formagor: ['PUSH_NOTIFICATIONS'] },
 ];
 const _GAMLA = [
   { id: 'io.eightbitcat.earnyourtime', namn: 'Earn Your Time', formagor: ['PUSH_NOTIFICATIONS', 'FAMILY_CONTROLS'] },
@@ -29,5 +29,5 @@ for (const a of APPAR) {
   }
   console.log('  förmågor nu:', (await asc('GET', `/v1/bundleIds/${bid.id}/bundleIdCapabilities`)).data.map((x) => x.attributes.capabilityType).join(', '));
 }
-const app = (await asc('GET', `/v1/apps?filter[bundleId]=io.eightbitcat.cafetycoon`)).data[0];
+const app = (await asc('GET', `/v1/apps?filter[bundleId]=io.eightbitcat.kilnclay`)).data[0];
 console.log('appen i ASC:', app ? `${app.id} ${app.attributes.name} (${app.attributes.primaryLocale})` : 'SAKNAS');

@@ -1,5 +1,5 @@
 // Spelpaketet till iPhone-appen (självuppdatering): bygger app/www (build.mjs) och packar
-// app-paket/cafetycoon-<version>.zip i repots rot. Den filen checkas in och publiceras på GitHub Pages bredvid spelet,
+// app-paket/kilnclay-<version>.zip i repots rot. Den filen checkas in och publiceras på GitHub Pages bredvid spelet,
 // och version.json får paketets sökväg och sha256 (som @capgo/capacitor-updater kräver). Appen
 // (js/appupdate.js) ser versionen i version.json, hämtar paketet i bakgrunden och byter vid nästa start – inget
 // nytt App Store-bygge behövs. Bara det senaste och det förra paketet ligger kvar (en telefon som håller på att
@@ -56,10 +56,10 @@ if (!vfil.includes(`VERSION = '${V}'`)) throw new Error(`js/config.js i paketet 
 
 const MAPP = path.join(ROOT, 'app-paket');
 fs.mkdirSync(MAPP, { recursive: true });
-const namn = `cafetycoon-${V}.zip`, buf = zip(files);
+const namn = `kilnclay-${V}.zip`, buf = zip(files);
 fs.writeFileSync(path.join(MAPP, namn), buf);
 // städa: behåll det här och det senast skrivna före det
-const gamla = fs.readdirSync(MAPP).filter((f) => /^cafetycoon-.*\.zip$/.test(f) && f !== namn)
+const gamla = fs.readdirSync(MAPP).filter((f) => /^kilnclay-.*\.zip$/.test(f) && f !== namn)
   .map((f) => ({ f, t: fs.statSync(path.join(MAPP, f)).mtimeMs })).sort((a, b) => b.t - a.t);
 for (const { f } of gamla.slice(1)) fs.rmSync(path.join(MAPP, f));
 const sha256 = crypto.createHash('sha256').update(buf).digest('hex');

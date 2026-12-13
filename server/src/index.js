@@ -1,6 +1,6 @@
-// Cafe Tycoon – servern (Cloudflare Worker + en SQLite-Durable Object + en cron, gratisnivån).
+// Kilnhollow – servern (Cloudflare Worker + en SQLite-Durable Object + en cron, gratisnivån).
 // Den gör en sak: kommer-tillbaka-push. Spelet (js/notify.js) skickar telefonens pushkod hit vid start och varje
-// gång appen kommer fram. Har en telefon inte hörts av på 6 dagar skickas «Gästerna saknar ditt kaffe» – högst
+// gång appen kommer fram. Har en telefon inte hörts av på 6 dagar skickas «Byborna saknar dina krukor» – högst
 // var 4:e dag, bara 17–19 i telefonens egen tid (aldrig 21–08), och inget alls efter 3 veckor. Inget konto, inget
 // namn: bara pushkoden, språket, tidszonen och när appen senast öppnades.
 //
@@ -21,8 +21,8 @@ const H = 3600e3, DAG = 24 * H;
 const TYST = 6 * DAG, MELLAN = 4 * DAG, SLUTA = 21 * DAG;
 
 const TEXT = {
-  sv: 'Gästerna saknar ditt kaffe. Öppna kaféet en dag till! ☕',
-  en: 'The guests miss your coffee. Open the café for another day! ☕',
+  sv: 'Byborna saknar dina krukor. Drejskivan står redo i Kilnhollow! 🏺',
+  en: 'The villagers miss your pots. The wheel is ready in Kilnhollow! 🏺',
 };
 // telefonens lokala timme: tz = Date.getTimezoneOffset() (minuter, UTC − lokal)
 const lokalTimme = (nu, tz) => new Date(nu - (tz || 0) * 60000).getUTCHours();
@@ -50,7 +50,7 @@ async function skickaPush(env, token, body) {
       authorization: `bearer ${await apnsJwt(env)}`, 'apns-topic': env.TOPIC, 'apns-push-type': 'alert', 'apns-priority': '5',
       'apns-expiration': String(Math.floor(Date.now() / 1000) + 6 * 3600), 'apns-collapse-id': 'tillbaka', 'content-type': 'application/json',
     },
-    body: JSON.stringify({ aps: { alert: { title: 'Cafe Tycoon', body }, sound: 'default' }, typ: 'tillbaka' }),
+    body: JSON.stringify({ aps: { alert: { title: 'Kilnhollow', body }, sound: 'default' }, typ: 'tillbaka' }),
   });
   if (r.status === 200) return { status: 200 };
   const f = await r.json().catch(() => ({}));
@@ -73,7 +73,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
-    if (req.method === 'GET' && url.pathname === '/') return svar({ ok: true, tjanst: 'Cafe Tycoon', koder: await hubOf(env).antal() });
+    if (req.method === 'GET' && url.pathname === '/') return svar({ ok: true, tjanst: 'Kilnhollow', koder: await hubOf(env).antal() });
     if (req.method !== 'POST') return svar({ ok: false, fel: 'bara POST' }, 405);
     let d;
     try { d = await req.json(); } catch { return svar({ ok: false, fel: 'trasig JSON' }, 400); }

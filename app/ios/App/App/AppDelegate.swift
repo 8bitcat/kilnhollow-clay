@@ -34,7 +34,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
     // Pushnotiser: telefonens pushkod går vidare till @capacitor/push-notifications, som ger den till spelet
-    // (händelsen "registration") – spelet skickar den sedan till cafetycoon.8bitcat.io (js/notify.js).
+    // (händelsen "registration") – spelet skickar den sedan till kilnclay.8bitcat.io (js/notify.js).
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         NotificationCenter.default.post(name: .capacitorDidRegisterForRemoteNotifications, object: deviceToken)
     }

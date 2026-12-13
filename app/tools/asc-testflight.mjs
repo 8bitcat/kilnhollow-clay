@@ -1,10 +1,10 @@
 // TestFlight utan klick: en intern testgrupp "Intern" med tillgång till alla byggen, och kontoinnehavaren (Carl)
 // som testare. Interna testare får nya byggen direkt, utan Apples betagranskning.
-//   node app/tools/asc-testflight.mjs [--bundle io.eightbitcat.cafetycoon]
+//   node app/tools/asc-testflight.mjs [--bundle io.eightbitcat.kilnclay]
 import fs from 'fs';
 import crypto from 'crypto';
 const args = process.argv.slice(2);
-const BUNDLE = args.includes('--bundle') ? args[args.indexOf('--bundle') + 1] : 'io.eightbitcat.cafetycoon';
+const BUNDLE = args.includes('--bundle') ? args[args.indexOf('--bundle') + 1] : 'io.eightbitcat.kilnclay';
 const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53';
 const p8 = fs.readFileSync('C:/Users/palss/Downloads/AuthKey_94H7H2CY53.p8', 'utf8');
 const b64 = (o) => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
@@ -37,7 +37,7 @@ for (const u of users) {
 const byggen = (await asc('GET', `/v1/builds?filter[app]=${app.id}&sort=-uploadedDate&limit=3`)).data;
 for (const b of byggen) console.log(`bygge ${b.attributes.version}: ${b.attributes.processingState}, export compliance: ${b.attributes.usesNonExemptEncryption === false ? 'klar (ingen kryptering)' : String(b.attributes.usesNonExemptEncryption)}`);
 // Inbjudan (Carl 13 dec: «jag har inte fått någon inbjudan … så att jag alltid får en inbjudan»). Att stå i gruppen räcker
-// inte: Cafe Tycoon stod som INVITED och mejlet kom aldrig fram. Senaste bygget ska vara IN_BETA_TESTING, och varje testare
+// inte: Kilnhollow stod som INVITED och mejlet kom aldrig fram. Senaste bygget ska vara IN_BETA_TESTING, och varje testare
 // som inte är ACCEPTED/INSTALLED får inbjudan skickad igen (betaTesterInvitations). Kör efter varje nytt bygge.
 const senaste = byggen[0];
 if (senaste) {

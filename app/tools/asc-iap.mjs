@@ -1,6 +1,6 @@
-// Cafe Tycoons köp i App Store Connect via App Store Connect API (nyckeln "Codemagic", App Manager) – kopierad från
+// Kilnhollows köp i App Store Connect via App Store Connect API (nyckeln "Codemagic", App Manager) – kopierad från
 // santa-surfer/app/tools/asc-iap.mjs. Priser i USD med USA som basland (Apple räknar om övriga länder), närmaste nivå
-// till kronpriserna i docs/SPELIDE.md §6. Alla länder utom Kina. Spelets sida: js/kop.js (PRODUCTS) + js/shop.js.
+// enligt KONCEPT.md. Alla länder utom Kina. Spelets sida: js/kop.js (PRODUCTS) + js/shop.js.
 // Nyckelfilen läses bara här för att signera anropen – den skrivs aldrig ut. Verktyget skickar aldrig in något
 // (köpen följer med 1.0 i samma reviewSubmission: node app/tools/asc-app.mjs skicka).
 //   node app/tools/asc-iap.mjs lista            vad som finns: produkter, språk, pris, länder, bild
@@ -14,10 +14,10 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const HAR = path.dirname(fileURLToPath(import.meta.url)), STORE = path.join(HAR, '..', 'store');
-const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = '6846571385';   // Cafe Tycoon
+const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = '6846880461';   // Kilnhollow
 const KEYFILE = 'C:/Users/palss/Downloads/AuthKey_94H7H2CY53.p8';
 const BILD = path.join(STORE, 'iap', 'granskning.jpg');   // butiken i spelet, iPhone 2208×1242 (tools/iap-bild.mjs)
-const REVIEW = 'Open the shop with SHOP on the start screen, or the bag button at the top right during the game. Everything: Starter Pack + Gourmet Syrup + More Menu Slots in one purchase. Starter Pack: 1,500 kr in-game cash + a golden cup that stands on the counter (cosmetic). Gourmet Syrup: gingerbread syrup in the drink designer and at the wholesaler (from the Corner Cafe). More Menu Slots: +2 drinks on the menu in every cafe. Cash bags add in-game cash (kr) to the current game. Non-consumables can be restored with RESTORE PURCHASES at the bottom of the shop. Everything in the game can also be reached without buying. No account needed.';
+const REVIEW = 'Open the shop with SHOP on the start screen, or the bag button at the top right during the game. All three are one-time (non-consumable) purchases and can be restored with RESTORE PURCHASES at the bottom of the shop. Master\'s Key Ring: unlocks every shape, every glaze and all five workshop stages at once, a fast kiln, an extra kiln slot, double coins forever, plus 50 clay (includes Potter\'s Start and Raku Kiln). Potter\'s Start: 50 clay, the celadon glaze and an extra kiln slot. Raku Kiln: the kiln fires twice as fast forever, and the raku glaze. Everything can also be unlocked by playing. No account needed.';
 const key = fs.readFileSync(KEYFILE, 'utf8');
 const b64 = (o) => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
 function jwt() {
@@ -40,23 +40,15 @@ async function call(method, p, body) {
 async function alla(p) { const out = []; let next = p; while (next) { const j = await call('GET', next); out.push(...(j.data || [])); next = j.links?.next || null; } return out; }
 const tyst404 = (pr) => pr.catch((e) => { if (e.status === 404) return null; throw e; });
 
-// ---------- köpen (1.0, val B 2026-12-13; innehållet som i js/kop.js PRODUCTS). Namn ≤ 30, beskrivning ≤ 45 tecken. ----------
-const PFX = 'io.eightbitcat.cafetycoon.';
+// ---------- köpen (1.0, 2026-12-13; innehållet som i js/kop.js PRODUCTS och KONCEPT.md). Namn ≤ 30, beskrivning ≤ 45 tecken. ----------
+const PFX = 'io.eightbitcat.kilnclay.';
 const PRODUKTER = [
-  { sku: PFX + 'allt', typ: 'NON_CONSUMABLE', usd: 3.99, loc: {
-    'en-US': ['Everything', 'Starter Pack, gourmet syrup, +2 menu slots'], sv: ['Allt', 'Startpaketet, gourmetsirap, +2 menyplatser'] } },
-  { sku: PFX + 'starter', typ: 'NON_CONSUMABLE', usd: 1.99, loc: {
-    'en-US': ['Starter Pack', '1,500 kr cash and a golden cup'], sv: ['Startpaketet', '1 500 kr i kassan och en guldkopp'] } },
-  { sku: PFX + 'gourmet', typ: 'NON_CONSUMABLE', usd: 1.99, loc: {
-    'en-US': ['Gourmet Syrup', 'Gingerbread syrup for your drinks'], sv: ['Gourmetsirap', 'Pepparkakssirap till dina drycker'] } },
-  { sku: PFX + 'menu', typ: 'NON_CONSUMABLE', usd: 1.99, loc: {
-    'en-US': ['More Menu Slots', '+2 drinks on the menu in every cafe'], sv: ['Fler menyplatser', '+2 drycker på menyn i varje kafé'] } },
-  { sku: PFX + 'kassa1', typ: 'CONSUMABLE', usd: 1.99, loc: {
-    'en-US': ['Small Cash Bag', '1,000 kr in your cafe till'], sv: ['Liten kassapåse', '1 000 kr i kaféets kassa'] } },
-  { sku: PFX + 'kassa2', typ: 'CONSUMABLE', usd: 3.99, loc: {
-    'en-US': ['Cash Bag', '2,500 kr in your cafe till'], sv: ['Kassapåse', '2 500 kr i kaféets kassa'] } },
-  { sku: PFX + 'kassa3', typ: 'CONSUMABLE', usd: 9.99, loc: {
-    'en-US': ['The Safe', '8,000 kr in your cafe till'], sv: ['Kassaskåpet', '8 000 kr i kaféets kassa'] } },
+  { sku: PFX + 'keys', typ: 'NON_CONSUMABLE', usd: 9.99, loc: {
+    'en-US': ["Master's Key Ring", 'All shapes, glazes, stages and double coins'], sv: ['Mästarens nyckelknippa', 'Alla former, glasyrer, steg och dubbla mynt'] } },
+  { sku: PFX + 'starter', typ: 'NON_CONSUMABLE', usd: 2.99, loc: {
+    'en-US': ["Potter's Start", '50 clay, celadon glaze, an extra kiln slot'], sv: ['Krukmakarens start', '50 lera, seladonglasyr, extra ugnsplats'] } },
+  { sku: PFX + 'raku', typ: 'NON_CONSUMABLE', usd: 4.99, loc: {
+    'en-US': ['Raku Kiln', 'The kiln fires twice as fast, raku glaze'], sv: ['Rakuugnen', 'Ugnen bränner dubbelt så fort, rakuglasyr'] } },
 ];
 for (const P of PRODUKTER) {
   P.namn = P.loc['en-US'][0];   // referensnamnet i App Store Connect

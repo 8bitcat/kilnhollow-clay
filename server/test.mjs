@@ -1,12 +1,12 @@
-// Test mot den driftsatta servern (cafetycoon.8bitcat.io): sparar en påhittad pushkod, kollar cronens plan vid olika
+// Test mot den driftsatta servern (kilnclay.8bitcat.io): sparar en påhittad pushkod, kollar cronens plan vid olika
 // tider, skickar en push till den påhittade koden (Apple ska svara BadDeviceToken = nyckeln och JWT:n godtas, kod okänd)
-// och städar bort koden. Nyckeln läses ur C:/Users/palss/.secrets/cafetycoon-test.txt och skrivs aldrig ut.
+// och städar bort koden. Nyckeln läses ur C:/Users/palss/.secrets/kilnclay-test.txt och skrivs aldrig ut.
 //   node server/test.mjs
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 
-const URL = process.env.PP_SERVER || 'https://cafetycoon.8bitcat.io';
-const nyckel = fs.readFileSync('C:/Users/palss/.secrets/cafetycoon-test.txt', 'utf8').trim();
+const URL = process.env.PP_SERVER || 'https://kilnclay.8bitcat.io';
+const nyckel = fs.readFileSync('C:/Users/palss/.secrets/kilnclay-test.txt', 'utf8').trim();
 const post = async (p, body) => { const r = await fetch(URL + p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); return { status: r.status, ...(await r.json()) }; };
 let fel = 0;
 const check = (ok, what) => { console.log((ok ? 'OK   ' : 'FEL  ') + what); if (!ok) fel++; };

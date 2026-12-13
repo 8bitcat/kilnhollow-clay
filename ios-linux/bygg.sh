@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Bygger en iOS-app hemma utan Mac – hela kedjan från spelkoden till ett VALID bygge i TestFlight.
 # Körs i WSL Ubuntu, från repot:
-#   bash ios-linux/bygg.sh [cafetycoon] [version] [--utan-uppladdning] [--bygge <nr>] [--hoppa-over-windows]
-#   t.ex.  bash ios-linux/bygg.sh                                   Cafe Tycoon, version ur app/package.json, laddas upp
-#          bash ios-linux/bygg.sh cafetycoon 1.0 --utan-uppladdning stannar vid den signerade ipa:n
+#   bash ios-linux/bygg.sh [kilnclay] [version] [--utan-uppladdning] [--bygge <nr>] [--hoppa-over-windows]
+#   t.ex.  bash ios-linux/bygg.sh                                   Kilnhollow, version ur app/package.json, laddas upp
+#          bash ios-linux/bygg.sh kilnclay 1.0 --utan-uppladdning stannar vid den signerade ipa:n
 #   Utan version: app/package.json appVersion. --bygge tvingar byggnumret,
 #   --hoppa-over-windows återanvänder app/ios/App/App från förra körningen.
-# Från Windows (PowerShell):  wsl.exe -d Ubuntu -- bash /mnt/d/GamesProjects/cafe-tycoon/ios-linux/bygg.sh
+# Från Windows (PowerShell):  wsl.exe -d Ubuntu -- bash /mnt/d/GamesProjects/kilnhollow-pottery-b/ios-linux/bygg.sh
 # (Kopierat från mobilfabriken/ios-linux 2026-12-13, anpassat: en variant, tre plugins, ingen variant.mjs.)
 #   (från Git Bash: sätt MSYS_NO_PATHCONV=1 först, annars blir /mnt/d/… en Windows-sökväg)
 #
@@ -49,9 +49,9 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
-[ -n "$VARIANT" ] || VARIANT=cafetycoon
+[ -n "$VARIANT" ] || VARIANT=kilnclay
 # ett första argument som ser ut som en version är versionen (bygg.sh 1.0)
-if [[ "$VARIANT" =~ ^[0-9] ]]; then VERSION=$VARIANT; VARIANT=cafetycoon; fi
+if [[ "$VARIANT" =~ ^[0-9] ]]; then VERSION=$VARIANT; VARIANT=kilnclay; fi
 if [ -z "$VERSION" ]; then
   VERSION=$(python3 -c "import json,sys; p=json.load(open(sys.argv[1],encoding='utf-8')); print((p.get('appVersions') or {}).get(sys.argv[2]) or p['appVersion'])" \
     "$REPO/app/package.json" "$VARIANT") || { echo "STOPP: ingen version given och ingen i app/package.json"; exit 1; }

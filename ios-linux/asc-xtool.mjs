@@ -6,7 +6,7 @@
 //   node ios-linux/asc-xtool.mjs uppladdning <buildUploadId>         status för en uppladdning
 //   node ios-linux/asc-xtool.mjs bygge <version> <bygge> [--vanta]   bygget i ASC: processingState (--vanta: tills VALID)
 //   node ios-linux/asc-xtool.mjs nasta                               nästa lediga byggnummer (bara siffran)
-//   --variant cafetycoon (samma som ios-linux/variant.sh), eller --bundle … --app … (standard: cafetycoon = Cafe Tycoon)
+//   --variant kilnclay (samma som ios-linux/variant.sh), eller --bundle … --app … (standard: kilnclay = Kilnhollow)
 // Körs med Windows-node (node.exe från WSL): nyckelsökvägarna nedan är Windows-sökvägar.
 import fs from 'fs';
 import os from 'os';
@@ -18,8 +18,8 @@ const KEYFILE = 'C:/Users/palss/Downloads/AuthKey_94H7H2CY53.p8';
 const DISTKEY = path.join(os.homedir(), '.secrets', 'apple-dist-8bitcat.key');
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf('--' + n); return i >= 0 ? args.splice(i, 2)[1] : d; };
-const VARIANTER = { cafetycoon: ['io.eightbitcat.cafetycoon', '6846571385'] };
-const VAR = opt('variant', 'cafetycoon');
+const VARIANTER = { kilnclay: ['io.eightbitcat.kilnclay', '6846880461'] };
+const VAR = opt('variant', 'kilnclay');
 if (!VARIANTER[VAR]) { console.error(`okänd variant ${VAR}`); process.exit(1); }
 const BUNDLE = opt('bundle', VARIANTER[VAR][0]);
 const APPID = opt('app', VARIANTER[VAR][1]);

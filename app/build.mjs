@@ -1,4 +1,4 @@
-// Bygger app/www/ – Cafe Tycoon som det ligger i iPhone-appen (Capacitor). Spelet har inga byggsteg, så det här
+// Bygger app/www/ – Kilnhollow som det ligger i iPhone-appen (Capacitor). Spelet har inga byggsteg, så det här
 // kopierar bara filerna och kontrollerar att index.html inte hämtar något utifrån (allt ska ligga lokalt, så att
 // appen startar utan nät). Allt ritas i canvas och ljuden syntas i sound.js.
 //   node build.mjs       (körs av "npm run sync", av app/paket.mjs och i codemagic.yaml)

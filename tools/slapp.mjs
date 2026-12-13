@@ -1,7 +1,7 @@
 // Släpp en ny spelversion till webben OCH till iPhone-appen (självuppdatering, inget nytt App Store-bygge):
 //   node tools/slapp.mjs 0.2.1 "Vad som är nytt"
 // 1. VERSION i js/config.js.
-// 2. app/paket.mjs: spelpaketet app-paket/cafetycoon-<version>.zip (det som ligger i appen).
+// 2. app/paket.mjs: spelpaketet app-paket/kilnclay-<version>.zip (det som ligger i appen).
 // 3. version.json: {version, title, zip, sha256} – appen (js/appupdate.js) hämtar paketet och byter vid nästa start.
 // 4. commit, tagg v<version>, push → GitHub Pages publicerar spelet och paketet (~1 min).
 // Ett nytt App Store-bygge (Codemagic) behövs bara när något i app/ (Capacitor, tillägg, Info.plist) ändrats.

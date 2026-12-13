@@ -1,6 +1,6 @@
 // swift-tools-version: 5.9
 // Mall: appen som SwiftPM-app (forbered.sh fyller i namnet efter varianten, variant.sh) för xtool (bygge utan Mac, i WSL).
-// Samma beroenden som app/ios/App/CapApp-SPM/Package.swift (Capacitor 8.7.1 + Cafe Tycoons sex plugins); plugins/
+// Samma beroenden som app/ios/App/CapApp-SPM/Package.swift (Capacitor 8.7.1 + Kilnhollows sex plugins); plugins/
 // fylls av ios-linux/forbered.sh med kopior ur app/node_modules.
 import PackageDescription
 

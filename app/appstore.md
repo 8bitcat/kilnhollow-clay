@@ -1,58 +1,56 @@
-# Cafe Tycoon – App Store-texter (svenska)
+# Kilnhollow: Clay & Kiln – App Store-texter (svenska)
 
 Läses av `node app/tools/asc-app.mjs info|version` (kodblocken under de fetstilta rubrikerna). Granskningsanteckningen
 (Notes) och copyright tas från appstore-en.md.
 
 **Name**
 ```
-Cafe Tycoon
+Kilnhollow: Clay & Kiln
 ```
 
 **Subtitle**
 ```
-Brygg kaffe och driv ditt kafé
+Dreja, glasera, bränn krukor
 ```
 
 **Promotional Text**
 ```
-Börja i en liten kaffelucka och gör varje kopp själv. Designa egna drycker, håll gästerna nöjda och väx till ett riktigt hörnkafé med kassör.
+Ta över Clemmies krukmakeri i en by full av djur. Forma leran med fingret, måla glasyren, bränn i ugnen och lämna varje kruka till den som beställde den.
 ```
 
 **Description**
 ```
-Cafe Tycoon är ett mysigt kaféspel i pixelgrafik. Du hyr en liten kaffelucka i ett trapphus, med en gammal espressomaskin där bara ena gruppen fungerar – och gör varenda kopp själv.
+Kilnhollow: Clay & Kiln är ett mysigt krukmakarspel i pixelgrafik. Grävlingen Clemmie ska gå i pension och lämnar sin verkstad till dig: en drejskiva, en vedugn och en tavla full av lappar från byborna.
 
-GÖR VARJE KOPP STEG FÖR STEG
-Mala bönorna, brygg espresso, ånga mjölken, lägg i sirap och avsluta med lattekonst, vispgrädde eller kanel. Varm choklad och te också. Varje gäst visar sin beställning i en pratbubbla – en del vill ha en kanelbulle ur montern också. Snabb och rätt service ger dricks.
+FORMA LERAN MED FINGRET
+Dra fingret mot den snurrande leran så följer krukan med. Håll dig nära den prickade linjen för en skål, en blomkruka, en vas, en tekanna, en lykta eller borgmästarens stora urna. Ju närmare du kommer, desto fler stjärnor.
 
-DESIGNA EGNA DRYCKER
-Välj bas, mjölk, sirap och topping, döp drycken och sätt priset. Smakprofilen visar hur söt, besk, krämig, kryddig och lyxig den är, och studenter, kontorsfolk, familjer och pensionärer ger den var sitt betyg. Kör en provsmakning med tre gäster innan den hamnar på tavlan.
+MÅLA GLASYREN
+Pensel, rand eller hink – måla krukan i den färg bybon ville ha. Lås upp seladon, raku, svart, rött och guldkant på vägen.
 
-DRIV KAFÉET PÅ KVÄLLEN
-Efter stängning ser du dagens gäster, dricks, kostnader, vinst och ett betyg i stjärnor. Fyll på hos grossisten och bageriet, ändra menyn och planera nästa dag.
+BRÄNN I UGNEN
+Stoppa elden när visaren är i det gröna för en perfekt bränning. Ugnen fortsätter bränna medan du är borta, så det står alltid något på hyllan när du kommer tillbaka.
 
-FRÅN KAFFELUCKA TILL HÖRNKAFÉ
-Alla börjar själva. Spara ihop pengar och tillräckligt många nöjda gäster för att flytta till Hörnkaféet: stora fönster, växter, tre platser vid disken, två espressogrupper, sirap, grädde och tårtor. När kassan och gästerna räcker anställer du en kassör som sköter montern och tar betalt medan du gör drycker. Nästa mål syns alltid högst upp på skärmen.
+LÄMNA PÅ TORGET
+Igelkotten Hilda vill ha en blå skål till frukosten, kaninen Nypon en ockra kruka till pelargonen. Lämna rätt kruka, få mynt och stjärnor, sälj resten och ta dagens specialbeställning för en helt ny glasyr.
+
+BYGG UT VERKSTADEN
+Fem steg: vedugnen, en gasugn, två drejskivor med lärlingen Pip, en fönsterhylla och till sist ditt eget galleri där besökarna betalar även när du är borta. Fyll krukboken med varje form i varje glasyr.
 
 VARJE DAG
-Hämta dagens belöning, håll sviten vid liv och få en påminnelse när kaféet väntar (bara om du vill).
+En daglig gåva, bonus för dagar i rad och en påminnelse när bränningen är klar (bara om du vill).
 
-Inget konto och ingen reklam. Frivilliga engångsköp – allt går att nå utan att betala. På svenska och engelska.
+Inget konto och ingen reklam. Fungerar utan nät. Frivilliga engångsköp – allt går också att låsa upp genom att spela. Svenska och engelska.
 
 Gjort av 8bitcat.
 ```
 
 **Keywords**
 ```
-kaffe,barista,espresso,latte,kafé,fika,laga mat,restaurang,simulator,företag,butik,retro,pixel,mys
+krukmakare,keramik,lera,ugn,drejskiva,glasyr,hantverk,by,djur,avkopplande,pixel,mysigt,offline
 ```
 
-**Support URL**
+**What's New**
 ```
-https://8bitcat.github.io/cafe-tycoon/privacy.html
-```
-
-**Marketing URL**
-```
-https://8bitcat.github.io/cafe-tycoon/
+Första versionen.
 ```

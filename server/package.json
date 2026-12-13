@@ -1,5 +1,5 @@
 {
-  "name": "cafetycoon-server",
+  "name": "kilnclay-server",
   "private": true,
   "type": "module",
   "scripts": { "test": "node test.mjs" },

@@ -1,59 +1,67 @@
-# Cafe Tycoon – App Store texts (en-US, primary language)
+# Kilnhollow: Clay & Kiln – App Store texts (en-US, primary language)
 
 Read by `node app/tools/asc-app.mjs info|version|granskning` (the code blocks under the bold headings).
 
 **Name**
 ```
-Cafe Tycoon
+Kilnhollow: Clay & Kiln
 ```
 
 **Subtitle**
 ```
-Brew coffee, run your own café
+Throw, glaze & fire cozy pots
 ```
 
 **Promotional Text**
 ```
-Start in a tiny coffee hatch and make every cup yourself. Design your own drinks, keep the guests happy and grow into a real corner café with a cashier.
+Take over Clemmie's old pottery in a village of animals. Shape clay with your finger, paint the glaze, fire the kiln and deliver each pot to the villager who ordered it.
 ```
 
 **Description**
 ```
-Cafe Tycoon is a cosy pixel-art café game. You rent a tiny coffee hatch in a stairwell, with an old espresso machine where only one group head works – and you make every single cup yourself.
+Kilnhollow: Clay & Kiln is a cozy pixel-art pottery game. Clemmie the badger is retiring and leaves you her workshop: one wheel, a wood kiln and a board full of notes from the villagers.
 
-MAKE EVERY CUP STEP BY STEP
-Grind the beans, brew the espresso, steam the milk, add syrup and finish with latte art, whipped cream or cinnamon. Hot chocolate and tea too. Every guest shows their order in a speech bubble – some want a cinnamon bun from the display as well. Fast, correct service earns tips.
+SHAPE THE CLAY WITH YOUR FINGER
+Drag your finger against the spinning clay and the pot follows it. Stay close to the dotted line for a bowl, a flowerpot, a vase, a teapot, a lantern or the mayor's grand urn. The closer you get, the more stars the pot earns.
 
-DESIGN YOUR OWN DRINKS
-Pick a base, milk, syrup and topping, name the drink and set the price. The taste profile shows how sweet, bitter, creamy, spicy and fancy it is, and students, office workers, families and seniors each give it their own rating. Run a taste test with three guests before it goes on the menu board.
+PAINT THE GLAZE
+Brush, stripe or bucket – paint the pot in the colour the villager asked for. Unlock celadon, raku, black, red and a gold rim along the way.
 
-RUN THE CAFÉ IN THE EVENING
-After closing you see today's guests, tips, costs, profit and a star rating. Restock at the wholesaler and the bakery, change the menu and plan the next day.
+FIRE THE KILN
+Stop the fire when the needle is in the green for a perfect firing. The kiln keeps firing while you are away, so there is always something waiting on the shelf when you come back.
 
-FROM COFFEE HATCH TO CORNER CAFÉ
-Everyone starts alone. Save up money and enough happy guests to move to the Corner Café: big windows, plants, three spots at the counter, two group heads, syrups, cream and cakes. When the till and the guests are enough you hire a cashier who runs the display and takes payment while you make the drinks. The next goal is always shown at the top of the screen.
+DELIVER AT THE MARKET
+Hilda the hedgehog wants a blue bowl for breakfast, Rosehip the rabbit an ochre pot for her geraniums. Hand over the right pot, collect coins and stars, sell the rest and take the day's special order for a brand new glaze.
+
+GROW THE WORKSHOP
+Five stages: the wood kiln, a gas kiln, two wheels with Pip the apprentice, a window shelf and finally your own gallery where visitors pay even when you're away. Fill the pot book with every shape in every glaze.
 
 EVERY DAY
-Collect a daily reward, keep your streak going and get a reminder when the café is waiting (only if you want one).
+A daily gift, a streak bonus and an optional reminder when the firing is done (only if you want one).
 
-No account and no ads. Optional one-time purchases – everything can be reached without paying. English and Swedish.
+No account and no ads. Plays offline. Optional one-time purchases – everything can also be unlocked by playing. English and Swedish.
 
 Made by 8bitcat.
 ```
 
 **Keywords**
 ```
-coffee,barista,espresso,latte,cooking,diner,simulator,management,shop,retro,8-bit,pixel,cozy,idle
+pottery,ceramics,clay,kiln,wheel,glaze,craft,village,animals,relaxing,pixel,shop,offline,simulator
 ```
 
 **Support URL**
 ```
-https://8bitcat.github.io/cafe-tycoon/privacy.html
+https://8bitcat.github.io/kilnhollow-clay/privacy.html
 ```
 
 **Marketing URL**
 ```
-https://8bitcat.github.io/cafe-tycoon/
+https://8bitcat.github.io/kilnhollow-clay/
+```
+
+**What's New**
+```
+First version.
 ```
 
 **Copyright**
@@ -63,19 +71,19 @@ https://8bitcat.github.io/cafe-tycoon/
 
 **Notes**
 ```
-1) No account or login. The app opens on the title screen, a café seen from the street. Tap the big PLAY button on the sidewalk to start the first day. REWARD (bottom left) opens the daily reward, SHOP (bottom right) the in-app purchases, the gear (top right) the settings, MORE GAMES (top left) only lists our other apps and opens the App Store.
+1) No account or login. The app opens on the title screen (a valley with the pottery). Tap PLAY to start. DAILY GIFT (bottom left) opens the daily reward, SHOP (bottom right) the in-app purchases, the gear (top right) the settings, MORE GAMES (top left) only lists our other apps and opens the App Store.
 
-2) How to play (landscape): a day lasts about 3 minutes. Guests come to the counter and show the drink they want in a speech bubble (sometimes with a pastry). Tap a station and the barista walks there: the grinder, the espresso machine, the steam wand, the cocoa, tea, syrups and toppings on the back bench, the display case for pastries. Then tap the guest to serve. During the first two days an arrow shows the next step. The pause button (top right) pauses the day. After closing, the evening screen has four tabs: TODAY (results and star rating), WHOLESALER (buy ingredients and pastries), MENU (tap a drink to open the drink designer: base, milk, syrup, topping, price, taste test) and CAFÉ (move to the Corner Café when the two bars are full). Tap NEXT DAY to open again. Hiring a cashier unlocks in the Corner Café.
+2) How to play (landscape): the first time, Clemmie the badger explains each step in a speech bubble. Tap an order note on the board (left) to throw that pot. On the wheel, drag your finger against the clay to shape it close to the dotted outline, then tap DONE. Paint the glaze with the brush, stripe or bucket and tap DONE; the pot goes to the drying rack in the window. Tap the kiln and tap STOP THE FIRE when the needle is in the green. The first firing takes 12 seconds, later ones 25-45 seconds, and firings continue while the app is closed. Fired pots go to the shelf. Tap MARKET and tap the villager to hand over the pot. BUILD and POT BOOK (bottom left) show the five workshop stages, glazes, the collection and the gallery.
 
-3) Purpose and audience: a casual café simulation for all ages (4+). No violence, no alcohol, no chat, no user generated content, no gambling.
+3) Purpose and audience: a casual crafting game for all ages (4+). No violence, no alcohol, no chat, no user generated content, no gambling. The mystery card in the daily gift is free and cannot be bought.
 
-4) In-app purchases (all non-consumable except the cash bags): Everything (starter pack + gourmet syrup + more menu slots), Starter pack (1,500 in-game kr and a golden cup), Gourmet syrup (gingerbread syrup in the Corner Café), More menu slots (+2), and three consumable cash bags with in-game money. Nothing is required to progress. Restore purchases is in the shop and in the settings.
+4) In-app purchases (all three non-consumable, restorable with RESTORE PURCHASES in the shop): Master's Key Ring (unlocks every shape, glaze and workshop stage, fast kiln, extra kiln slot, double coins, 50 clay; includes the two others), Potter's Start (50 clay, celadon glaze, extra kiln slot), Raku Kiln (the kiln fires twice as fast, raku glaze). Nothing is required to progress.
 
-5) Notifications: the game asks for permission only after the first profitable day, with its own explanation first. Local reminders (daily reward, streak) at most twice a day, never at night. If allowed, the push token, language and time zone are sent to our own server cafetycoon.8bitcat.io, which sends one "the guests miss you" push after 6 days without play; the token is deleted after four weeks or when reminders are turned off in the settings.
+5) Notifications: the game asks for permission only after the first pot has been delivered, with its own explanation first. Local reminders (kiln done, daily gift, streak) at most twice a day, never at night. If allowed, the push token, language and time zone are sent to our own server kilnclay.8bitcat.io, which sends one "the villagers miss your pots" push after 6 days without play; the token is deleted after four weeks or when reminders are turned off in the settings.
 
-6) Data: we do not track. No ATT, IDFA or ad/analytics SDK. Anonymous usage statistics (a random install id not linked to the user, app version and a few game events) go to our own server stats.8bitcat.io; declared in App Privacy as Product Interaction and Device ID, used for Analytics, not linked, not used for tracking. Game updates (HTML/JS content only) are checked at https://8bitcat.github.io/cafe-tycoon/version.json. Apple's rating prompt (SKStoreReviewController) may appear after a good day, at the earliest on day 3, never from a button; the "Rate the game" button in the settings opens the App Store review page.
+6) Data: we do not track. No ATT, IDFA or ad/analytics SDK. Anonymous usage statistics (a random install id not linked to the user, app version and a few game events) go to our own server stats.8bitcat.io; declared in App Privacy as Product Interaction and Device ID, used for Analytics, not linked, not used for tracking. Game updates (HTML/JS content only) are checked at https://8bitcat.github.io/kilnhollow-clay/version.json. Apple's rating prompt (SKStoreReviewController) may appear after a finished day or a new workshop stage, at the earliest on day 3, never from a button; the RATE button in the settings opens the App Store review page.
 
 7) Regional differences: none. English and Swedish, following the device language. Not offered in China mainland.
 
-8) Third-party content: none. All art, characters and code are original (8bitcat).
+8) Third-party content: none. All art, characters, music and code are original (8bitcat).
 ```
