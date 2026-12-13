@@ -5,3 +5,17 @@
 - 2026-12-13 Risk: två nästan likadana appar i App Store kan avslås som spam (Apple 4.3). Målet för den här versionen är TestFlight. Bara en av de två bör skickas in till App Review – Carl väljer vilken efter att ha provat båda.
 - 2026-12-13 Motorn: kopierad med `git archive` från Cafe Tycoon HEAD (bd78917), inte arbetsmappen (en annan session har osparade ändringar där). Kvar: canvas 384×216 med heltalsskala, pixeltypsnitten, köp (StoreKit 2), dagens belöning, notiser + push, betygsfrågan, Fler spel, stats8, självuppdatering. Kaféets scener, figurer och ekonomi är borttagna och skrivs nya.
 - 2026-12-13 Utseende (grundregel 1): nytt formspråk – träbrickor med lersigill, jordfärgerna ur konceptet (#3a2620, #a8673f, #f1e2c8, #3f8f9a, #e6b84a), drejskiva, vedugn och bybor (igelkottar, kaniner, en mus som borgmästare, grävlingen Clemmie). All grafik ritas i koden som pixelkartor.
+- 2026-12-14: ASC-appen «Kilnhollow: Clay & Kiln» skapad (Apple ID 6846880461, App ID AV3UF96SQR, io.eightbitcat.kilnclay) med
+  en egen kopia av ny-app.mjs utan Codemagic. App ID:ts interna namn får inte innehålla «:» och «&» och tvättas därför.
+- 2026-12-14: App Privacy = anonym statistik (PRODUCT_INTERACTION + DEVICE_ID, Analytics, inte kopplat). Ingen USER_ID-rad:
+  den gällde Cafe Tycoons vänner, som inte finns här.
+- 2026-12-14: Köpen som i KONCEPT.md: keys $9.99, starter $2.99, raku $4.99, alla engångsköp, alla länder utom Kina.
+- 2026-12-14: Pushservern kilnclay.8bitcat.io väcker sig med ett larm i Durable Object varje timme i stället för cron:
+  Cloudflare-kontots gratisnivå har max 5 cron-scheman och de är upptagna. Uppgradering vore en ny kostnad, så den görs inte.
+- 2026-12-14: Appikonen är en blå vas, en grön kruka och en ockra skål på en hylla framför tegelugnen (spelets egna krukor, 8×).
+- 2026-12-14: Guiden (regeln om tutorial): 5 steg över verkstaden som pekar på tavlan, Dreja, ugnen, Torget och Krukbok/Bygg.
+  Visas första gången, kan hoppas över, «Visa guiden» i inställningarna. Clemmies pratbubblor finns kvar som stöd.
+- 2026-12-14: AI-ljuden (17 effekter + 2 låtar) står i grafikkortskön (job-000032, kc_kedja.sh). Version 1.0 byggs och skickas
+  med spelets syntljud; ljudfilerna kommer sedan med självuppdateringen (app-paket på Pages) utan nytt App Store-bygge.
+- 2026-12-14: Carl 13 dec «bygg och släpp till app store när du är klar» → inskick med AFTER_APPROVAL när bygget är VALID.
+  Risken för 4.3 (två Kilnhollow-appar från samma konto, e2:s io.eightbitcat.kilnhollow) nämns för Carl i rapporten.

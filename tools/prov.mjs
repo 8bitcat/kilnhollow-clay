@@ -17,7 +17,10 @@ const click = async (x, y) => { const [cx, cy] = await p.evaluate(([x, y]) => wi
 const scene = () => p.evaluate(() => window.__pp.scene?.name);
 await shot('01-start');
 await click(192, 198);                       // Spela
-console.log('scen:', await scene());
+console.log('scen:', await scene(), 'ruta:', await p.evaluate(() => window.__pp.G.menus.open));
+// guiden: fem steg, sedan «Börja spela»
+for (let i = 1; i <= 5; i++) { await shot('00-guide-' + i); await p.evaluate(() => window.__pp.G.menus.click({ id: 'm:guide:next' })); await p.waitForTimeout(150); }
+console.log('guiden stängd:', !(await p.evaluate(() => window.__pp.G.menus.open)));
 await shot('02-verkstad');
 await click(60, 50);                         // första lappen
 console.log('scen:', await scene());

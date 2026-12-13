@@ -1,4 +1,5 @@
-// Kilnhollow – servern (Cloudflare Worker + en SQLite-Durable Object + en cron, gratisnivån).
+// Kilnhollow – servern (Cloudflare Worker + en SQLite-Durable Object med ett larm varje timme, gratisnivån).
+// Larmet i Hubben ersätter cron: kontots gratisnivå har bara 5 cron-scheman och de är upptagna (13 dec 2026).
 // Den gör en sak: kommer-tillbaka-push. Spelet (js/notify.js) skickar telefonens pushkod hit vid start och varje
 // gång appen kommer fram. Har en telefon inte hörts av på 6 dagar skickas «Byborna saknar dina krukor» – högst
 // var 4:e dag, bara 17–19 i telefonens egen tid (aldrig 21–08), och inget alls efter 3 veckor. Inget konto, inget
@@ -25,6 +26,7 @@ const TEXT = {
   en: 'The villagers miss your pots. The wheel is ready in Kilnhollow! 🏺',
 };
 // telefonens lokala timme: tz = Date.getTimezoneOffset() (minuter, UTC − lokal)
+const TIMME = 3600 * 1000;
 const lokalTimme = (nu, tz) => new Date(nu - (tz || 0) * 60000).getUTCHours();
 
 // ---------- APNs (samma upplägg som Santa Surfer, Knuffrakan och Earn Your Time) ----------
@@ -59,8 +61,7 @@ async function skickaPush(env, token, body) {
 const borta = (r) => r.status === 410 || /BadDeviceToken|DeviceTokenNotForTopic|Unregistered/.test(r.reason || '');
 
 const hubOf = (env) => env.HUB.get(env.HUB.idFromName('hub'));
-async function tillbaka(env, nu = Date.now()) {
-  const hub = hubOf(env);
+async function tillbaka(env, nu = Date.now(), hub = hubOf(env)) {
   const lista = await hub.plan(nu);
   const res = await Promise.all(lista.map((p) => skickaPush(env, p.token, TEXT[p.lang] || TEXT.en).catch((e) => ({ status: 0, reason: String(e) }))));
   await hub.skickat(lista.filter((p, i) => res[i].status === 200).map((p) => p.token), nu);
@@ -102,7 +103,6 @@ export default {
     if (url.pathname === '/av') { await hub.glom([token]); return svar({ ok: true }); }
     return svar({ ok: false, fel: 'okänd adress' }, 404);
   },
-  async scheduled(ev, env, ctx) { ctx.waitUntil(tillbaka(env, ev.scheduledTime || Date.now())); },
 };
 
 // ---------- Hubben: pushkoderna i SQLite ----------
@@ -115,9 +115,15 @@ export class Hub extends DurableObject {
       CREATE INDEX IF NOT EXISTS koder_sedd ON koder (sedd);`);
   }
   antal() { return this.sql.exec('SELECT COUNT(*) AS n FROM koder').one().n; }
-  spara(token, lang, tz, nu) {
+  async spara(token, lang, tz, nu) {
     this.sql.exec(`INSERT INTO koder (token, lang, tz, sedd) VALUES (?, ?, ?, ?)
       ON CONFLICT(token) DO UPDATE SET lang = excluded.lang, tz = excluded.tz, sedd = excluded.sedd`, token, lang, tz, nu);
+    if ((await this.ctx.storage.getAlarm()) == null) await this.ctx.storage.setAlarm(Date.now() + TIMME);
+  }
+  // varje timme så länge det finns koder: skicka kom-tillbaka-pushar (det cron gjorde förut)
+  async alarm() {
+    const nu = Date.now();
+    try { await tillbaka(this.env, nu, this); } finally { if (this.antal() > 0) await this.ctx.storage.setAlarm(nu + TIMME); }
   }
   glom(tokens) { let n = 0; for (const t of tokens) n += this.sql.exec('DELETE FROM koder WHERE token = ?', t).rowsWritten; return n; }
   skickat(tokens, nu) { for (const t of tokens) this.sql.exec('UPDATE koder SET skickat = ? WHERE token = ?', nu, t); }

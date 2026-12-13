@@ -3,7 +3,7 @@
 // paus och erbjudandena (startpaketet efter dag 3, rakuugnen när ugnen varit flaskhals). Allt på träbrickor
 // med lersigill och papperslappar, i Kilnhollows jordfärger.
 import { ui, btn, txt, tw, wrap, fit, note, dim, plank, panel, toggle, ICONS, GOLD, INK, PAPER, CLAY, TEAL, WOOD_TXT, BIG, SMALL } from './ui.js';
-import { stars, clemmieSprite, drawAt } from './art.js';
+import { stars, clemmieSprite, drawAt, x2 } from './art.js';
 import { formIcon, miniPot } from './pottery.js';
 import { play, isMuted, setMuted, isMusicOff, setMusicOff } from './sound.js';
 import { t, LANG, setLang } from './i18n.js';
@@ -59,8 +59,21 @@ export function streakBadge(ctx, x, y, n, tm = 0) {
   return w;
 }
 
+// Guiden (APPSTORE-regeln: 3–6 korta steg som pekar på de riktiga knapparna, kan hoppas över och öppnas igen från
+// inställningarna). Visas över verkstaden första gången spelet startar. r = knappens ruta i verkstaden, n = lappens läge.
+const GUIDE_KEY = 'kilnclay.guide';
+export const guideSeen = () => { try { return localStorage.getItem(GUIDE_KEY) === '1'; } catch { return true; } };
+const guideDone = () => { try { localStorage.setItem(GUIDE_KEY, '1'); } catch { /* privat läge */ } };
+const GUIDE = [
+  { r: [3, 23, 114, 127], n: [128, 44, 240], text: 'Byborna sätter upp beställningar på tavlan. Tryck på en lapp för att dreja den krukan.' },
+  { r: [148, 156, 90, 28], n: [96, 60, 230], text: 'Du kan också trycka Dreja och välja form själv. Forma leran med fingret och måla sedan glasyren.' },
+  { r: [261, 23, 122, 94], n: [14, 60, 236], text: 'Glaserade krukor torkar i fönstret. Tryck på ugnen och stoppa elden när visaren är i det gröna.' },
+  { r: [261, 167, 122, 32], n: [110, 92, 236], text: 'Brända krukor hamnar på hyllan. På torget lämnar du dem till byborna och får mynt och stjärnor.' },
+  { r: [2, 174, 118, 26], n: [128, 100, 240], text: 'Med mynt och stjärnor bygger du ut verkstaden. Krukboken samlar varje form i varje glasyr.' },
+];
+
 export function makeMenus(G) {
-  let kind = null, tm = 0, data = null, flash = '', flashT = 0, confetti = [], confirmNew = 0, busy = false;
+  let kind = null, tm = 0, data = null, flash = '', flashT = 0, confetti = [], confirmNew = 0, busy = false, gStep = 0;
   const say = (m) => { flash = m; flashT = 2.5; };
   const M = {
     get open() { return kind; },
@@ -68,6 +81,7 @@ export function makeMenus(G) {
       kind = k; data = d; flashT = 0; play('open');
       if (k === 'more') G.st8?.('fler_spel');
       if (k === 'offer') G.st8?.('erbjudande_' + (d?.k || ''));
+      if (k === 'guide') { gStep = 0; G.st8?.('guide_start'); }
       if (k === 'reward') confetti = Array.from({ length: 40 }, (_, i) => ({ x: 192 + (Math.random() - 0.5) * 40, y: 80, vx: (Math.random() - 0.5) * 150, vy: -60 - Math.random() * 90, c: ['#3f8f9a', '#e6b84a', '#a8673f', '#f1e2c8', '#c0463a'][i % 5] }));
     },
     hide() { const k = kind; kind = null; play('click'); if (k === 'reward') data?.after?.(); },
@@ -86,6 +100,7 @@ export function makeMenus(G) {
       else if (kind === 'reward') drawReward(ctx);
       else if (kind === 'pause') drawPause(ctx);
       else if (kind === 'offer') drawOffer(ctx);
+      else if (kind === 'guide') drawGuide(ctx);
       if (flash && flashT > 0) { const w = tw(flash) + 10; ctx.fillStyle = INK; ctx.fillRect(192 - (w >> 1), 200, w, 11); txt(ctx, flash, 192, 203, GOLD, { align: 'center' }); }
     },
     async click(r) {
@@ -106,6 +121,7 @@ export function makeMenus(G) {
         } else if (id === 'm:rate') { play('click'); G.st8?.('betyg_knapp'); if (APP_STORE_ID) open(reviewUrl()); else say(t('Betygsätt när appen finns i App Store')); }
         else if (id === 'm:privacy') { play('click'); open(WEB + 'privacy.html'); }
         else if (id === 'm:more') { kind = 'more'; play('open'); G.st8?.('fler_spel'); }
+        else if (id === 'm:guide') { kind = null; play('click'); G.ensureSave(); G.goto('verkstad', { guide: true }); }
         else if (id === 'm:home') { M.hide(); G.persist(); G.goto('start'); }
         else if (id === 'm:new') { if (confirmNew > 0) { kind = null; play('click'); G.newGame(); } else { confirmNew = 2.5; play('tap'); } }
       } else if (kind === 'gift') {
@@ -118,6 +134,9 @@ export function makeMenus(G) {
       } else if (kind === 'notis') {
         if (id === 'm:notis:ja') { kind = null; play('click'); askOnce(); }
         else if (id === 'm:notis:nej') { kind = null; play('click'); declineAsk(); }
+      } else if (kind === 'guide') {
+        if (id === 'm:guide:next') { if (gStep < GUIDE.length - 1) { gStep++; play('tap'); } else { guideDone(); G.st8?.('guide_klar'); M.hide(); } }
+        else if (id === 'm:guide:skip') { guideDone(); G.st8?.('guide_hoppad'); M.hide(); }
       } else if (kind === 'reward') { if (id === 'm:ok' || id === 'm:block') M.hide(); }
       else if (kind === 'pause') {
         if (id === 'm:resume') M.hide();
@@ -136,9 +155,27 @@ export function makeMenus(G) {
         } else if (id === 'm:later') M.hide();
       }
     },
-    key(code) { if (code === 'Escape' && kind !== 'notis') M.hide(); },
+    key(code) { if (code === 'Escape' && kind !== 'notis') { if (kind === 'guide') guideDone(); M.hide(); } },
   };
 
+  function drawGuide(ctx) {
+    const g = GUIDE[gStep], [rx, ry, rw, rh] = g.r;
+    // allt utom knappen blir mörkare
+    ctx.fillStyle = 'rgba(20,12,8,0.62)';
+    ctx.fillRect(0, 0, 384, ry); ctx.fillRect(0, ry + rh, 384, 216 - ry - rh); ctx.fillRect(0, ry, rx, rh); ctx.fillRect(rx + rw, ry, 384 - rx - rw, rh);
+    const on = ((tm * 3) | 0) % 2;
+    ctx.fillStyle = on ? GOLD : '#fff4c8';
+    ctx.fillRect(rx - 2, ry - 2, rw + 4, 2); ctx.fillRect(rx - 2, ry + rh, rw + 4, 2); ctx.fillRect(rx - 2, ry, 2, rh); ctx.fillRect(rx + rw, ry, 2, rh);
+    // lappen med Clemmie
+    const [nx, ny, nw] = g.n, lines = wrap(t(g.text), nw - 52), nh = Math.max(46, lines.length * 8 + 40);
+    note(ctx, nx, ny, nw, nh, { tint: 0xfff4d0 });
+    drawAt(ctx, x2(clemmieSprite(tm)), nx + 21, ny + nh - 5);
+    txt(ctx, t('Guide {0} av {1}', gStep + 1, GUIDE.length), nx + 42, ny + 6, CLAY);
+    lines.forEach((l, i) => txt(ctx, l, nx + 42, ny + 16 + i * 8, INK));
+    const last = gStep === GUIDE.length - 1;
+    btn(ctx, 'm:guide:next', nx + nw - 74, ny + nh - 20, 66, 15, last ? t('Börja spela') : t('Nästa'), { style: 'main', font: SMALL, icon: ICONS.arrow });
+    if (!last) btn(ctx, 'm:guide:skip', nx + 42, ny + nh - 20, 66, 15, t('Hoppa över'), { style: 'paper', font: SMALL });
+  }
   function drawSettings(ctx) {
     const [x, y] = panel(ctx, 300, 186, t('Inställningar'));
     const row = (i, label, id, on) => { const yy = y + 26 + i * 17; txt(ctx, label, x + 14, yy + 2, PAPER); toggle(ctx, id, x + 130, yy, on); };
@@ -154,6 +191,7 @@ export function makeMenus(G) {
     btn(ctx, 'm:privacy', x + 154, y + 120, 132, 16, t('Integritet och support'), { style: 'paper', font: SMALL });
     if (G.scene?.name !== 'start') btn(ctx, 'm:home', x + 14, y + 144, 132, 18, t('Till start'), { style: 'wood', font: SMALL, icon: ICONS.back });
     else if (G.hasSave()) btn(ctx, 'm:new', x + 14, y + 144, 132, 18, confirmNew > 0 ? t('Säker? Tryck igen') : t('Börja om'), { style: 'paper', font: SMALL });
+    btn(ctx, 'm:guide', x + 154, y + 144, 132, 18, t('Visa guiden'), { style: 'paper', font: SMALL, icon: ICONS.book });
     txt(ctx, 'Kilnhollow ' + VERSION + ' · 8bitcat', x + 286, y + 172, '#c8a888', { align: 'right' });
   }
   function giftCard(ctx, i, cx, cy, cw, ch, cur, ready) {

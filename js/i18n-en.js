@@ -51,6 +51,14 @@ export const EN = {
   'Ugnen är flaskhalsen': 'The kiln is the bottleneck', 'Ett erbjudande från Clemmie': 'An offer from Clemmie',
   'Visas i {0} timmar till': 'Shown for {0} more hours', 'Senare': 'Later',
 
+  // --- guiden ---
+  'Byborna sätter upp beställningar på tavlan. Tryck på en lapp för att dreja den krukan.': 'The villagers pin their orders on the board. Tap a note to throw that pot.',
+  'Du kan också trycka Dreja och välja form själv. Forma leran med fingret och måla sedan glasyren.': 'You can also tap Throw and pick a shape yourself. Shape the clay with your finger, then paint the glaze.',
+  'Glaserade krukor torkar i fönstret. Tryck på ugnen och stoppa elden när visaren är i det gröna.': 'Glazed pots dry in the window. Tap the kiln and stop the fire when the needle is in the green.',
+  'Brända krukor hamnar på hyllan. På torget lämnar du dem till byborna och får mynt och stjärnor.': 'Fired pots go on the shelf. At the market you hand them to the villagers for coins and stars.',
+  'Med mynt och stjärnor bygger du ut verkstaden. Krukboken samlar varje form i varje glasyr.': 'Coins and stars let you build up the workshop. The pot book collects every shape in every glaze.',
+  'Guide {0} av {1}': 'Guide {0} of {1}', 'Nästa': 'Next', 'Börja spela': 'Start playing', 'Hoppa över': 'Skip', 'Visa guiden': 'Show the guide',
+
   // --- notiserna ---
   'Bränningen är klar. Din {0} väntar på hyllan.': 'The firing is done. Your {0} is waiting on the shelf.',
   'Bränningen är klar. {0} × {1} väntar på hyllan.': 'The firing is done. {0} × {1} are waiting on the shelf.',

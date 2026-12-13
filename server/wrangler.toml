@@ -1,5 +1,5 @@
 # Kilnhollow – servern: tar emot telefonernas pushkoder och skickar «byborna saknar dina krukor»-push till den som
-# inte öppnat spelet på länge (cron varje timme). Gratisnivån: Worker + en SQLite-Durable Object + en cron.
+# inte öppnat spelet på länge (ett larm i Durable Object varje timme). Gratisnivån: Worker + en SQLite-Durable Object.
 # Driftsätt: bash tools/server-deploy.sh  (första gången med --secrets). Kontraktet står överst i src/index.js.
 # Hemligheter: APNS_KEY = Apples .p8 (teamnyckeln LSUKCX663J), TEST_NYCKEL = nyckeln för /test/*.
 name = "kilnclay"
@@ -13,8 +13,9 @@ TEAM_ID = "GYTVJ3CTBJ"
 TOPIC = "io.eightbitcat.kilnclay"
 APNS_KEY_ID = "LSUKCX663J"
 
+# inget cron (gratisnivåns 5 scheman är upptagna) – Hubben väcker sig själv med ett larm varje timme
 [triggers]
-crons = ["23 * * * *"]
+crons = []
 
 # Hub: EN Durable Object för pushkoderna (SQLite).
 [[durable_objects.bindings]]

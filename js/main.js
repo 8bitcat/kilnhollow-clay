@@ -16,7 +16,7 @@ import { CLAY_PACK, CLAY_PRICE } from './data.js';
 import { startaAppuppdatering } from './appupdate.js';
 import { happyMoment } from './rate.js';
 import { makeButik } from './butik.js';
-import { makeMenus } from './menus.js';
+import { makeMenus, guideSeen } from './menus.js';
 import { bindSave, claimPendingClay, PRODUCTS } from './kop.js';
 import { startShop } from './shop.js';
 import { startNotify } from './notify.js';
@@ -77,6 +77,7 @@ const G = {
     if (G.menus?.open) G.menus.hide();
     G.scene = (SCENES[name] || makeStart)(G, opts);
     window.__pp.scene = G.scene;
+    if (name === 'verkstad' && (opts.guide || !guideSeen())) G.menus.show('guide');
   },
   buyClay() {
     const s = G.ensureSave();

@@ -211,7 +211,7 @@ export function makeVerkstad(G) {
       if (galleryOpen(s)) { btn(ctx, 'galleri', 4, 152, 114, 18, t('Galleriet +{0}', galleryPending(s)), { style: 'paper', font: SMALL, icon: ICONS.coin }); if (galleryFull(s)) dot(ctx, 112, 149, tm); }
       if (giftReady()) { btn(ctx, 'gava', 150, 186, 86, 14, t('Dagens gåva'), { style: 'clay', font: SMALL, icon: ICONS.gift }); dot(ctx, 230, 183, tm); }
       // Clemmie bredvid drejskivan, bubblan mellan fönsterbrädan och skivan
-      const h = hint(s, 'verkstad');
+      const h = G.menus.open === 'guide' ? null : hint(s, 'verkstad');
       drawClemmie(ctx, 132, 150, tm, h, 152, 112, 190);
       if (msg && msgT > 0) toast(ctx, msg, 192, 202);
       if (picker) { ui.add('pickblock', 0, 0, 384, 216); drawPicker(ctx); }

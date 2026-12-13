@@ -10,6 +10,8 @@ for (const f of files) {
   for (const m of src.matchAll(/\bt\(\s*'((?:[^'\\]|\\.)*)'/g)) keys.add(m[1].replace(/\\'/g, "'"));
   // repliker och notiser som slås upp med t(lista[i])
   for (const m of src.matchAll(/(?:THANKS|MEH|tomorrow|back3)\s*[=:]\s*\[([^\]]*)\]/g)) for (const q of m[1].matchAll(/'((?:[^'\\]|\\.)*)'/g)) keys.add(q[1]);
+  // guidens steg (menus.js GUIDE: text: '…')
+  if (f.endsWith('menus.js')) for (const m of src.matchAll(/\btext: '((?:[^'\\]|\\.)*)'/g)) keys.add(m[1]);
 }
 for (const x of [...D.FORMS, ...D.GLAZES, ...D.STAGES, ...D.VILLAGERS]) keys.add(x.name);
 for (const x of D.STAGES) keys.add(x.desc);
