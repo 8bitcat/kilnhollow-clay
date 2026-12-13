@@ -1,0 +1,96 @@
+// BUTIKEN: köpen i appen på en träbricka med papperslappar. «Mästarens nyckelknippa» (allt) överst och störst,
+// sedan Krukmakarens start och Rakuugnen. Öppnas från startskärmen, remsan överst och låsen i spelet.
+// Priserna kommer från StoreKit (shop.js), reservpriset i USD. Allt i spelet går också att nå utan köp.
+import { ui, btn, txt, wrap, fit, note, dim, plank, ICONS, GOLD, INK, PAPER, CLAY, WOOD_TXT, BIG, SMALL } from './ui.js';
+import { formIcon, miniPot } from './pottery.js';
+import { kilnBg } from './art.js';
+import { PRODUCTS, ORDER, owns } from './kop.js';
+import { buy, restore, priceText, canBuy } from './shop.js';
+import { play } from './sound.js';
+import { t } from './i18n.js';
+
+function drawIcon(ctx, k, cx, cy) {
+  const at = (img, dx, dy) => ctx.drawImage(img, Math.round(cx + dx - img.width / 2), Math.round(cy + dy - img.height / 2));
+  if (k === 'starter') { at(ICONS.clay, -12, 6); at(ICONS.clay, -6, 9); at(formIcon('vas', 'seladon'), 8, -2); }
+  else if (k === 'raku') { const kb = kilnBg(26, 22, false); at(kb, -4, 0); at(miniPot('skal', 'raku', null, true), 6, 12); }
+  else if (k === 'keys') {
+    // nyckelknippan: tre gamla nycklar på en ring
+    ctx.fillStyle = INK; ctx.fillRect(cx - 5, cy - 12, 10, 10); ctx.fillStyle = '#e6b84a'; ctx.fillRect(cx - 4, cy - 11, 8, 8); ctx.fillStyle = INK; ctx.fillRect(cx - 2, cy - 9, 4, 4);
+    for (const [dx, col] of [[-6, '#e6b84a'], [0, '#c8a040'], [6, '#f0d070']]) { ctx.fillStyle = INK; ctx.fillRect(cx + dx - 1, cy - 3, 3, 14); ctx.fillStyle = col; ctx.fillRect(cx + dx, cy - 3, 1, 13); ctx.fillRect(cx + dx, cy + 7, 3, 1); ctx.fillRect(cx + dx, cy + 9, 2, 1); }
+  }
+}
+
+export function makeButik(G) {
+  let open = false, busy = false, flash = '', flashT = 0, from = '', mark = '';
+  const say = (m) => { flash = m; flashT = 3; };
+  function buyBtn(ctx, k, x, y, w, h) {
+    const p = PRODUCTS[k];
+    if (p.once && owns(k)) btn(ctx, 'shop:owned', x, y, w, h, t('Upplåst'), { style: 'paper', font: SMALL, icon: ICONS.check, disabled: true });
+    else if (!canBuy()) btn(ctx, 'shop:web', x, y, w, h, t('Finns i appen'), { style: 'paper', font: SMALL, disabled: true });
+    else btn(ctx, 'shop:buy:' + k, x, y, w, h, busy ? '...' : priceText(k), { style: 'gold', font: BIG, data: k, disabled: busy });
+  }
+  const B = {
+    get open() { return open; },
+    show(src = '', markId = '') { open = true; from = src; mark = markId; flashT = 0; play('open'); G.st8?.('butik'); },
+    hide() { open = false; play('click'); G.scene?.onShopClosed?.(); },
+    update(dt) { if (flashT > 0) flashT -= dt; },
+    draw(ctx, tm = 0) {
+      if (!open) return;
+      dim(ctx, 0.6);
+      ui.add('shop:block', 0, 0, 384, 216);
+      const x = 12, y = 8, w = 360, h = 200;
+      ctx.drawImage(plank(w, h), x, y);
+      txt(ctx, t('Butiken'), x + 18, y + 6, GOLD, { font: BIG, shadow: '#2a1a12' });
+      txt(ctx, t('Allt går också att låsa upp genom att spela.'), x + 70, y + 7, '#d8c0a0');
+      btn(ctx, 'shop:close', x + w - 20, y + 4, 15, 13, '', { style: 'paper', icon: ICONS.cross });
+      // nyckelknippan: överst och störst
+      const pk = PRODUCTS.keys, ay = y + 24, hk = mark === 'keys';
+      note(ctx, x + 10, ay, w - 20, 60, { tint: hk ? 0xfff0c0 : 0xf4dca8 });
+      drawIcon(ctx, 'keys', x + 34, ay + 30);
+      txt(ctx, t(pk.name), x + 58, ay + 8, CLAY, { font: BIG });
+      wrap(t(pk.desc), 190).slice(0, 4).forEach((l, j) => txt(ctx, l, x + 58, ay + 20 + j * 8, INK));
+      buyBtn(ctx, 'keys', x + w - 94, ay + 20, 80, 20);
+      ORDER.filter((k) => k !== 'keys').forEach((k, i) => {
+        const p = PRODUCTS[k], cx = x + 10 + i * 172, cy = y + 92, cw = 166, ch = 82, hl = mark === k;
+        note(ctx, cx, cy, cw, ch, { tint: hl ? 0xfff0c0 : 0xf1e2c8 });
+        if (hl && ((tm * 3) | 0) % 2) { ctx.fillStyle = GOLD; ctx.fillRect(cx - 2, cy - 2, cw + 4, 1); ctx.fillRect(cx - 2, cy + ch + 1, cw + 4, 1); ctx.fillRect(cx - 2, cy - 2, 1, ch + 4); ctx.fillRect(cx + cw + 1, cy - 2, 1, ch + 4); }
+        drawIcon(ctx, k, cx + 24, cy + 28);
+        txt(ctx, fit(t(p.name), cw - 54), cx + 50, cy + 8, CLAY, { font: BIG });
+        wrap(t(p.desc), cw - 56).slice(0, 4).forEach((l, j) => txt(ctx, l, cx + 50, cy + 20 + j * 8, INK));
+        buyBtn(ctx, k, cx + cw - 76, cy + ch - 22, 70, 16);
+      });
+      btn(ctx, 'shop:restore', x + 10, y + h - 18, 84, 13, t('Återställ köp'), { style: 'paper', font: SMALL, disabled: busy });
+      wrap(t('Engångsköp - inga prenumerationer. Köpen följer ditt Apple-konto.'), w - 110).slice(0, 2).forEach((l, j, a) => txt(ctx, l, x + 100, y + h - (a.length > 1 ? 18 : 14) + j * 7, '#d8c0a0'));
+      if (flash && flashT > 0) { ctx.fillStyle = INK; ctx.fillRect(x + 100, y + h - 32, 170, 13); txt(ctx, fit(flash, 164), x + 185, y + h - 28, GOLD, { align: 'center' }); }
+    },
+    async click(r) {
+      const id = r.id;
+      if (id === 'shop:close') { B.hide(); return; }
+      if (id === '__disabled') { if (r.data?.id === 'shop:web') { play('fel'); say(t('Köpen finns i appen i App Store')); } return; }
+      if (busy) return;
+      if (id.startsWith('shop:buy:')) {
+        const k = r.data;
+        busy = true; play('click');
+        const res = await buy(k);
+        busy = false;
+        if (res === 'ok') { play('kop'); say(t('Tack! {0} är din', t(PRODUCTS[k].name))); G.onPurchase?.(k); }
+        else if (res === 'pending') say(t('Köpet väntar på godkännande'));
+        else if (res === 'cancel') say(t('Köpet avbröts'));
+        else if (res === 'owned') say(t('Du har redan köpt det'));
+        else if (res === 'web') say(t('Köpen finns i appen i App Store'));
+        else say(t('Något gick fel. Försök igen.'));
+      } else if (id === 'shop:restore') {
+        busy = true; play('click');
+        const n = await restore(false);
+        busy = false;
+        if (n === 'web') say(t('Köpen finns i appen i App Store'));
+        else if (n === 'error') say(t('Något gick fel. Försök igen.'));
+        else if (n > 0) { say(t('{0} köp återställda', n)); G.onPurchase?.(null); }
+        else say(t('Inga köp att återställa'));
+      }
+    },
+    key(code) { if (code === 'Escape') B.hide(); },
+    _debug: { from: () => from, flash: () => flash, mark: () => mark },
+  };
+  return B;
+}
