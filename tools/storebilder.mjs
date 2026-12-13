@@ -10,8 +10,8 @@ import { fileURLToPath } from 'node:url';
 import { startServer } from './serve.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PORT = +(process.env.PP_PORT || 8984);
-const URL = `http://127.0.0.1:${PORT}/index.html`;
+const PORT = +(process.env.PP_PORT || 0);
+let URL = '';
 const SPRAK = process.argv[2] ? [process.argv[2]] : ['en', 'sv'];
 const ENHET = {
   iphone69: { vp: [956, 440], dpr: 3, mobil: true },    // 2868×1320 – iPhone 6,9"
@@ -25,9 +25,19 @@ async function setSave(page, mod) {
   await page.evaluate(async (src) => {
     if (window.__pp) window.__pp.G.persist = () => {};
     const m = await import('/js/state.js');
+    const P = await import('/js/pottery.js');
+    const D = await import('/js/data.js');
+    // en färdig kruka: målprofilen, glasyr (och rand), kvalitet
+    const mk = (form, g, accent = null, q = 0.9, fired = true) => {
+      const f = D.FORM[form], prof = m.targetRadii(f).map((x) => Math.round(x * 100) / 100), valid = P.cellsValid(prof, f.rows);
+      const gi = D.GLAZES.findIndex((x) => x.id === g).toString(36), ai = accent ? D.GLAZES.findIndex((x) => x.id === accent).toString(36) : null;
+      const glaze = valid.map((v, i) => (!v ? '.' : ai && ((i / P.COLS) | 0) === 2 ? ai : gi)).join('');
+      return { id: m.newId(), form, prof, glaze, main: g, accent, qThrow: q, qGlaze: q, q, fired, firedAt: Date.now() };
+    };
     const s = m.newGame();
+    s.tut = 99;
     // eslint-disable-next-line no-new-func
-    new Function('s', 'm', src)(s, m);
+    new Function('s', 'm', 'mk', src)(s, m, mk);
     m.save(s);
   }, mod);
   await page.reload();
@@ -35,62 +45,56 @@ async function setSave(page, mod) {
 }
 async function goto(page, scene, opts = {}) {
   await page.evaluate(([sc, o]) => window.__pp.G.goto(sc, o), [scene, opts]);
-  await wait(150);
+  await wait(250);
 }
-// två egna drycker på menyn (spelarens namn, därför per språk)
-const MENY = (l) => `s.menu.push({id:"x4",name:"${l === 'en' ? 'Caramel Cloud' : 'Karamellmoln'}",base:"bonor",milk:true,syrup:"karamell",top:"gradde",price:40},{id:"x5",name:"${l === 'en' ? 'Cinnamon Chai' : 'Kanelchai'}",base:"te",milk:true,syrup:null,top:"kanel",price:30});`;
-const HIST = 's.history = [{day:1,stage:1,guests:20,happy:19,left:1,wrong:0,revenue:780,tips:64,used:210,rent:150,wages:0,profit:484,stars:4},{day:2,stage:1,guests:21,happy:21,left:0,wrong:0,revenue:842,tips:77,used:226,rent:150,wages:0,profit:543,stars:5}]; s.last = s.history[1];';
+const ORDERS = `s.orders = [
+  {id:'o1',who:'hilda',form:'tekanna',glaze:'bla',accent:'vit',special:false,reason:''},
+  {id:'o2',who:'vilma',form:'vas',glaze:'seladon',accent:null,special:true,reason:''},
+  {id:'o3',who:'bruno',form:'kruka',glaze:'gron',accent:null,special:false,reason:''}];`;
+const MITT = `s.starterOffered = true; s.rakuOffered = true; s.day = 9; s.stage = 3; s.coins = 642; s.stars = 52; s.clay = 23; s.glazes = {vit:true,bla:true,ockra:true,gron:true,rod:true,svart:true,seladon:true}; ${ORDERS}`;
 
-// i den ordning de visas i App Store: det första som syns ska vara kaféet i full gång
+// i den ordning de visas i App Store: det första som syns ska vara verkstaden i full gång
 const SCENER = [
-  async function kafe(page, l) {
-    await setSave(page, `s.day = 14; s.phase = "day"; s.stage = 2; s.cash = 3100; s.happyTotal = 160; ${MENY(l)} for (const k in s.stock) s.stock[k] = 30; s.staff.push({id:"st1",role:"kassor",nameIx:5,lookSeed:991,speed:4,friendly:3,wage:170,hiredDay:12});`);
-    await goto(page, 'day');
-    await page.evaluate(() => {
-      const d = window.__pp.scene._debug;
-      d.calm(); d.setTime(80);
-      d.forceCustomer(3, -1); d.forceCustomer(1, 0); d.forceCustomer(4, -1);
-      d.freeze('anga', 0, 0.5);
-    });
-    await wait(900);
+  async function verkstad(page) {
+    await setSave(page, `${MITT} s.rack = [mk('vas','seladon',null,0.9,false), mk('skal','rod',null,0.8,false)];
+      s.kiln = [{pot: mk('tekanna','bla','vit',0.9,false), start: Date.now() - 9000, end: Date.now() + 14000}, {pot: mk('lykta','ockra',null,0.8,false), start: Date.now() - 4000, end: Date.now() + 21000}];
+      s.shelf = [mk('kruka','gron'), mk('skal','bla'), mk('vas','ockra','rod')];`);
+    await goto(page, 'verkstad');
+    await wait(500);
   },
-  async function lucka(page) {
-    await setSave(page, 's.day = 2; s.phase = "day";');
-    await goto(page, 'day');
-    await page.evaluate(() => {
-      const d = window.__pp.scene._debug;
-      d.calm(); d.setTime(64);
-      d.forceCustomer(2, 0); d.freeze('brygg', 0, 0.4);
-    });
-    await wait(1200);
+  async function dreja(page) {
+    await setSave(page, `${MITT} s.work = { pot: m.startPot(s, 'vas'), order: 'o2' };`);
+    await goto(page, 'dreja');
+    await page.evaluate(() => { const d = window.__pp.scene._debug; d.prof = d.target.map((x, i) => x * 0.93 + 0.05 * Math.sin(i)); d.setWorked(5); });
+    await wait(600);
   },
-  async function designer(page) {
-    await setSave(page, 's.day = 9; s.phase = "evening"; s.stage = 2; s.cash = 900; for (const k in s.stock) s.stock[k] = 20;');
-    await goto(page, 'designer', { slot: 3 });
-    await page.evaluate(() => { const sc = window.__pp.scene; sc.click({ id: 'base:bonor', data: 'bonor' }); sc.click({ id: 'milk:1', data: true }); sc.click({ id: 'syrup:hassel', data: 'hassel' }); sc.click({ id: 'top:gradde', data: 'gradde' }); });
-    await wait(200);
+  async function glasyr(page) {
+    await setSave(page, `${MITT} const p = mk('tekanna','bla',null,0.9,false); p.glaze = ''; p.main = null; s.work = { pot: p, order: 'o1' };`);
+    await goto(page, 'glasyr');
+    await page.evaluate(() => { const d = window.__pp.scene._debug; d.fill('bla'); });
+    await wait(400);
   },
-  async function provpanel(page) {
-    await setSave(page, 's.day = 9; s.phase = "evening"; s.stage = 2; for (const k in s.stock) s.stock[k] = 20;');
-    await goto(page, 'designer', { slot: 3 });
-    await page.evaluate(() => { const sc = window.__pp.scene; sc.click({ id: 'base:kakao', data: 'kakao' }); sc.click({ id: 'milk:1', data: true }); sc.click({ id: 'syrup:vanilj', data: 'vanilj' }); sc.click({ id: 'top:gradde', data: 'gradde' }); sc._debug.runPanel(); });
-    await wait(200);
+  async function ugn(page) {
+    await setSave(page, `${MITT} s.rack = [mk('vas','seladon',null,0.9,false)];`);
+    await goto(page, 'verkstad');
+    await page.evaluate(() => window.__pp.scene._debug.tapKiln());
+    await wait(1450);
   },
-  async function kvall(page) {
-    await setSave(page, 's.day = 3; s.phase = "evening"; s.cash = 1240; s.happyTotal = 40; s.stock.bulle = 2; ' + HIST);
-    await goto(page, 'evening');
-    await wait(200);
+  async function torg(page) {
+    await setSave(page, `${MITT} s.orders.push({id:'o4',who:'mayor',form:'urna',glaze:'svart',accent:null,special:false,reason:''});
+      s.stage = 4; s.shelf = [mk('tekanna','bla','vit'), mk('vas','seladon'), mk('kruka','gron'), mk('skal','ockra'), mk('lykta','rod')];`);
+    await goto(page, 'torg');
+    await wait(700);
   },
-  async function anstall(page) {
-    await setSave(page, 's.day = 12; s.phase = "evening"; s.stage = 2; s.cash = 5200; s.happyTotal = 160; s.history = [9,10,11].map((d) => ({day:d,stage:2,guests:20,happy:19,left:1,wrong:0,revenue:1100,tips:90,used:380,rent:300,wages:0,profit:510,stars:4})); s.last = s.history[2];');
-    await goto(page, 'evening');
-    await page.evaluate(() => window.__pp.scene._debug.openHire());
-    await wait(200);
+  async function krukbok(page) {
+    await setSave(page, `${MITT} for (const [f, gs] of Object.entries({skal:['vit','bla','ockra','gron','rod'],kruka:['bla','ockra','gron','svart'],vas:['vit','bla','seladon'],tekanna:['bla','rod'],lykta:['ockra']})) for (const g of gs) s.book[f + '|' + g] = 0.85;`);
+    await goto(page, 'bok', { tab: 'bok' });
+    await wait(300);
   },
 ];
 
 const fel = [];
-const srv = await startServer(PORT);
+const srv = await startServer(PORT); URL = `http://127.0.0.1:${srv.address().port}/index.html`;
 const browser = await chromium.launch();
 try {
   for (const lang of SPRAK) for (const id of ENHETER) {
@@ -103,7 +107,7 @@ try {
     page.on('pageerror', (e) => fel.push(`[${lang}/${id}] ${e.message}`));
     // stats8 får inte skicka något från bildtagningen
     await page.route('https://stats.8bitcat.io/**', (r) => r.fulfill({ status: 204, body: '' }));
-    await page.addInitScript((l) => { try { localStorage.setItem('cafetycoon.lang', l); } catch { /* */ } }, lang);
+    await page.addInitScript((l) => { try { localStorage.setItem('kilnclay.lang', l); localStorage.setItem('kilnclay.guide', '1'); } catch { /* */ } }, lang);
     await page.goto(URL);
     await page.waitForFunction(() => window.__pp && window.__pp.scene);
     let n = 0;

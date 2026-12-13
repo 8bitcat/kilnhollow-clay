@@ -2,7 +2,7 @@
 // (guldbubbla = dagens specialbeställning). Ett tryck på en bybo lämnar den bästa krukan som passar: mynt,
 // stjärnor och dricks flyger upp. Krukor som ingen beställt kan säljas för halva priset. Lerhandlaren Olle säljer
 // lera. När tavlan är tom är dagen klar, och nästa dags beställningar kommer.
-import { ui, btn, txt, wrap, fit, toast, plank, note, dim, ICONS, INK, GOLD, PAPER, CREAM, WOOD_TXT, BIG, SMALL } from '../ui.js';
+import { ui, btn, txt, tw, wrap, fit, toast, plank, note, dim, ICONS, INK, GOLD, PAPER, CREAM, WOOD_TXT, BIG, SMALL } from '../ui.js';
 import { marketBg, drawStall, drawAt, x2, villagerSprite, animalSprite, bubble, stars as drawStars } from '../art.js';
 import { potSprite, half, miniPot } from '../pottery.js';
 import { VILLAGER, GLAZE, FORM, CLAY_PACK, CLAY_PRICE } from '../data.js';
@@ -79,9 +79,10 @@ export function makeTorg(G) {
         ui.add(id, sp.x - 16, sp.y - 60, 32, 60, sp.i);
         drawAt(ctx, img, sp.x + dx, sp.y + d + bob);
         const ic = miniPot(sp.o.form, sp.o.glaze, sp.o.accent);
-        const [bx, by] = bubble(ctx, sp.x, sp.y - img.height - 2, Math.max(ic.width, 22), ic.height + 8, sp.o.special);
-        ctx.drawImage(ic, bx + ((Math.max(ic.width, 22) - ic.width) >> 1), by);
-        txt(ctx, fit(t(v.name), 30), sp.x, by + ic.height + 1, '#5a3a26', { align: 'center' });
+        const nm = fit(t(v.name), Math.min(56, 220 / Math.max(1, s.orders.length)) - 6), iw = Math.max(ic.width, 22, tw(nm));
+        const [bx, by] = bubble(ctx, sp.x, sp.y - img.height - 2, iw, ic.height + 8, sp.o.special);
+        ctx.drawImage(ic, bx + ((iw - ic.width) >> 1), by);
+        txt(ctx, nm, bx + (iw >> 1), by + ic.height + 1, '#5a3a26', { align: 'center' });
         if (sp.o.special) ctx.drawImage(ICONS.star, bx - 6, by - 4);
         if (bestFor(s, sp.o) >= 0 && ((tm * 2) | 0) % 2) ctx.drawImage(ICONS.check, sp.x + 10, sp.y - img.height - 4);
       }
