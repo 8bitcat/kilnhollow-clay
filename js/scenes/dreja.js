@@ -3,7 +3,7 @@
 // skickar den vidare till glaseringen. Allt sker med ett finger, och leran är förlåtande (den jämnar ut sig lite).
 import { ui, btn, txt, wrap, fit, meter, toast, plank, ICONS, INK, GOLD, PAPER, TEAL, WOOD_TXT, BIG, SMALL } from '../ui.js';
 import { workshopBg, drawWheel, drawAt, stars as drawStars } from '../art.js';
-import { potCanvasLive, HW, RH, targetProf, throwQuality, miniPot } from '../pottery.js';
+import { potCanvasLive, HW, RH, targetProf, throwQuality, miniPot, potSink } from '../pottery.js';
 import { FORM, VILLAGER, starsFor } from '../data.js';
 import { drawHud, hudClick } from '../hud.js';
 import { hint, drawClemmie } from '../clemmie.js';
@@ -76,7 +76,7 @@ export function makeDreja(G) {
       const img = potCanvasLive(f.id, prof, '', false);
       const w = img.width * SC, h = img.height * SC;
       ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(img, Math.round(CX - w / 2), Math.round(BASE + 2 - h), w, h);
+      ctx.drawImage(img, Math.round(CX - w / 2), Math.round(BASE + 2 - h + potSink(f.id, prof) * SC), w, h);
       // målformen: prickad linje på båda sidor
       ctx.fillStyle = 'rgba(255,240,200,.9)';
       for (let y = 0; y < f.rows * RH * SC; y += 3) {

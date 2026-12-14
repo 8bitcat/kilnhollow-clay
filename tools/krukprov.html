@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<body style="margin:0;background:#4a3024">
+<canvas id="c" width="1500" height="1180"></canvas>
+<script type="module">
+import { potCanvasLive, targetProf, COLS } from '../js/pottery.js';
+import { FORMS, GLAZES } from '../js/data.js';
+const ctx = document.getElementById('c').getContext('2d');
+ctx.imageSmoothingEnabled = false;
+const S = 3;
+const gi = (id) => GLAZES.findIndex((g) => g.id === id).toString(36);
+const fill = (f, id) => gi(id).repeat(f.rows * COLS);
+const stripe = (f, a, b) => { let s = ''; for (let r = 0; r < f.rows; r++) s += (r % 4 === 2 ? gi(b) : gi(a)).repeat(COLS); return s; };
+const lagen = [
+  ['lera', (f) => '', false],
+  ['blå obränd', (f) => fill(f, 'bla'), false],
+  ['ockra+röd obränd', (f) => stripe(f, 'ockra', 'rod'), false],
+  ['blå bränd', (f) => fill(f, 'bla'), true],
+  ['ockra+röd bränd', (f) => stripe(f, 'ockra', 'rod'), true],
+];
+FORMS.forEach((f, i) => {
+  const prof = targetProf(f);
+  lagen.forEach(([namn, str, fired], j) => {
+    const img = potCanvasLive(f.id, prof, str(f), fired);
+    const x = 20 + j * 290, y = 20 + i * 190;
+    ctx.fillStyle = '#6a4a36'; ctx.fillRect(x, y, 280, 184);
+    ctx.drawImage(img, x + 140 - (img.width * S) / 2, y + 180 - img.height * S, img.width * S, img.height * S);
+    ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif'; ctx.fillText(f.id + ' – ' + namn, x + 4, y + 14);
+  });
+});
+window.__klar = true;
+</script>

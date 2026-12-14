@@ -57,44 +57,145 @@ export function throwQuality(prof, target) {
 function glazeCol(g, fired, x, y, nx) {
   const G = GLAZES[g];
   let c = G.c;
-  if (!fired) return mix(mix(c, 0xf4ecdc, 0.38), CLAY_COL, 0.12);   // obränd glasyr: matt pulver
+  if (!fired) return mix(mix(c, 0xf4ecdc, 0.2), CLAY_COL, 0.06);   // obränd glasyr: matt pulver
   if (G.fx === 'soft') c = mix(c, CLAY_FIRED, 0.12 + 0.1 * hash(x >> 1, y >> 1, 5));
   if (G.fx === 'crackle') { const h = hash(x, y >> 1, 77), v = hash(x >> 2, y, 78); if (h < 0.09 || v < 0.05) c = 0x3a3430; }
   if (G.fx === 'gold') { if (hash(x, y, 91) < 0.07) c = 0xfff4b0; else if (nx < -0.2) c = mix(c, 0xfff0a0, 0.3); }
   return c;
 }
-// en kruka som pixelrutnät (utan kontur). opts: fired, holes (lyktan), lid/spout/handle
-function potGrid(form, prof, str, fired) {
+
+// ---------- krukan i 3D ----------
+// Krukan ses lite uppifrån: varje vågrät cirkel blir en ellips (TILT = höjd/bredd). Botten och kanten blir rundade,
+// glasyrränderna böjer sig runt krukan och öppningen visar insidan. Ljuset kommer uppifrån vänster.
+const TILT = 0.2;
+const LIGHT = (() => { const v = [-0.55, 0.5, 0.67], l = Math.hypot(...v); return v.map((a) => a / l); })();
+const HALF = (() => { const v = [LIGHT[0], LIGHT[1], LIGHT[2] + 1], l = Math.hypot(...v); return v.map((a) => a / l); })();
+const SHADOW = 0x2a1830, WARM = 0xfff1d8;
+
+function geo(form, prof) {
   const f = FORM[form], rows = f.rows, H = rows * RH;
+  const closed = form === 'tekanna' || form === 'lykta';
+  const rb = radiusAt(prof, 0.5), rt = radiusAt(prof, H - 0.5);
+  const d = TILT * rb, e = TILT * rt;
   const extraL = form === 'tekanna' ? 7 : form === 'urna' ? 4 : 0, extraR = form === 'tekanna' ? 8 : form === 'urna' ? 4 : 0;
-  const top = form === 'tekanna' || form === 'lykta' ? 4 : 0;
-  const W = 2 * HW + extraL + extraR, G = grid(W, H + top + 1), ox = HW + extraL;
-  const mainIx = (() => { const st = str ? potStats(prof, rows, str) : null; return st?.main ? GLAZES.findIndex((g) => g.id === st.main) : -1; })();
-  const colorOf = (g, x, y, nx) => (g >= 0 ? glazeCol(g, fired, x, y, nx) : fired ? CLAY_FIRED : CLAY_COL);
-  for (let py = 0; py < H; py++) {
-    const yb = H - 1 - py;                   // pixlar nerifrån
-    const r = radiusAt(prof, yb + 0.5), row = Math.min(rows - 1, Math.floor(yb / RH));
+  const pad = closed ? 4 : 0;
+  const HT = Math.ceil(H + d + e) + pad + 1;
+  return { f, rows, H, closed, rt, d, e, extraL, extraR, W: 2 * HW + extraL + extraR, HT, ox: HW + extraL, oy: Math.round(HT - H - d) };
+}
+// närmaste giltiga ruta för varje (rad, kolumn): kantpixlar utanför en giltig ruta tar glasyren från rutan innanför,
+// så att en helt täckt kruka också ser helt täckt ut
+function nearMap(prof, rows) {
+  const valid = cellsValid(prof, rows), out = new Array(rows * COLS).fill(-1);
+  const mid = (COLS - 1) / 2;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < COLS; c++) {
+    let best = -1, bd = 1e9;
+    for (let rr = 0; rr < rows; rr++) for (let cc = 0; cc < COLS; cc++) {
+      const k = cellIx(rr, cc); if (!valid[k]) continue;
+      // samma rad först, sedan inåt mot mitten
+      const dd = Math.abs(rr - r) * 10 + Math.abs(cc - c) + (Math.abs(cc - mid) > Math.abs(c - mid) ? 0.5 : 0);
+      if (dd < bd) { bd = dd; best = k; }
+    }
+    out[cellIx(r, c)] = best;
+  }
+  return out;
+}
+// skärmpixel (x från mitten, Y nerifrån) → punkt på krukan: {kind: 'body'|'lip'|'in'|'lid', h, nx, nz, z}
+function surfAt(prof, g, x, Y) {
+  const cx = x + 0.5, { H, d, rt } = g;
+  let h = Y - d, r = 0, nz = 0, ok = true;
+  for (let i = 0; i < 5; i++) {
+    r = radiusAt(prof, Math.max(0, Math.min(H, h)));
+    if (Math.abs(cx) > r) { ok = false; break; }
+    nz = Math.sqrt(1 - (cx / r) ** 2);
+    h = Y - d + TILT * r * nz;
+  }
+  if (ok && h >= 0 && h <= H && Math.abs(cx) <= r) return { kind: 'body', h, r, nx: cx / r, nz };
+  if (h < 0 && ok) return null;
+  // ovansidan: kanten och öppningen (eller locket)
+  const z = (H + d - Y) / TILT;
+  const q = cx * cx + z * z;
+  if (q > rt * rt) return null;
+  if (g.closed) return { kind: 'lid', h: H - 0.5, r: rt, nx: cx / rt, nz: Math.sqrt(Math.max(0, 1 - q / (rt * rt))), z };
+  const lipW = Math.max(2.1, rt * 0.13);
+  if (q > (rt - lipW) ** 2) return { kind: 'lip', h: H - 0.5, r: rt, nx: cx / rt, z };
+  return { kind: 'in', h: H - 0.5, r: rt, nx: cx / (rt - lipW), z: z / (rt - lipW) };
+}
+// rutan som en spelpixel i krukbilden (utan kontur) träffar, eller -1
+export function potCellAt(form, prof, gx, gy) {
+  const g = geo(form, prof), x = Math.floor(gx) - g.ox, Y = g.HT - 1 - Math.floor(gy) + 0.5;
+  if (x < -HW || x >= HW) return -1;
+  const s = surfAt(prof, g, x, Y);
+  if (!s) return -1;
+  const row = Math.max(0, Math.min(g.rows - 1, Math.floor(s.h / RH))), col = Math.max(0, Math.min(COLS - 1, Math.floor((x + HW) / CW)));
+  return nearMap(prof, g.rows)[cellIx(row, col)];
+}
+// hur många pixlar krukans kant-botten ligger ovanför bildens underkant (för att ställa den på bordet/skivan)
+export function potSink(form, prof) { return Math.round(geo(form, prof).d); }
+
+const dot = (n, v) => n[0] * v[0] + n[1] * v[1] + n[2] * v[2];
+// en kruka som pixelrutnät (utan kontur)
+function potGrid(form, prof, str, fired) {
+  const g = geo(form, prof), { rows, H, ox, oy } = g;
+  const G = grid(g.W, g.HT);
+  const near = str ? nearMap(prof, rows) : null;
+  const mainIx = (() => { const st = str ? potStats(prof, rows, str) : null; return st?.main ? GLAZES.findIndex((q) => q.id === st.main) : -1; })();
+  const colorOf = (gi, x, y, nx) => (gi >= 0 ? glazeCol(gi, fired, x, y, nx) : fired ? CLAY_FIRED : CLAY_COL);
+  const glazeOf = (h, x) => {
+    if (!str) return -1;
+    const row = Math.max(0, Math.min(rows - 1, Math.floor(h / RH))), col = Math.max(0, Math.min(COLS - 1, Math.floor((x + HW) / CW)));
+    return glazeAt(str, near[cellIx(row, col)]);
+  };
+  // ljus + färgton: skuggor drar mot kallt lila, högdagrar mot varmt
+  const shade = (c, n, gi, x, py, wet) => {
+    const dif = Math.max(0, dot(n, LIGHT));
+    let l = 0.3 + 0.86 * dif;
+    if (n[0] > 0.72) l += 0.12 * (n[0] - 0.72) / 0.28;               // reflex från ugnen till höger
+    let out = mul(c, Math.min(1.12, l));
+    out = mix(out, SHADOW, (1 - dif) * 0.22);
+    if (l > 0.98) out = mix(out, WARM, (l - 0.98) * 0.9);
+    const sp = Math.max(0, dot(n, HALF));
+    if (fired && gi >= 0) out = mix(out, 0xffffff, Math.min(0.75, sp ** 70 * 0.95) + sp ** 8 * 0.1);   // blank glasyr: liten skarp glans
+    else if (wet) out = mix(out, 0xffe8d0, sp ** 14 * 0.32);                                 // våt lera glänser lite
+    if (!fired && gi >= 0) out = mul(out, 0.975 + hash(x, py, 11) * 0.045);                  // obränd glasyr: pulverkorn
+    else if (gi < 0) out = mul(out, 0.98 + hash(x, py, 3) * 0.035);
+    return out;
+  };
+  for (let py = 0; py < g.HT; py++) {
+    const Y = g.HT - 1 - py + 0.5;
     for (let x = -HW; x < HW; x++) {
-      const cx = x + 0.5;
-      if (Math.abs(cx) > r) continue;
-      const nx = cx / Math.max(1, r);
-      const col = Math.min(COLS - 1, Math.floor((x + HW) / CW));
-      const g = str ? glazeAt(str, cellIx(row, col)) : -1;
-      let c = colorOf(g, x, py, nx);
-      // ljus från vänster: mörkare åt höger, ljus rand till vänster
-      let sh = 1.04 - 0.36 * Math.max(0, nx) ** 1.4 - 0.12 * Math.max(0, -nx - 0.75);
-      if (!fired && g < 0) sh *= 0.96 + hash(x, py, 3) * 0.06;                  // våt lera: lite ojämn
-      c = mul(c, sh);
-      if (fired && g >= 0 && nx > -0.62 && nx < -0.42 && yb > 2) c = mix(c, 0xffffff, 0.32);   // glans
-      if (!fired && g < 0 && Math.abs(Math.sin(yb * 1.9)) > 0.93) c = mul(c, 0.9);              // drejspår
-      // öppningen överst: mörk insida
-      if (py < 2 && Math.abs(cx) < r - 2 && form !== 'lykta' && form !== 'tekanna') c = mul(c, py === 0 ? 0.42 : 0.6);
-      if (yb === 0) c = mul(c, 0.82);
-      // lyktans hål
-      if (form === 'lykta' && row >= 2 && row <= rows - 4 && (row % 2 === 0) && ((col + (row >> 1)) % 3 === 1) && (yb % RH === 1) && Math.abs(cx) < r - 2) c = fired ? 0xffd870 : 0x3a2620;
-      gset(G, ox + x, py + top, c);
+      const s = surfAt(prof, g, x, Y);
+      if (!s) continue;
+      const gi = glazeOf(s.h, x);
+      let c = colorOf(gi, x, py, s.nx);
+      if (s.kind === 'body') {
+        const slope = (radiusAt(prof, Math.min(H, s.h + 1)) - radiusAt(prof, Math.max(0, s.h - 1))) / 2;
+        const n = [s.nx, -slope, s.nz], l = Math.hypot(...n); n[0] /= l; n[1] /= l; n[2] /= l;
+        c = shade(c, n, gi, x, py, !fired && gi < 0);
+        if (!fired && gi < 0 && Math.abs(Math.sin(s.h * 1.9)) > 0.93) c = mul(c, 0.88);               // drejspår
+        if (s.h < 2.2) c = mul(c, 0.78 + 0.1 * s.h);                                                       // mörkare mot bordet
+        if (!g.closed && s.h > H - 1.1) c = mix(mul(c, 1.08), WARM, 0.2);                                   // kantens framsida
+        const row = Math.floor(s.h / RH);
+        if (form === 'lykta' && row >= 2 && row <= rows - 4 && (row % 2 === 0) && ((Math.floor((x + HW) / CW) + (row >> 1)) % 3 === 1) && (Math.floor(s.h) % RH === 1) && s.nz > 0.45) c = fired ? 0xffd870 : 0x3a2620;
+      } else if (s.kind === 'lip') {
+        // kanten: ljus överkant, ljusast bak till vänster
+        // ytterdelen av kanten ljus, innerdelen (där den viker in) lite mörkare
+        const dist = Math.hypot(x + 0.5, s.z), outer = dist > g.rt - Math.max(1.05, g.rt * 0.065);
+        c = mul(c, (outer ? 1.06 : 0.9) + 0.1 * Math.max(0, -s.nx) + (s.z < 0 ? 0.03 : 0));
+        if (outer) c = mix(c, WARM, 0.2);
+        if (fired && gi >= 0 && s.nx < -0.3 && s.z < 0) c = mix(c, 0xffffff, 0.35);
+      } else if (s.kind === 'in') {
+        // insidan: bakre innerväggen får ljus (från vänster träffar den högra innerväggen), framkanten skuggar
+        const back = Math.max(0, -s.z), front = Math.max(0, s.z);
+        c = mul(c, 0.5 + 0.3 * Math.max(0, s.nx) + 0.22 * back - 0.16 * front);
+        c = mix(c, SHADOW, 0.14 + 0.18 * front + 0.12 * Math.max(0, -s.nx));
+      } else if (s.kind === 'lid') {
+        const n = [s.nx * 0.6, 0.8, s.nz * 0.4], l = Math.hypot(...n); n[0] /= l; n[1] /= l; n[2] /= l;
+        c = shade(c, n, gi, x, py, !fired && gi < 0);
+      }
+      gset(G, ox + x, py, c);
     }
   }
+  const top = oy;
   const at = (x, y, c) => gset(G, ox + x, y + top, c);
   const mc = (nx = 0, x = 0, y = 0) => colorOf(mainIx, x, y, nx);
   if (form === 'tekanna') {

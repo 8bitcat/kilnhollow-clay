@@ -4,7 +4,7 @@
 // ljus – den riktiga färgen kommer i ugnen (en liten förhandsvisning visar hur den blir).
 import { ui, btn, txt, wrap, fit, toast, plank, meter, ICONS, INK, GOLD, PAPER, TEAL, WOOD_TXT, CLAY, BIG, SMALL } from '../ui.js';
 import { workshopBg, drawAt, stars as drawStars } from '../art.js';
-import { potCanvasLive, HW, RH, COLS, CW, cellsValid, cellIx, potStats, glazeQuality, miniPot, half } from '../pottery.js';
+import { potCanvasLive, COLS, cellsValid, cellIx, potStats, glazeQuality, half, potCellAt, potSink } from '../pottery.js';
 import { FORM, GLAZES, GLAZE, VILLAGER, starsFor } from '../data.js';
 import { glazesOwned, rackFree, finishGlaze } from '../state.js';
 import { drawHud, hudClick } from '../hud.js';
@@ -14,6 +14,27 @@ import { play } from '../sound.js';
 import { t } from '../i18n.js';
 
 const SC = 3, CX = 150, BASE = 204;
+
+// fylld ellips i hela pixelrader (skarp pixelkant)
+function pixEllipse(ctx, cx, cy, rx, ry, col) {
+  ctx.fillStyle = col;
+  for (let dy = -Math.floor(ry); dy <= Math.floor(ry); dy++) {
+    const w = Math.round(rx * Math.sqrt(Math.max(0, 1 - (dy / (ry + 0.5)) ** 2)));
+    ctx.fillRect(Math.round(cx - w), Math.round(cy + dy), w * 2, 1);
+  }
+}
+// bordet med en glaseringsskiva (bandsnurra) av järn som krukan står på
+function drawBench(ctx) {
+  ctx.fillStyle = '#2e1d17'; ctx.fillRect(60, BASE + 4, 180, 12);
+  ctx.fillStyle = '#7a4e32'; ctx.fillRect(60, BASE + 2, 180, 3);
+  ctx.fillStyle = '#9a6a44'; ctx.fillRect(60, BASE + 2, 180, 1);
+  // skivans fot och skiva
+  ctx.fillStyle = '#3c3632'; ctx.fillRect(CX - 10, BASE + 4, 20, 6);
+  pixEllipse(ctx, CX, BASE + 5, 62, 5, '#2a2624');
+  pixEllipse(ctx, CX, BASE + 3, 62, 5, '#5c5550');
+  pixEllipse(ctx, CX - 2, BASE + 2, 54, 3, '#77706a');
+  ctx.fillStyle = 'rgba(255,240,220,.35)'; ctx.fillRect(CX - 44, BASE - 1, 30, 1);
+}
 
 export function makeGlasyr(G) {
   const s = G.ensureSave();
@@ -29,18 +50,16 @@ export function makeGlasyr(G) {
   const gi = () => GLAZES.findIndex((g) => g.id === own[gsel].id).toString(36);
 
   // spelpixel → ruta på krukan (eller -1)
-  function cellAt(x, y) {
+  // var krukan står: kant-botten på bordsskivan, framkanten lite nedanför
+  function potRect() {
     const img = potCanvasLive(f.id, pot.prof, '', false);
-    const left = Math.round(CX - (img.width * SC) / 2), top = Math.round(BASE + 2 - img.height * SC);
-    // potGrid har en marginal för pip/handtag; mitten = left + (HW + extraL + 1) * SC
-    const extraL = f.id === 'tekanna' ? 7 : f.id === 'urna' ? 4 : 0;
-    const topPad = f.id === 'tekanna' || f.id === 'lykta' ? 4 : 0;
-    const lx = (x - left) / SC - 1 - extraL - HW, ly = (y - top) / SC - 1 - topPad;
-    const H = f.rows * RH, yb = H - 1 - ly;
-    if (lx < -HW || lx >= HW || yb < 0 || yb >= H) return -1;
-    const row = Math.min(f.rows - 1, Math.floor(yb / RH)), col = Math.min(COLS - 1, Math.floor((lx + HW) / CW));
-    const i = cellIx(row, col);
-    return valid[i] ? i : -1;
+    const w = img.width * SC, h = img.height * SC;
+    return { img, w, h, left: Math.round(CX - w / 2), top: Math.round(BASE + 2 - h + potSink(f.id, pot.prof) * SC) };
+  }
+  function cellAt(x, y) {
+    const { left, top } = potRect();
+    const i = potCellAt(f.id, pot.prof, (x - left) / SC - 1, (y - top) / SC - 1);
+    return i >= 0 && valid[i] ? i : -1;
   }
   function paint(i) {
     if (i < 0) return;
@@ -76,12 +95,18 @@ export function makeGlasyr(G) {
       ctx.drawImage(workshopBg(), 0, 0);
       ctx.fillStyle = 'rgba(20,10,6,.4)'; ctx.fillRect(0, 18, 384, 198);
       drawHud(ctx, s, G, { pause: true });
-      // arbetsbordet
-      ctx.fillStyle = '#3a2620'; ctx.fillRect(70, BASE + 2, 160, 10); ctx.fillStyle = '#8a5a3a'; ctx.fillRect(70, BASE + 2, 160, 3);
+      // ljuskägla från fönstret över arbetsplatsen
+      const lg = ctx.createRadialGradient(CX - 20, 70, 10, CX, 120, 130);
+      lg.addColorStop(0, 'rgba(255,226,170,.22)'); lg.addColorStop(1, 'rgba(255,226,170,0)');
+      ctx.fillStyle = lg; ctx.fillRect(40, 18, 220, 198);
+      // arbetsbordet och glaseringsskivan
+      drawBench(ctx);
+      const pr = potRect();
       const img = potCanvasLive(f.id, pot.prof, str(), false);
-      const w = img.width * SC, h = img.height * SC;
+      // skugga på skivan, åt höger bort från ljuset
+      pixEllipse(ctx, CX + 8, BASE + 3, pr.w * 0.42, 4, 'rgba(30,14,10,.45)');
       ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(img, Math.round(CX - w / 2), Math.round(BASE + 2 - h), w, h);
+      ctx.drawImage(img, pr.left, pr.top, pr.w, pr.h);
       // förhandsvisning: så här blir den bränd
       const prev = half(potCanvasLive(f.id, pot.prof, str(), true));
       ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(196, 150, 46, 50);
