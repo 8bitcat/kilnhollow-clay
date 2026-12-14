@@ -2,9 +2,9 @@
 // Clemmie, till höger ugnen (en lucka per plats, bränner i riktig tid) och hyllan med de färdiga krukorna.
 // Nederst: Krukboken, Bygg (verkstadens steg), och Torget. Bränningen är ett eget moment här: stoppa elden i det
 // gröna. Allt viktigt nås med ett tryck: en lapp på tavlan startar drejningen av just den krukan.
-import { ui, btn, txt, wrap, fit, note, meter, plank, dim, dot, toast, ICONS, INK, GOLD, PAPER, TEAL, CLAY, CREAM, WOOD_TXT, BIG, SMALL } from '../ui.js';
-import { workshopBg, drawWheel, kilnBg, kilnDoor, shelfBoard, drawAt, villagerSprite, pipSprite, stars as drawStars } from '../art.js';
-import { potSprite, half, miniPot } from '../pottery.js';
+import { ui, btn, txt, tw, wrap, fit, note, meter, plank, board, band, dim, dot, toast, ICONS, INK, INK_SOFT, GOLD, GOLD_INK, OK_INK, BAD_INK, PAPER, TEAL, CLAY, CREAM, WOOD_TXT, BIG, SMALL } from '../ui.js';
+import { workshopBg, drawWheel, kilnBg, kilnDoor, shelfBoard, drawAt, drawStanding, shadow, villagerSprite, pipSprite, stars as drawStars, PAL } from '../art.js';
+import { potSprite, miniPot } from '../pottery.js';
 import { FORMS, FORM, GLAZE, VILLAGER, STAGES } from '../data.js';
 import { stageOf, stageN, kilnSlots, shelfCap, fireSecs, formOpen, startPot, kilnFree, loadKiln, tick, bestFor, stageReady, needsCredit, takeCredit, bookBonus, galleryOpen, galleryPending, galleryFull, nextReady } from '../state.js';
 import { owns } from '../kop.js';
@@ -66,21 +66,19 @@ export function makeVerkstad(G) {
   const needle = (tt) => 0.5 - 0.5 * Math.cos(tt * 2.3);
 
   function drawBoard(ctx) {
-    ctx.drawImage(plank(112, 124, false), 4, 24);
-    ctx.fillStyle = '#5a3a26'; ctx.fillRect(9, 36, 102, 108);
-    for (let y = 36; y < 144; y += 2) for (let x = 9 + (y & 2); x < 111; x += 4) { ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fillRect(x, y, 1, 1); }
-    txt(ctx, t('Beställningar'), 60, 28, GOLD, { align: 'center' });
+    ctx.drawImage(board(112, 124), 4, 24);
+    txt(ctx, t('Beställningar'), 60, 27, GOLD, { align: 'center', shadow: '#56321e' });
     s.orders.forEach((o, i) => {
       const x = 10, y = 39 + i * 26, w = 100, h = 24, id = 'order:' + i;
       ui.add(id, x, y, w, h, o);
       const d = ui.pressed === id ? 1 : 0, ready = bestFor(s, o) >= 0;
-      note(ctx, x + d, y + d, w, h, { tint: o.special ? 0xfff0b8 : ready ? 0xe0f0d8 : 0xf1e2c8, pinCol: o.special ? '#e6b84a' : '#c0463a' });
+      note(ctx, x + d, y + d, w, h, { tint: o.special ? 0xfff0a0 : ready ? 0xd8f0b8 : 0xf2e0b8, pinCol: o.special ? '#f6d050' : '#c23e3a' });
       const v = VILLAGER[o.who];
       ctx.drawImage(miniPot(o.form, o.glaze, o.accent), x + 2 + d, y + h - miniPot(o.form, o.glaze, o.accent).height - 1 + d);
-      txt(ctx, fit(t(v.name), 58), x + 22 + d, y + 3 + d, o.special ? '#a06010' : CLAY);
+      txt(ctx, fit(t(v.name), 58), x + 22 + d, y + 3 + d, o.special ? GOLD_INK : CLAY);
       wrap(orderText(o), 74).slice(0, 2).forEach((l, j) => txt(ctx, l, x + 22 + d, y + 10 + j * 6 + d, INK));
-      if (o.special) { ctx.drawImage(ICONS.star, x + w - 9 + d, y + 3 + d); }
-      if (ready) ctx.drawImage(ICONS.check, x + w - 8 + d, y + h - 7 + d);
+      if (o.special) { ctx.drawImage(ICONS.star, x + w - 11 + d, y + 2 + d); }
+      if (ready) ctx.drawImage(ICONS.check, x + w - 11 + d, y + h - 9 + d);
       else if (s.tut < 99 && i === 0 && !G.work && !s.rack.length && !s.kiln.some(Boolean) && !s.shelf.length) {
         const on = ((tm * 3) | 0) % 2; if (on) { ctx.fillStyle = GOLD; ctx.fillRect(x - 2, y - 2, w + 4, 1); ctx.fillRect(x - 2, y + h + 1, w + 4, 1); ctx.fillRect(x - 2, y - 2, 1, h + 4); ctx.fillRect(x + w + 1, y - 2, 1, h + 4); }
       }
@@ -90,23 +88,25 @@ export function makeVerkstad(G) {
     const gas = stageN(s) >= 2;
     ui.add('kiln', KX, KY, KW, KH + 2);
     ctx.drawImage(kilnBg(KW, KH, gas), KX, KY);
-    txt(ctx, gas ? t('Gasugnen') : t('Vedugnen'), KX + KW / 2, KY + 16, '#f6e0c0', { align: 'center', shadow: '#2a1208' });
+    const kn = gas ? t('Gasugnen') : t('Vedugnen'), knw = tw(kn) + 12;
+    band(ctx, Math.round(KX + KW / 2 - knw / 2), KY + 13, knw, 11);
+    txt(ctx, kn, KX + KW / 2, KY + 16, PAPER, { align: 'center', shadow: '#56321e' });
     const n = kilnSlots(s), dw = n > 3 ? 18 : 22, gap = 5, tot = n * dw + (n - 1) * gap, x0 = Math.round(KX + KW / 2 - tot / 2), now = Date.now();
     for (let i = 0; i < n; i++) {
       const k = s.kiln[i], x = x0 + i * (dw + gap), y = KY + 46;
       const done = k && now >= k.end;
       kilnDoor(ctx, x, y, dw, 26, k ? (now - k.start) / (k.end - k.start) : -1, tm, done);
       if (k) {
-        const sp = half(potSprite(k.pot, false));
+        const sp = potSprite(k.pot, false, 0.5);
         ctx.globalAlpha = 0.55; ctx.drawImage(sp, Math.round(x + dw / 2 - sp.width / 2), y + 26 - sp.height); ctx.globalAlpha = 1;
         const lab = done ? (s.shelf.length >= shelfCap(s) ? t('Full') : t('Klar')) : fmt(k.end - now);
-        ctx.fillStyle = INK; ctx.fillRect(x - 2, y - 12, dw + 4, 9);
-        txt(ctx, lab, x + dw / 2, y - 10, done ? '#a0f0a0' : '#ffd890', { align: 'center' });
+        band(ctx, x - 3, y - 14, dw + 6, 10);
+        txt(ctx, lab, x + dw / 2, y - 12, done ? '#a8d65a' : '#fff0a0', { align: 'center', shadow: '#56321e' });
         meter(ctx, x, y + 28, dw, 2, done ? 1 : (now - k.start) / (k.end - k.start), { col: '#f08a30' });
       }
     }
     // rök ur skorstenen när något bränns
-    if (s.kiln.some((k) => k && now < k.end)) for (let i = 0; i < 4; i++) { const py = KY - ((tm * 12 + i * 7) % 26); ctx.fillStyle = `rgba(220,210,200,${0.5 - (KY - py) / 60})`; ctx.fillRect(KX + KW / 2 - 2 + Math.round(Math.sin(tm * 2 + i) * 3), Math.round(py), 3, 3); }
+    if (s.kiln.some((k) => k && now < k.end)) for (let i = 0; i < 4; i++) { const py = KY - ((tm * 12 + i * 7) % 26); const sz = (KY - py) > 12 ? 4 : 3; ctx.fillStyle = (KY - py) > 18 ? 'rgba(240,228,204,.45)' : 'rgba(240,228,204,.8)'; ctx.fillRect(KX + KW / 2 - 2 + Math.round(Math.sin(tm * 2 + i) * 3), Math.round(py), sz, sz - 1); }
   }
   function drawShelf(ctx) {
     const cap = shelfCap(s), y = 146, w = KW;
@@ -115,56 +115,59 @@ export function makeVerkstad(G) {
     const step = w / cap;
     for (let i = 0; i < cap; i++) {
       const p = s.shelf[i], cx = Math.round(KX + step * (i + 0.5));
-      if (!p) { ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(cx - 3, y - 2, 6, 2); continue; }
-      const sp = half(potSprite(p, true));
-      drawAt(ctx, sp, cx, y - 1);
+      if (!p) { ctx.fillStyle = 'rgba(30,26,20,.26)'; ctx.fillRect(cx - 4, y - 1, 8, 1); continue; }
+      drawStanding(ctx, potSprite(p, true, 0.5), cx, y);
     }
     const full = s.shelf.length >= cap;
-    txt(ctx, t('Hyllan {0}/{1}', s.shelf.length, cap), KX + w, y + 6, full ? '#ff9a7a' : WOOD_TXT, { align: 'right' });
+    txt(ctx, t('Hyllan {0}/{1}', s.shelf.length, cap), KX + w, y + 7, full ? '#ff9a84' : WOOD_TXT, { align: 'right', shadow: '#56321e' });
   }
   function drawRack(ctx) {
     // torkhyllan = fönsterbänken: glaserade krukor som väntar på ugnen
-    s.rack.forEach((p, i) => { const sp = half(potSprite(p, false)); drawAt(ctx, sp, 166 + i * 26, 81); });
-    if (s.rack.length) txt(ctx, t('Torkar'), 192, 36, '#3a5a6a', { align: 'center' });
+    s.rack.forEach((p, i) => drawStanding(ctx, potSprite(p, false, 0.5), 166 + i * 26, 82));
+    if (s.rack.length) { const w = tw(t('Torkar')) + 10; band(ctx, 192 - (w >> 1), 33, w, 10); txt(ctx, t('Torkar'), 192, 35, PAPER, { align: 'center', shadow: '#56321e' }); }
   }
   function drawFire(ctx) {
     dim(ctx, 0.55);
     const w = 260, h = 118, x = 62, y = 50;
     ctx.drawImage(plank(w, h), x, y);
-    txt(ctx, t('Bränning'), x + 18, y + 6, GOLD, { font: BIG, shadow: '#2a1a12' });
-    txt(ctx, t('Stoppa elden när visaren är i det gröna!'), x + w / 2, y + 22, PAPER, { align: 'center' });
+    txt(ctx, t('Bränning'), x + 18, y + 6, GOLD, { font: BIG, shadow: '#56321e' });
+    txt(ctx, t('Stoppa elden när visaren är i det gröna!'), x + w / 2, y + 24, INK, { align: 'center' });
     const bx = x + 20, by = y + 40, bw = w - 40, bh = 14;
-    ctx.fillStyle = INK; ctx.fillRect(bx - 2, by - 2, bw + 4, bh + 4);
-    for (let i = 0; i < bw; i++) { const k = i / bw; ctx.fillStyle = `rgb(${(80 + 175 * k) | 0},${(90 + 60 * Math.sin(k * Math.PI)) | 0},${(160 - 140 * k) | 0})`; ctx.fillRect(bx + i, by, 1, bh); }
+    // termometern: platta färgfält från svalt (blått) till varmt (rött), den gröna zonen och visaren
+    ctx.fillStyle = '#56321e'; ctx.fillRect(bx - 2, by - 1, bw + 4, bh + 2); ctx.fillRect(bx - 1, by - 2, bw + 2, bh + 4);
+    const HEAT = ['#3e9ad0', '#6cc4e4', '#a8e4f0', '#fff0a0', '#f6d050', '#e8604c', '#c23e3a'];
+    for (let i = 0; i < bw; i++) { ctx.fillStyle = HEAT[Math.min(HEAT.length - 1, Math.floor((i / bw) * HEAT.length))]; ctx.fillRect(bx + i, by, 1, bh); }
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(bx, by, bw, 2); ctx.fillStyle = 'rgba(30,26,20,.25)'; ctx.fillRect(bx, by + bh - 2, bw, 2);
     const zx = Math.round(bx + (fire.c - fire.w / 2) * bw), zw = Math.round(fire.w * bw);
-    ctx.fillStyle = 'rgba(90,220,110,.75)'; ctx.fillRect(zx, by, zw, bh);
-    ctx.fillStyle = '#d8ffd8'; ctx.fillRect(zx, by - 2, 1, bh + 4); ctx.fillRect(zx + zw - 1, by - 2, 1, bh + 4);
+    ctx.fillStyle = '#67a63e'; ctx.fillRect(zx, by, zw, bh); ctx.fillStyle = '#86c04a'; ctx.fillRect(zx, by, zw, 2); ctx.fillStyle = '#4c8a36'; ctx.fillRect(zx, by + bh - 2, zw, 2);
+    ctx.fillStyle = '#a8d65a'; ctx.fillRect(zx, by - 2, 1, bh + 4); ctx.fillRect(zx + zw - 1, by - 2, 1, bh + 4);
     const p = fire.res ? fire.res.p : needle(fire.t), nx = Math.round(bx + p * bw);
-    ctx.fillStyle = '#ffffff'; ctx.fillRect(nx - 1, by - 5, 3, bh + 10);
-    ctx.fillStyle = INK; ctx.fillRect(nx, by - 4, 1, bh + 8);
-    txt(ctx, t('Svalt'), bx, by + bh + 4, '#a0c8e0'); txt(ctx, t('Varmt'), bx + bw, by + bh + 4, '#f0a080', { align: 'right' });
-    const sp = half(potSprite(fire.pot, false)); drawAt(ctx, sp, x + 32, y + h - 8);
-    if (fire.res) txt(ctx, fire.res.label, x + w / 2, y + 86, fire.res.mult > 1.05 ? '#a0f0a0' : fire.res.mult >= 1 ? GOLD : '#ffb090', { font: BIG, align: 'center', shadow: '#1a0e08' });
+    ctx.fillStyle = '#3a2420'; ctx.fillRect(nx - 2, by - 5, 5, bh + 10);
+    ctx.fillStyle = '#fff8ec'; ctx.fillRect(nx - 1, by - 4, 3, bh + 8);
+    ctx.fillStyle = '#d8c8ac'; ctx.fillRect(nx + 1, by - 4, 1, bh + 8);
+    txt(ctx, t('Svalt'), bx, by + bh + 5, '#2a70b0'); txt(ctx, t('Varmt'), bx + bw, by + bh + 5, '#c23e3a', { align: 'right' });
+    drawStanding(ctx, potSprite(fire.pot, false, 0.5), x + 32, y + h - 9);
+    if (fire.res) txt(ctx, fire.res.label, x + w / 2, y + 86, fire.res.mult > 1.05 ? OK_INK : fire.res.mult >= 1 ? GOLD_INK : BAD_INK, { font: BIG, align: 'center' });
     else btn(ctx, 'fire:stop', x + 70, y + 78, 140, 26, t('Stoppa elden'), { style: 'red', font: BIG, icon: ICONS.flame });
   }
   function drawPicker(ctx) {
     dim(ctx, 0.6);
     const w = 330, h = 150, x = 27, y = 36;
     ctx.drawImage(plank(w, h), x, y);
-    txt(ctx, t('Vad ska du dreja?'), x + 18, y + 6, GOLD, { font: BIG, shadow: '#2a1a12' });
-    btn(ctx, 'pick:close', x + w - 20, y + 4, 15, 13, '', { style: 'paper', icon: ICONS.cross });
+    txt(ctx, t('Vad ska du dreja?'), x + 18, y + 6, GOLD, { font: BIG, shadow: '#56321e' });
+    btn(ctx, 'pick:close', x + w - 20, y + 3, 15, 13, '', { style: 'paper', icon: ICONS.cross });
     FORMS.forEach((f, i) => {
       const cx = x + 10 + (i % 3) * 104, cy = y + 24 + ((i / 3) | 0) * 60, open = formOpen(s, f.id), id = 'pick:' + f.id;
       if (open) ui.add(id, cx, cy, 100, 56, f.id); else ui.add('pick:locked', cx, cy, 100, 56, f.id);
       const d = ui.pressed === id ? 1 : 0;
-      note(ctx, cx + d, cy + d, 100, 56, { tint: open ? 0xf1e2c8 : 0xc8b8a0, pin: false });
+      note(ctx, cx + d, cy + d, 100, 56, { tint: open ? 0xf2e0b8 : 0xc8bca8, pin: false });
       const ic = miniPot(f.id, null, null, false);
-      ctx.drawImage(ic, cx + 6 + d, cy + 48 - ic.height + d);
-      txt(ctx, t(f.name), cx + 28 + d, cy + 6 + d, open ? INK : '#7a6a58', { font: BIG });
+      ctx.drawImage(ic, cx + 15 - (ic.width >> 1) + d, cy + 50 - ic.height + d);
+      txt(ctx, t(f.name), cx + 30 + d, cy + 6 + d, open ? INK : '#7a6a58', { font: BIG });
       if (open) {
-        ctx.drawImage(ICONS.clay, cx + 28 + d, cy + 20 + d); txt(ctx, t('{0} lera', f.clay), cx + 37 + d, cy + 21 + d, s.clay >= f.clay ? INK : '#c0463a');
-        ctx.drawImage(ICONS.coin, cx + 28 + d, cy + 31 + d); txt(ctx, t('ca {0}', f.base), cx + 36 + d, cy + 31 + d, INK);
-      } else { ctx.drawImage(ICONS.lock, cx + 28 + d, cy + 20 + d); wrap(t('Låses upp i {0}', t(STAGES[f.stage - 1].name)), 66).forEach((l, j) => txt(ctx, l, cx + 28 + d, cy + 30 + j * 7 + d, '#5a4a3a')); }
+        ctx.drawImage(ICONS.clay, cx + 30 + d, cy + 20 + d); txt(ctx, t('{0} lera', f.clay), cx + 42 + d, cy + 22 + d, s.clay >= f.clay ? INK : BAD_INK);
+        ctx.drawImage(ICONS.coin, cx + 30 + d, cy + 32 + d); txt(ctx, t('ca {0}', f.base), cx + 42 + d, cy + 34 + d, INK);
+      } else { ctx.drawImage(ICONS.lock, cx + 30 + d, cy + 18 + d); wrap(t('Låses upp i {0}', t(STAGES[f.stage - 1].name)), 64).forEach((l, j) => txt(ctx, l, cx + 30 + d, cy + 30 + j * 7 + d, '#5a4a3a')); }
     });
   }
 
@@ -197,7 +200,7 @@ export function makeVerkstad(G) {
       drawBoard(ctx);
       drawRack(ctx);
       drawWheel(ctx, 192, 124, 32, tm, 0.25);
-      if (stageN(s) >= 3) { drawWheel(ctx, 244, 136, 14, tm, 1.2); drawAt(ctx, pipSprite(tm), 236, 154); }
+      if (stageN(s) >= 3) { drawWheel(ctx, 244, 136, 14, tm, 1.2); drawStanding(ctx, pipSprite(tm), 234, 158); }
       drawKiln(ctx);
       drawShelf(ctx);
       // knappar

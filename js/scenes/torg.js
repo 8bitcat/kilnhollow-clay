@@ -2,9 +2,9 @@
 // (guldbubbla = dagens specialbeställning). Ett tryck på en bybo lämnar den bästa krukan som passar: mynt,
 // stjärnor och dricks flyger upp. Krukor som ingen beställt kan säljas för halva priset. Lerhandlaren Olle säljer
 // lera. När tavlan är tom är dagen klar, och nästa dags beställningar kommer.
-import { ui, btn, txt, tw, wrap, fit, toast, plank, note, dim, ICONS, INK, GOLD, PAPER, CREAM, WOOD_TXT, BIG, SMALL } from '../ui.js';
-import { marketBg, drawStall, drawAt, x2, villagerSprite, animalSprite, bubble, stars as drawStars } from '../art.js';
-import { potSprite, half, miniPot } from '../pottery.js';
+import { ui, btn, txt, tw, wrap, fit, toast, plank, note, dim, ICONS, INK, INK_SOFT, GOLD, GOLD_INK, PAPER, CREAM, WOOD_TXT, BIG, SMALL } from '../ui.js';
+import { marketBg, drawStall, drawAt, drawStanding, villagerSprite, animalSprite, bubble, selout, PAL, stars as drawStars } from '../art.js';
+import { potSprite, miniPot } from '../pottery.js';
 import { VILLAGER, GLAZE, FORM, CLAY_PACK, CLAY_PRICE } from '../data.js';
 import { bestFor, deliver, sellRest, potFits, endDay, priceOf, buyClay, shelfCap } from '../state.js';
 import { drawHud, hudClick } from '../hud.js';
@@ -62,34 +62,39 @@ export function makeTorg(G) {
       drawHud(ctx, s, G);
       // ståndet med hyllans krukor
       drawStall(ctx, 96, 104, 180);
-      txt(ctx, t('Kilnhollows krukor'), 186, 117, '#3a2620', { align: 'center' });
+      txt(ctx, fit(t('Kilnhollows krukor'), 116), 186, 117, PAPER, { align: 'center', shadow: '#56321e' });
       s.shelf.forEach((p, j) => {
-        const sp = half(potSprite(p, true)), x = 112 + (j % 8) * 20, y = 150;
+        const sp = potSprite(p, true, 0.5), x = 112 + (j % 8) * 20, y = 150;
         const wanted = s.orders.some((o) => potFits(p, o));
-        drawAt(ctx, sp, x, y);
-        if (wanted) { ctx.fillStyle = '#6ac46a'; ctx.fillRect(x - 1, y + 2, 3, 2); }
+        drawStanding(ctx, sp, x, y);
+        if (wanted) { ctx.fillStyle = '#386c2e'; ctx.fillRect(x - 2, y + 2, 5, 4); ctx.fillStyle = '#86c04a'; ctx.fillRect(x - 1, y + 3, 3, 2); }
       });
-      if (!s.shelf.length && !talk) txt(ctx, t('Ståndet är tomt - bränn krukor i ugnen'), 186, 140, '#5a3a26', { align: 'center' });
+      if (!s.shelf.length && !talk) { const m = t('Ståndet är tomt - bränn krukor i ugnen'), w = tw(m) + 10; note(ctx, 186 - (w >> 1), 132, w, 11, { pin: false }); txt(ctx, m, 186, 135, INK, { align: 'center' }); }
       // byborna
       for (const sp of spots()) {
         const v = VILLAGER[sp.o.who], dx = shake?.i === sp.i ? Math.round(Math.sin(tm * 60) * 2) : 0;
         const id = 'v:' + sp.i, d = ui.pressed === id ? 1 : 0;
-        const img = x2(villagerSprite(v, tm, sp.i));
+        const img = villagerSprite(v, tm, sp.i);
         const bob = Math.round(Math.sin(tm * 2 + sp.i) * 0.6);
         ui.add(id, sp.x - 16, sp.y - 60, 32, 60, sp.i);
-        drawAt(ctx, img, sp.x + dx, sp.y + d + bob);
+        drawStanding(ctx, img, sp.x + dx, sp.y + d);
+        void bob;
         const ic = miniPot(sp.o.form, sp.o.glaze, sp.o.accent);
         const nm = fit(t(v.name), Math.min(56, 220 / Math.max(1, s.orders.length)) - 6), iw = Math.max(ic.width, 22, tw(nm));
         const [bx, by] = bubble(ctx, sp.x, sp.y - img.height - 2, iw, ic.height + 8, sp.o.special);
         ctx.drawImage(ic, bx + ((iw - ic.width) >> 1), by);
         txt(ctx, nm, bx + (iw >> 1), by + ic.height + 1, '#5a3a26', { align: 'center' });
-        if (sp.o.special) ctx.drawImage(ICONS.star, bx - 6, by - 4);
-        if (bestFor(s, sp.o) >= 0 && ((tm * 2) | 0) % 2) ctx.drawImage(ICONS.check, sp.x + 10, sp.y - img.height - 4);
+        if (sp.o.special) ctx.drawImage(ICONS.star, bx - 8, by - 6);
+        if (bestFor(s, sp.o) >= 0 && ((tm * 2) | 0) % 2) ctx.drawImage(ICONS.check, sp.x + 9, sp.y - img.height - 4);
       }
       // lerhandlaren Olle till höger
-      const olle = x2(animalSprite('mullvad', 0xd08a3a, (tm % 5) > 4.85));
-      drawAt(ctx, olle, 352, 176);
-      ctx.fillStyle = '#3a2620'; ctx.fillRect(334, 177, 38, 4); ctx.fillStyle = '#a8673f'; ctx.fillRect(335, 176, 36, 3);
+      const olle = animalSprite('mullvad', 0xd08a3a, (tm % 5) > 4.85);
+      // Olle står på en lerlåda
+      { const T = PAL.tra, c6 = (c) => '#' + c.toString(16).padStart(6, '0'), R = (x, y, w, h, c) => { ctx.fillStyle = c6(c); ctx.fillRect(x, y, w, h); };
+        ctx.fillStyle = 'rgba(30,26,20,.26)'; ctx.fillRect(334, 183, 40, 2);
+        R(335, 170, 34, 13, selout(T[2])); R(336, 171, 32, 11, T[2]); R(336, 171, 32, 1, T[0]); R(336, 172, 1, 10, T[1]); R(336, 176, 32, 1, T[3]); R(336, 181, 32, 1, T[3]); R(352, 172, 1, 9, T[3]);
+        R(340, 166, 24, 5, selout(0xa8673f)); R(341, 166, 22, 4, 0xa8673f); R(341, 166, 22, 1, 0xc8885a); }
+      drawAt(ctx, olle, 352, 168);
       btn(ctx, 'lera', 320, 184, 60, 24, t('Lera +{0}', CLAY_PACK), { style: 'clay', font: SMALL, icon: ICONS.clay, sub: t('{0} mynt', CLAY_PRICE), disabled: s.coins < CLAY_PRICE });
       // knappar
       btn(ctx, 'hem', 4, 186, 74, 24, t('Verkstan'), { style: 'wood', font: SMALL, icon: ICONS.back });
@@ -98,12 +103,12 @@ export function makeTorg(G) {
       // effekter
       for (const f of fx) {
         const k = Math.min(1, f.t / 0.5);
-        if (f.pot) { const sp = half(potSprite(f.pot, true)); if (f.t < 0.5) drawAt(ctx, sp, f.x + (f.tx - f.x) * k, f.y + (f.ty - f.y) * k - Math.sin(k * Math.PI) * 20); }
-        else if (f.t > 0) { const yy = f.y - f.t * 22; ctx.globalAlpha = Math.max(0, 1 - f.t / 1.4); if (f.icon) ctx.drawImage(f.icon, f.x - 8, yy); txt(ctx, f.text, f.x, yy, f.col, { font: BIG, shadow: '#3a2620' }); ctx.globalAlpha = 1; }
+        if (f.pot) { const sp = potSprite(f.pot, true, 0.5); if (f.t < 0.5) drawAt(ctx, sp, Math.round(f.x + (f.tx - f.x) * k), Math.round(f.y + (f.ty - f.y) * k - Math.sin(k * Math.PI) * 20)); }
+        else if (f.t > 0) { const yy = Math.round(f.y - f.t * 22); if (f.t < 1.1 || ((f.t * 10) | 0) % 2) { if (f.icon) ctx.drawImage(f.icon, f.x - 11, yy - 1); txt(ctx, f.text, f.x, yy, f.col, { font: BIG, shadow: '#56321e' }); } }
       }
       if (talk) {
         const lines = wrap(talk.text, 90);
-        const [bx, by] = bubble(ctx, Math.max(56, Math.min(328, talk.x)), talk.y - 22, 90, lines.length * 7);
+        const [bx, by] = bubble(ctx, Math.max(56, Math.min(328, talk.x)), Math.min(talk.y - 22, 84), 90, lines.length * 7);
         lines.forEach((l, i) => txt(ctx, l, bx, by + i * 7, INK));
       }
       const h0 = hint(s, 'torg');
@@ -114,11 +119,11 @@ export function makeTorg(G) {
         dim(ctx, 0.6);
         const w = 220, hh = 112, x = 82, y = 52;
         ctx.drawImage(plank(w, hh), x, y);
-        txt(ctx, t('Dag {0} klar!', summary.day), x + w / 2, y + 8, GOLD, { font: BIG, align: 'center', shadow: '#2a1a12' });
-        txt(ctx, t('Alla beställningar är lämnade.'), x + w / 2, y + 24, PAPER, { align: 'center' });
-        ctx.drawImage(ICONS.coin, x + 60, y + 38); txt(ctx, '+' + summary.coins, x + 70, y + 38, '#fff0b0', { font: BIG });
-        ctx.drawImage(ICONS.star, x + 120, y + 38); txt(ctx, '+' + summary.stars, x + 130, y + 38, '#ffe070', { font: BIG });
-        txt(ctx, t('Nya beställningar väntar på tavlan.'), x + w / 2, y + 56, WOOD_TXT, { align: 'center' });
+        txt(ctx, t('Dag {0} klar!', summary.day), x + w / 2, y + 6, GOLD, { font: BIG, align: 'center', shadow: '#56321e' });
+        txt(ctx, t('Alla beställningar är lämnade.'), x + w / 2, y + 26, INK, { align: 'center' });
+        ctx.drawImage(ICONS.coin, x + 58, y + 38); txt(ctx, '+' + summary.coins, x + 70, y + 39, GOLD_INK, { font: BIG });
+        ctx.drawImage(ICONS.star, x + 118, y + 38); txt(ctx, '+' + summary.stars, x + 130, y + 39, GOLD_INK, { font: BIG });
+        txt(ctx, t('Nya beställningar väntar på tavlan.'), x + w / 2, y + 58, INK_SOFT, { align: 'center' });
         btn(ctx, 'sum:ok', x + w / 2 - 55, y + hh - 32, 110, 22, t('Till verkstan'), { style: 'main', font: BIG, icon: ICONS.arrow });
       }
     },

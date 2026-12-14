@@ -12,27 +12,28 @@ export function nextGoal(s) {
   return { title: t('Krukboken {0}/{1}', bookCount(s), bookTotal()), coins: null, stars: null, book: bookCount(s) / bookTotal() };
 }
 export function drawHud(ctx, s, G, { pause = false } = {}) {
-  ctx.fillStyle = '#2a1a12'; ctx.fillRect(0, 0, 384, HUD_H);
-  ctx.fillStyle = '#4a3020'; ctx.fillRect(0, 1, 384, HUD_H - 3);
-  ctx.fillStyle = '#6a4430'; ctx.fillRect(0, 1, 384, 1);
-  ctx.fillStyle = INK; ctx.fillRect(0, HUD_H - 2, 384, 2);
-  txt(ctx, t('Dag {0}', s.day), 4, 2, GOLD, { font: BIG, shadow: '#1a0e08' });
-  txt(ctx, fit(t(stageOf(s).name), 60), 4, 11, WOOD_TXT);
+  // träbandet: ljus överkant, en fog i mitten, mörk underkant och en platt skugga under
+  const R = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+  R(0, 0, 384, HUD_H, '#a46a3a'); R(0, 0, 384, 1, '#c98e52'); R(0, 1, 384, 1, '#b67c46'); R(0, 15, 384, 1, '#7c4a2a'); R(0, 16, 384, 1, '#56321e');
+  R(0, 17, 384, 1, 'rgba(30,26,20,.35)');
+  R(63, 2, 1, 13, '#7c4a2a'); R(64, 2, 1, 13, '#c98e52');
+  txt(ctx, t('Dag {0}', s.day), 4, 2, GOLD, { font: BIG, shadow: '#56321e' });
+  txt(ctx, fit(t(stageOf(s).name), 58), 4, 11, WOOD_TXT);
   // mynt, lera (+), stjärnor
-  let x = 68;
-  ctx.drawImage(ICONS.coin, x, 3); txt(ctx, String(Math.floor(s.coins)), x + 8, 3, '#fff0b0', { font: BIG }); x += 44;
-  ctx.drawImage(ICONS.clay, x, 4); txt(ctx, String(s.clay), x + 9, 3, '#f0c8a0', { font: BIG });
-  btn(ctx, 'hud:clay', x + 26, 2, 11, 11, '+', { style: 'clay', font: SMALL, data: { pack: CLAY_PACK, price: CLAY_PRICE } }); x += 42;
-  ctx.drawImage(ICONS.star, x, 4); txt(ctx, String(s.stars), x + 8, 3, '#ffe9a0', { font: BIG }); x += 34;
+  let x = 67;
+  ctx.drawImage(ICONS.coin, x, 3); txt(ctx, String(Math.floor(s.coins)), x + 11, 4, '#fff4dc', { font: BIG, shadow: '#56321e' }); x += 46;
+  ctx.drawImage(ICONS.clay, x, 4); txt(ctx, String(s.clay), x + 12, 4, '#fff4dc', { font: BIG, shadow: '#56321e' });
+  btn(ctx, 'hud:clay', x + 31, 2, 12, 13, '+', { style: 'clay', font: SMALL, data: { pack: CLAY_PACK, price: CLAY_PRICE } }); x += 49;
+  ctx.drawImage(ICONS.star, x, 3); txt(ctx, String(s.stars), x + 11, 4, '#fff4dc', { font: BIG, shadow: '#56321e' }); x += 34;
   // nästa mål
   const g = nextGoal(s);
-  txt(ctx, fit(g.title, 120), x, 2, PAPER);
+  txt(ctx, fit(g.title, 118), x, 2, PAPER, { shadow: '#56321e' });
   if (g.coins) {
-    ctx.drawImage(ICONS.coin, x, 10); meter(ctx, x + 7, 11, 44, 3, g.coins[0] / g.coins[1], { col: '#e6b84a' });
-    ctx.drawImage(ICONS.star, x + 56, 10); meter(ctx, x + 63, 11, 44, 3, g.stars[0] / g.stars[1], { col: '#e6b84a' });
-  } else meter(ctx, x, 11, 108, 3, g.book);
-  btn(ctx, 'hud:shop', 346, 1, 17, 15, '', { style: 'paper', icon: ICONS.bag });
-  btn(ctx, pause ? 'hud:pause' : 'hud:gear', 366, 1, 17, 15, '', { style: pause ? 'wood' : 'paper', icon: pause ? ICONS.pause : ICONS.gear });
+    meter(ctx, x + 1, 11, 52, 3, g.coins[0] / g.coins[1], { col: '#f6d050' });
+    meter(ctx, x + 60, 11, 52, 3, g.stars[0] / g.stars[1], { col: '#f6d050' });
+  } else meter(ctx, x + 1, 11, 110, 3, g.book);
+  btn(ctx, 'hud:shop', 344, 1, 19, 15, '', { style: 'paper', icon: ICONS.bag });
+  btn(ctx, pause ? 'hud:pause' : 'hud:gear', 364, 1, 19, 15, '', { style: pause ? 'wood' : 'paper', icon: pause ? ICONS.pause : ICONS.gear });
 }
 export function hudClick(G, r) {
   const id = r.id;

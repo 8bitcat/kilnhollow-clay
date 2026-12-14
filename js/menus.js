@@ -2,8 +2,8 @@
 // inställningar, dagens gåva (sju kort + svit), «Fler spel från 8bitcat», spelets egen notisfråga, belöningsrutan,
 // paus och erbjudandena (startpaketet efter dag 3, rakuugnen när ugnen varit flaskhals). Allt på träbrickor
 // med lersigill och papperslappar, i Kilnhollows jordfärger.
-import { ui, btn, txt, tw, wrap, fit, note, dim, plank, panel, toggle, ICONS, GOLD, INK, PAPER, CLAY, TEAL, WOOD_TXT, BIG, SMALL } from './ui.js';
-import { stars, clemmieSprite, drawAt, x2 } from './art.js';
+import { ui, btn, txt, tw, wrap, fit, note, dim, plank, panel, toggle, band, ICONS, GOLD, GOLD_INK, INK, INK_SOFT, PAPER, CLAY, TEAL, WOOD_TXT, BIG, SMALL } from './ui.js';
+import { stars, clemmieSprite, drawAt, drawStanding } from './art.js';
 import { formIcon, miniPot } from './pottery.js';
 import { play, isMuted, setMuted, isMusicOff, setMusicOff } from './sound.js';
 import { t, LANG, setLang } from './i18n.js';
@@ -51,11 +51,10 @@ const open = (u) => { try { window.open(u, '_blank'); } catch { /* ok */ } };
 
 // sviten: en liten lerkruka med låga och antalet dagar
 export function streakBadge(ctx, x, y, n, tm = 0) {
-  const w = tw(String(n), BIG) + 20;
-  ctx.fillStyle = INK; ctx.fillRect(x, y, w, 13);
-  ctx.fillStyle = '#5a3a26'; ctx.fillRect(x + 1, y + 1, w - 2, 11);
+  const w = tw(String(n), BIG) + 22;
+  band(ctx, x, y, w, 14);
   ctx.drawImage(ICONS.flame, x + 3, y + 3 + (((tm * 4) | 0) % 2 ? 0 : 1));
-  txt(ctx, String(n), x + 13, y + 3, n > 0 ? GOLD : '#a89478', { font: BIG });
+  txt(ctx, String(n), x + 14, y + 3, n > 0 ? GOLD : '#e0c890', { font: BIG, shadow: '#56321e' });
   return w;
 }
 
@@ -101,7 +100,7 @@ export function makeMenus(G) {
       else if (kind === 'pause') drawPause(ctx);
       else if (kind === 'offer') drawOffer(ctx);
       else if (kind === 'guide') drawGuide(ctx);
-      if (flash && flashT > 0) { const w = tw(flash) + 10; ctx.fillStyle = INK; ctx.fillRect(192 - (w >> 1), 200, w, 11); txt(ctx, flash, 192, 203, GOLD, { align: 'center' }); }
+      if (flash && flashT > 0) { const w = tw(flash) + 14; band(ctx, 192 - (w >> 1), 200, w, 11); txt(ctx, flash, 192, 203, PAPER, { align: 'center', shadow: '#56321e' }); }
     },
     async click(r) {
       const id = r.id;
@@ -161,15 +160,15 @@ export function makeMenus(G) {
   function drawGuide(ctx) {
     const g = GUIDE[gStep], [rx, ry, rw, rh] = g.r;
     // allt utom knappen blir mörkare
-    ctx.fillStyle = 'rgba(20,12,8,0.62)';
+    ctx.fillStyle = 'rgba(30,22,18,0.62)';
     ctx.fillRect(0, 0, 384, ry); ctx.fillRect(0, ry + rh, 384, 216 - ry - rh); ctx.fillRect(0, ry, rx, rh); ctx.fillRect(rx + rw, ry, 384 - rx - rw, rh);
     const on = ((tm * 3) | 0) % 2;
-    ctx.fillStyle = on ? GOLD : '#fff4c8';
+    ctx.fillStyle = on ? '#f6d050' : '#fff8ec';
     ctx.fillRect(rx - 2, ry - 2, rw + 4, 2); ctx.fillRect(rx - 2, ry + rh, rw + 4, 2); ctx.fillRect(rx - 2, ry, 2, rh); ctx.fillRect(rx + rw, ry, 2, rh);
     // lappen med Clemmie
     const [nx, ny, nw] = g.n, lines = wrap(t(g.text), nw - 52), nh = Math.max(46, lines.length * 8 + 40);
     note(ctx, nx, ny, nw, nh, { tint: 0xfff4d0 });
-    drawAt(ctx, x2(clemmieSprite(tm)), nx + 21, ny + nh - 5);
+    drawStanding(ctx, clemmieSprite(tm), nx + 21, ny + nh - 6);
     txt(ctx, t('Guide {0} av {1}', gStep + 1, GUIDE.length), nx + 42, ny + 6, CLAY);
     lines.forEach((l, i) => txt(ctx, l, nx + 42, ny + 16 + i * 8, INK));
     const last = gStep === GUIDE.length - 1;
@@ -178,11 +177,11 @@ export function makeMenus(G) {
   }
   function drawSettings(ctx) {
     const [x, y] = panel(ctx, 300, 186, t('Inställningar'));
-    const row = (i, label, id, on) => { const yy = y + 26 + i * 17; txt(ctx, label, x + 14, yy + 2, PAPER); toggle(ctx, id, x + 130, yy, on); };
+    const row = (i, label, id, on) => { const yy = y + 26 + i * 17; txt(ctx, label, x + 14, yy + 3, INK); toggle(ctx, id, x + 130, yy, on); };
     row(0, t('Musik'), 'm:musik', !isMusicOff());
     row(1, t('Ljud'), 'm:ljud', !isMuted());
     row(2, t('Påminnelser'), 'm:notis', notisOn());
-    txt(ctx, t('Språk'), x + 14, y + 79, PAPER);
+    txt(ctx, t('Språk'), x + 14, y + 80, INK);
     btn(ctx, 'm:lang:sv', x + 130, y + 76, 52, 13, 'SVENSKA', { style: 'paper', font: SMALL, sel: LANG === 'sv' });
     btn(ctx, 'm:lang:en', x + 186, y + 76, 52, 13, 'ENGLISH', { style: 'paper', font: SMALL, sel: LANG === 'en' });
     btn(ctx, 'm:restore', x + 14, y + 100, 132, 16, t('Återställ köp'), { style: 'paper', font: SMALL });
@@ -192,24 +191,24 @@ export function makeMenus(G) {
     if (G.scene?.name !== 'start') btn(ctx, 'm:home', x + 14, y + 144, 132, 18, t('Till start'), { style: 'wood', font: SMALL, icon: ICONS.back });
     else if (G.hasSave()) btn(ctx, 'm:new', x + 14, y + 144, 132, 18, confirmNew > 0 ? t('Säker? Tryck igen') : t('Börja om'), { style: 'paper', font: SMALL });
     btn(ctx, 'm:guide', x + 154, y + 144, 132, 18, t('Visa guiden'), { style: 'paper', font: SMALL, icon: ICONS.book });
-    txt(ctx, 'Kilnhollow ' + VERSION + ' · 8bitcat', x + 286, y + 172, '#c8a888', { align: 'right' });
+    txt(ctx, 'Kilnhollow ' + VERSION + ' · 8bitcat', x + 286, y + 172, INK_SOFT, { align: 'right' });
   }
   function giftCard(ctx, i, cx, cy, cw, ch, cur, ready) {
     const c = CARDS[i], done = i < cur || (i === cur && !ready), now = i === cur && ready;
-    note(ctx, cx, cy, cw, ch, { pin: now, tint: now ? 0xfff0c0 : done ? 0xc8b898 : 0xf1e2c8 });
+    note(ctx, cx, cy, cw, ch, { pin: now, tint: now ? 0xfff0a0 : done ? 0xc8bca8 : 0xf2e0b8 });
     txt(ctx, t('Dag {0}', i + 1), cx + (cw >> 1), cy + 4, CLAY, { align: 'center' });
     const mid = cy + 22;
     if (c.kind === 'mystery') {
-      ctx.fillStyle = INK; ctx.fillRect(cx + (cw >> 1) - 8, mid - 8, 16, 14); ctx.fillStyle = TEAL; ctx.fillRect(cx + (cw >> 1) - 7, mid - 7, 14, 12);
-      txt(ctx, '?', cx + (cw >> 1), mid - 4, '#ffffff', { font: BIG, align: 'center' });
+      const gi = ICONS.gift; ctx.drawImage(gi, cx + (cw >> 1) - (gi.width >> 1) - 6, mid - (gi.height >> 1));
+      txt(ctx, '?', cx + (cw >> 1) + 7, mid - 5, '#a04a2e', { font: BIG, align: 'center', shadow: '#f6d050' });
       txt(ctx, t('Mysterium'), cx + (cw >> 1), cy + ch - 10, INK, { align: 'center' });
     } else {
-      ctx.drawImage(ICONS.coin, cx + (cw >> 1) - 9, mid - 4); ctx.drawImage(ICONS.clay, cx + (cw >> 1) + 2, mid - 4);
+      ctx.drawImage(ICONS.coin, cx + (cw >> 1) - 11, mid - 6); ctx.drawImage(ICONS.clay, cx + (cw >> 1) + 1, mid - 5);
       txt(ctx, '+' + c.kr, cx + (cw >> 1), cy + ch - 17, INK, { align: 'center' });
       txt(ctx, t('{0} lera', c.lera), cx + (cw >> 1), cy + ch - 10, '#7a4428', { align: 'center' });
     }
-    if (done) { ctx.fillStyle = 'rgba(40,30,20,.35)'; ctx.fillRect(cx, cy, cw, ch); ctx.drawImage(ICONS.check, cx + cw - 9, cy + 3); }
-    if (now && ((tm * 2) | 0) % 2) { ctx.fillStyle = GOLD; ctx.fillRect(cx - 1, cy - 1, cw + 2, 1); ctx.fillRect(cx - 1, cy + ch, cw + 2, 1); }
+    if (done) { ctx.fillStyle = 'rgba(30,26,20,.22)'; ctx.fillRect(cx + 1, cy + 1, cw - 2, ch - 2); ctx.drawImage(ICONS.check, cx + cw - 11, cy + 2); }
+    if (now && ((tm * 2) | 0) % 2) { ctx.fillStyle = '#f6d050'; ctx.fillRect(cx - 1, cy - 2, cw + 2, 1); ctx.fillRect(cx - 1, cy + ch + 1, cw + 2, 1); ctx.fillRect(cx - 2, cy - 1, 1, ch + 2); ctx.fillRect(cx + cw + 1, cy - 1, 1, ch + 2); }
   }
   function drawGift(ctx) {
     const [x, y] = panel(ctx, 340, 176, t('Dagens gåva'));
@@ -217,34 +216,34 @@ export function makeMenus(G) {
     for (let i = 0; i < 7; i++) giftCard(ctx, i, x + 10 + i * 46, y + 26, 42, 52, cur, ready);
     const st = ready ? streakNow() + 1 : gv.streak;
     streakBadge(ctx, x + 12, y + 88, st, tm);
-    txt(ctx, t('{0} dagar i rad', st), x + 50, y + 91, PAPER);
+    txt(ctx, t('{0} dagar i rad', st), x + 52, y + 92, INK);
     const bonus = Math.min(100, Math.max(0, st - 1) * 10);
-    wrap(t('Varje dag i rad ger +10 % (högst +100 %). En missad dag nollar bara bonusen - korten fortsätter där du var.'), 300).forEach((l, i) => txt(ctx, l, x + 12, y + 106 + i * 8, '#d8c0a0'));
-    if (bonus) txt(ctx, t('Bonus i dag: +{0} %', bonus), x + 328, y + 91, GOLD, { align: 'right' });
+    wrap(t('Varje dag i rad ger +10 % (högst +100 %). En missad dag nollar bara bonusen - korten fortsätter där du var.'), 300).forEach((l, i) => txt(ctx, l, x + 12, y + 108 + i * 8, INK_SOFT));
+    if (bonus) txt(ctx, t('Bonus i dag: +{0} %', bonus), x + 326, y + 92, GOLD_INK, { align: 'right' });
     if (ready) { const p = preview(); btn(ctx, 'm:claim', x + 90, y + 136, 160, 26, t('Ta emot'), { style: 'main', font: BIG, icon: ICONS.gift, sub: p.mystery ? t('Mysterielådan!') : t('+{0} mynt, +{1} lera', p.kr, p.lera) }); }
-    else txt(ctx, t('Kom tillbaka i morgon för nästa kort!'), x + 170, y + 146, GOLD, { align: 'center' });
+    else txt(ctx, t('Kom tillbaka i morgon för nästa kort!'), x + 170, y + 146, GOLD_INK, { align: 'center' });
   }
   function drawMore(ctx) {
     const [x, y] = panel(ctx, 360, 198, t('Fler spel från 8bitcat'));
-    txt(ctx, t('Tryck på ett spel för att öppna App Store'), x + 10, y + 20, '#d8c0a0');
+    txt(ctx, t('Tryck på ett spel för att öppna App Store'), x + 10, y + 22, INK_SOFT);
     const list = MORE.filter((g) => !g.bara || g.bara === LANG);
     list.forEach((g, i) => {
       const col = i % 4, rw = (i / 4) | 0, cx = x + 10 + col * 86, cy = y + 32 + rw * 40;
       const id = 'm:app:' + g.id;
       ui.add(id, cx, cy, 82, 36, g.id);
       const d = ui.pressed === id ? 1 : 0;
-      ctx.fillStyle = 'rgba(241,226,200,.1)'; ctx.fillRect(cx + d, cy + d, 82, 36);
+      note(ctx, cx + d, cy + d, 82, 36, { pin: false });
       const ic = moreIcon(g.id);
-      ctx.fillStyle = INK; ctx.fillRect(cx + 2 + d, cy + 5 + d, ICON_PX + 2, ICON_PX + 2);
+      ctx.fillStyle = '#56321e'; ctx.fillRect(cx + 2 + d, cy + 5 + d, ICON_PX + 2, ICON_PX + 2);
       if (ic) ctx.drawImage(ic, cx + 3 + d, cy + 6 + d);
-      wrap(g[LANG] || g.en, 50).slice(0, 3).forEach((l, j) => txt(ctx, l, cx + 30 + d, cy + 6 + j * 8 + d, PAPER));
+      wrap(g[LANG] || g.en, 48).slice(0, 3).forEach((l, j) => txt(ctx, l, cx + 31 + d, cy + 7 + j * 8 + d, INK));
     });
   }
   function drawPause(ctx) {
     dim(ctx, 0.55);
     const w = 160, h = 120, x = (384 - w) >> 1, y = (216 - h) >> 1;
     ctx.drawImage(plank(w, h), x, y);
-    txt(ctx, t('Paus'), x + w / 2, y + 7, GOLD, { font: BIG, align: 'center' });
+    txt(ctx, t('Paus'), x + w / 2, y + 6, GOLD, { font: BIG, align: 'center', shadow: '#56321e' });
     btn(ctx, 'm:resume', x + 16, y + 24, w - 32, 24, t('Fortsätt'), { style: 'main', font: BIG, icon: ICONS.arrow });
     btn(ctx, 'm:settings', x + 16, y + 54, w - 32, 20, t('Inställningar'), { style: 'paper', font: SMALL, icon: ICONS.gear });
     btn(ctx, 'm:home', x + 16, y + 80, w - 32, 20, t('Till start'), { style: 'paper', font: SMALL, icon: ICONS.back });
@@ -253,9 +252,9 @@ export function makeMenus(G) {
     dim(ctx, 0.6);
     const x = 72, y = 40, w = 240, h = 132;
     note(ctx, x, y, w, h, { tint: 0xf4e4c4 });
-    drawAt(ctx, clemmieSprite(tm), x + 22, y + h - 34);
-    ctx.drawImage(ICONS.bell, x + 12, y + 10);
-    txt(ctx, t('Ska jag säga till?'), x + 22, y + 10, CLAY, { font: BIG });
+    drawStanding(ctx, clemmieSprite(tm), x + 24, y + h - 30);
+    ctx.drawImage(ICONS.bell, x + 10, y + 9);
+    txt(ctx, t('Ska jag säga till?'), x + 24, y + 10, CLAY, { font: BIG });
     wrap(t('Clemmie säger till när bränningen är klar och när byborna har nya beställningar. Högst två gånger om dagen, aldrig på natten.'), w - 60).forEach((l, i) => txt(ctx, l, x + 46, y + 28 + i * 8, INK));
     btn(ctx, 'm:notis:nej', x + 46, y + h - 30, 80, 20, t('Inte nu'), { style: 'paper', font: SMALL });
     btn(ctx, 'm:notis:ja', x + w - 108, y + h - 30, 96, 20, t('Ja, gärna'), { style: 'main', font: BIG });
@@ -275,8 +274,8 @@ export function makeMenus(G) {
       data.lines = lines; data.p = null;
     }
     const icon = data.glaze ? formIcon('vas', data.glaze) : data.house ? null : formIcon('kruka', 'ockra');
-    if (icon) drawAt(ctx, icon, x + w / 2, y + 74);
-    else drawAt(ctx, clemmieSprite(tm), x + w / 2, y + 72);
+    if (icon) drawStanding(ctx, icon, x + w / 2, y + 74, 0.32);
+    else drawStanding(ctx, clemmieSprite(tm), x + w / 2, y + 72);
     lines.slice(0, 4).forEach((l, i) => txt(ctx, l, x + w / 2, y + 80 + i * 9, INK, { align: 'center' }));
     for (const c of confetti) { ctx.fillStyle = c.c; ctx.fillRect(Math.round(c.x), Math.round(c.y), 2, 2); }
     btn(ctx, 'm:ok', x + w / 2 - 40, y + h - 24, 80, 18, t('Härligt!'), { style: 'main', font: BIG });
@@ -284,14 +283,14 @@ export function makeMenus(G) {
   function drawOffer(ctx) {
     const k = data?.k || 'starter', p = PRODUCTS[k];
     const [x, y] = panel(ctx, 270, 150, k === 'raku' ? t('Ugnen är flaskhalsen') : t('Ett erbjudande från Clemmie'));
-    drawAt(ctx, clemmieSprite(tm), x + 26, y + 120);
+    drawStanding(ctx, clemmieSprite(tm), x + 26, y + 124);
     note(ctx, x + 50, y + 26, 208, 76, { tint: 0xfff0c8 });
     txt(ctx, t(p.name), x + 58, y + 32, CLAY, { font: BIG });
     wrap(t(p.desc), 140).slice(0, 4).forEach((l, i) => txt(ctx, l, x + 58, y + 46 + i * 8, INK));
     ctx.drawImage(formIcon(k === 'raku' ? 'urna' : 'vas', k === 'raku' ? 'raku' : 'seladon'), x + 206, y + 32);
     if (k === 'starter' && G.save?.starterOffered) {
       const left = Math.max(0, 72 * 3600000 - (Date.now() - G.save.starterOffered));
-      txt(ctx, t('Visas i {0} timmar till', Math.ceil(left / 3600000)), x + 58, y + 92, '#a06010');
+      txt(ctx, t('Visas i {0} timmar till', Math.ceil(left / 3600000)), x + 58, y + 92, GOLD_INK);
     }
     btn(ctx, 'm:later', x + 50, y + 112, 80, 22, t('Senare'), { style: 'paper', font: SMALL });
     if (owns(k)) btn(ctx, 'm:owned', x + 140, y + 112, 118, 22, t('Upplåst'), { style: 'paper', font: SMALL, icon: ICONS.check, disabled: true });

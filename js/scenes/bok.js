@@ -3,9 +3,9 @@
 //  Glasyrer  – alla glasyrer: ägda, köpbara och låsta (med steget som låser upp dem). Låset leder till butiken.
 //  Krukboken – varje form i varje glasyr som en ruta; tomma rutor syns, bonus var åttonde sida.
 //  Galleriet – (steg 5) fyra platser för de finaste krukorna, besökarna betalar även när man är borta.
-import { ui, btn, txt, wrap, fit, toast, plank, note, meter, dot, ICONS, INK, GOLD, PAPER, CLAY, TEAL, WOOD_TXT, BIG, SMALL } from '../ui.js';
-import { workshopBg, drawAt } from '../art.js';
-import { potSprite, half, miniPot } from '../pottery.js';
+import { ui, btn, txt, wrap, fit, toast, plank, note, meter, dot, ICONS, INK, INK_SOFT, GOLD, GOLD_INK, OK_INK, PAPER, CLAY, TEAL, WOOD_TXT, BIG, SMALL } from '../ui.js';
+import { workshopBg, drawAt, drawStanding } from '../art.js';
+import { potSprite, miniPot } from '../pottery.js';
 import { STAGES, FORMS, GLAZES, BOOK_MILESTONE, BOOK_BONUS, GALLERY_SPOTS, GALLERY_CAP_H } from '../data.js';
 import { stageN, stageReady, upgradeStage, hasGlaze, buyGlaze, bookKey, bookCount, bookTotal, galleryOpen, galleryPending, collectGallery, placeInGallery, ALL } from '../state.js';
 import { owns } from '../kop.js';
@@ -24,11 +24,12 @@ export function makeBok(G, opts = {}) {
     // stigen: fem stenar
     STAGES.forEach((st, i) => {
       const cx = x + 22 + i * ((w - 44) / 4), cy = y + 18, done = st.n <= cur;
-      if (i < 4) { ctx.fillStyle = done && st.n < cur ? GOLD : '#5a4030'; ctx.fillRect(cx, cy - 1, (w - 44) / 4, 3); }
-      ctx.fillStyle = INK; ctx.fillRect(cx - 7, cy - 7, 15, 15);
-      ctx.fillStyle = done ? (st.n === cur ? GOLD : '#a8673f') : '#6a5040'; ctx.fillRect(cx - 6, cy - 6, 13, 13);
-      txt(ctx, String(st.n), cx + 1, cy - 2, done ? INK : '#b8a488', { font: BIG, align: 'center' });
-      wrap(t(st.name), 56).slice(0, 2).forEach((l, j) => txt(ctx, l, cx, cy + 10 + j * 6, st.n === cur ? GOLD : done ? PAPER : '#a89478', { align: 'center' }));
+      if (i < 4) { ctx.fillStyle = '#9c7a48'; ctx.fillRect(cx, cy - 1, (w - 44) / 4, 4); ctx.fillStyle = done && st.n < cur ? '#f6d050' : '#e0c890'; ctx.fillRect(cx, cy, (w - 44) / 4, 2); }
+      const [hi, fc, lo] = done ? (st.n === cur ? ['#fff0a0', '#f6d050', '#d8a030'] : ['#86c04a', '#67a63e', '#4c8a36']) : ['#f2e0b8', '#e0c890', '#c8a468'];
+      ctx.fillStyle = '#56321e'; ctx.fillRect(cx - 7, cy - 6, 15, 13); ctx.fillRect(cx - 6, cy - 7, 13, 15);
+      ctx.fillStyle = fc; ctx.fillRect(cx - 6, cy - 6, 13, 13); ctx.fillStyle = hi; ctx.fillRect(cx - 6, cy - 6, 13, 1); ctx.fillRect(cx - 6, cy - 5, 1, 11); ctx.fillStyle = lo; ctx.fillRect(cx - 6, cy + 5, 13, 2);
+      txt(ctx, String(st.n), cx + 1, cy - 4, done ? (st.n === cur ? '#56321e' : '#fff8ec') : '#9c7a48', { font: BIG, align: 'center' });
+      wrap(t(st.name), 56).slice(0, 2).forEach((l, j) => txt(ctx, l, cx, cy + 11 + j * 6, st.n === cur ? GOLD_INK : done ? INK : INK_SOFT, { align: 'center' }));
     });
     const r = stageReady(s);
     if (!r) {
@@ -41,10 +42,10 @@ export function makeBok(G, opts = {}) {
     note(ctx, x + 10, y + 46, w - 20, 96, { tint: 0xf1e2c8 });
     txt(ctx, t('Nästa: {0}', t(st.name)), x + 20, y + 53, CLAY, { font: BIG });
     wrap(t(st.desc), w - 50).slice(0, 2).forEach((l, i) => txt(ctx, l, x + 20, y + 65 + i * 7, INK));
-    ctx.drawImage(ICONS.coin, x + 20, y + 84); txt(ctx, `${Math.floor(s.coins)} / ${st.cost}`, x + 30, y + 84, r.cashOk ? '#3a7a3a' : INK);
-    meter(ctx, x + 20, y + 92, 120, 4, s.coins / st.cost, { col: GOLD });
-    ctx.drawImage(ICONS.star, x + 160, y + 84); txt(ctx, `${s.stars} / ${st.stars}`, x + 170, y + 84, r.starsOk ? '#3a7a3a' : INK);
-    meter(ctx, x + 160, y + 92, 120, 4, s.stars / st.stars, { col: GOLD });
+    ctx.drawImage(ICONS.coin, x + 20, y + 82); txt(ctx, `${Math.floor(s.coins)} / ${st.cost}`, x + 32, y + 84, r.cashOk ? OK_INK : INK);
+    meter(ctx, x + 20, y + 93, 120, 4, s.coins / st.cost, { col: GOLD });
+    ctx.drawImage(ICONS.star, x + 160, y + 82); txt(ctx, `${s.stars} / ${st.stars}`, x + 172, y + 84, r.starsOk ? OK_INK : INK);
+    meter(ctx, x + 160, y + 93, 120, 4, s.stars / st.stars, { col: GOLD });
     const can = r.cashOk && r.starsOk;
     btn(ctx, 'bygg', x + w / 2 - 70, y + 106, 140, 24, can ? t('Bygg {0}', t(st.name)) : t('Samla mer'), { style: can ? 'main' : 'wood', font: SMALL, disabled: !can, icon: ICONS.house });
     if (can) dot(ctx, x + w / 2 + 66, y + 103, tm);
@@ -54,30 +55,30 @@ export function makeBok(G, opts = {}) {
     GLAZES.forEach((g, i) => {
       const cx = x + 10 + (i % 3) * ((w - 20) / 3), cy = y + 4 + ((i / 3) | 0) * 44, cw = (w - 20) / 3 - 6;
       const have = hasGlaze(s, g.id), open = g.stage <= stageN(s);
-      note(ctx, cx, cy, cw, 40, { tint: have ? 0xe0f0d8 : open ? 0xf1e2c8 : 0xc8b8a0, pin: false });
-      ctx.drawImage(miniPot('vas', g.id), cx + 4, cy + 4);
+      note(ctx, cx, cy, cw, 40, { tint: have ? 0xd8f0b8 : open ? 0xf2e0b8 : 0xc8bca8, pin: false });
+      ctx.drawImage(miniPot('vas', g.id), cx + 3, cy + 37 - miniPot('vas', g.id).height);
       txt(ctx, t(g.name), cx + 26, cy + 5, INK, { font: BIG });
-      if (have) { ctx.drawImage(ICONS.check, cx + 26, cy + 18); txt(ctx, t('Din'), cx + 33, cy + 18, '#3a7a3a'); }
+      if (have) { ctx.drawImage(ICONS.check, cx + 25, cy + 17); txt(ctx, t('Din'), cx + 36, cy + 19, OK_INK); }
       else if (open) btn(ctx, 'gl:' + g.id, cx + 26, cy + 16, cw - 30, 16, String(g.cost), { style: s.coins >= g.cost ? 'gold' : 'paper', font: SMALL, icon: ICONS.coin, data: g.id, disabled: s.coins < g.cost });
-      else { ctx.drawImage(ICONS.lock, cx + 26, cy + 17); txt(ctx, fit(t(STAGES[g.stage - 1].name), cw - 40), cx + 35, cy + 19, '#5a4a3a'); }
-      if (g.rare) txt(ctx, t('Sällsynt'), cx + cw - 4, cy + 31, '#a06010', { align: 'right' });
+      else { ctx.drawImage(ICONS.lock, cx + 25, cy + 16); txt(ctx, fit(t(STAGES[g.stage - 1].name), cw - 42), cx + 36, cy + 19, '#5a4a3a'); }
+      if (g.rare) txt(ctx, t('Sällsynt'), cx + cw - 4, cy + 32, GOLD_INK, { align: 'right' });
     });
   }
   function drawBok(ctx, x, y, w) {
     const n = bookCount(s), tot = bookTotal(), next = (Math.floor(n / BOOK_MILESTONE) + 1) * BOOK_MILESTONE;
-    txt(ctx, t('{0} av {1} sidor', n, tot), x + 10, y + 2, PAPER);
-    txt(ctx, t('Bonus {0} mynt vid {1}', BOOK_BONUS, Math.min(next, tot)), x + w - 10, y + 2, GOLD, { align: 'right' });
+    txt(ctx, t('{0} av {1} sidor', n, tot), x + 10, y + 2, INK);
+    txt(ctx, t('Bonus {0} mynt vid {1}', BOOK_BONUS, Math.min(next, tot)), x + w - 10, y + 2, GOLD_INK, { align: 'right' });
     meter(ctx, x + 10, y + 10, w - 20, 3, n / tot);
     const cw = (w - 56) / GLAZES.length;
     GLAZES.forEach((g, j) => { ctx.fillStyle = '#' + g.c.toString(16).padStart(6, '0'); ctx.fillRect(Math.round(x + 50 + j * cw + cw / 2 - 3), y + 17, 6, 4); });
     FORMS.forEach((f, i) => {
       const ry = y + 24 + i * 22;
-      txt(ctx, fit(t(f.name), 40), x + 8, ry + 8, PAPER);
+      txt(ctx, fit(t(f.name), 40), x + 8, ry + 8, INK);
       GLAZES.forEach((g, j) => {
         const cx = Math.round(x + 50 + j * cw), q = s.book[bookKey(f.id, g.id)];
-        ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(cx + 1, ry, Math.floor(cw) - 2, 20);
+        ctx.fillStyle = '#f2e0b8'; ctx.fillRect(cx + 1, ry, Math.floor(cw) - 2, 20); ctx.fillStyle = '#e0c890'; ctx.fillRect(cx + 1, ry + 19, Math.floor(cw) - 2, 1);
         if (q !== undefined) { const ic = miniPot(f.id, g.id); ctx.drawImage(ic, Math.round(cx + cw / 2 - ic.width / 2), ry + 20 - ic.height); }
-        else { ctx.fillStyle = 'rgba(255,240,210,.18)'; for (let k = 0; k < Math.floor(cw) - 4; k += 2) { ctx.fillRect(cx + 2 + k, ry + 1, 1, 1); ctx.fillRect(cx + 2 + k, ry + 18, 1, 1); } }
+        else { ctx.fillStyle = '#c8a468'; for (let k = 0; k < Math.floor(cw) - 4; k += 2) { ctx.fillRect(cx + 2 + k, ry + 1, 1, 1); ctx.fillRect(cx + 2 + k, ry + 18, 1, 1); } }
       });
     });
   }
@@ -89,22 +90,22 @@ export function makeBok(G, opts = {}) {
       return;
     }
     const pend = galleryPending(s);
-    txt(ctx, t('Besökarna har betalat {0} mynt (samlas i högst {1} timmar)', pend, GALLERY_CAP_H), x + 10, y + 2, PAPER);
+    txt(ctx, t('Besökarna har betalat {0} mynt (samlas i högst {1} timmar)', pend, GALLERY_CAP_H), x + 10, y + 2, INK);
     btn(ctx, 'samla', x + w - 90, y + 12, 80, 18, t('Samla'), { style: 'gold', font: SMALL, icon: ICONS.coin, disabled: !pend });
     for (let i = 0; i < GALLERY_SPOTS; i++) {
       const cx = x + 14 + i * ((w - 28) / GALLERY_SPOTS), cw = (w - 28) / GALLERY_SPOTS - 8, cy = y + 36;
       ui.add('spot:' + i, cx, cy, cw, 90, i);
-      ctx.fillStyle = pickSpot === i ? GOLD : INK; ctx.fillRect(cx - 1, cy - 1, cw + 2, 92);
-      ctx.fillStyle = '#e8dcc8'; ctx.fillRect(cx, cy, cw, 90);
-      ctx.fillStyle = '#8a5a3a'; ctx.fillRect(cx + 6, cy + 70, cw - 12, 16);
+      ctx.fillStyle = pickSpot === i ? '#f6d050' : '#9c7a48'; ctx.fillRect(cx - 1, cy - 1, cw + 2, 92);
+      ctx.fillStyle = '#fff4dc'; ctx.fillRect(cx, cy, cw, 90); ctx.fillStyle = '#f2e0b8'; ctx.fillRect(cx, cy + 60, cw, 30);
+      ctx.fillStyle = '#56321e'; ctx.fillRect(cx + 5, cy + 69, cw - 10, 18); ctx.fillStyle = '#a46a3a'; ctx.fillRect(cx + 6, cy + 70, cw - 12, 16); ctx.fillStyle = '#c98e52'; ctx.fillRect(cx + 6, cy + 70, cw - 12, 2); ctx.fillStyle = '#7c4a2a'; ctx.fillRect(cx + 6, cy + 84, cw - 12, 2);
       const p = s.gallery[i];
-      if (p) { drawAt(ctx, potSprite(p, true), cx + cw / 2, cy + 69); txt(ctx, Math.round(p.q * 100) + ' %', cx + cw / 2, cy + 75, PAPER, { align: 'center' }); }
+      if (p) { drawStanding(ctx, potSprite(p, true), cx + cw / 2, cy + 70); txt(ctx, Math.round(p.q * 100) + ' %', cx + cw / 2, cy + 76, PAPER, { align: 'center', shadow: '#56321e' }); }
       else txt(ctx, t('Tom'), cx + cw / 2, cy + 40, '#8a7a68', { align: 'center' });
     }
     if (pickSpot >= 0) {
-      txt(ctx, s.shelf.length ? t('Välj en kruka från hyllan:') : t('Hyllan är tom'), x + 10, y + 132, GOLD);
-      s.shelf.forEach((p, j) => { const bx = x + 10 + j * 30; btn(ctx, 'hyl:' + j, bx, y + 140, 28, 28, '', { style: 'paper', data: j }); drawAt(ctx, half(potSprite(p, true)), bx + 14, y + 166); });
-    } else txt(ctx, t('Tryck på en plats för att ställa ut en kruka från hyllan.'), x + 10, y + 132, WOOD_TXT);
+      txt(ctx, s.shelf.length ? t('Välj en kruka från hyllan:') : t('Hyllan är tom'), x + 10, y + 132, GOLD_INK);
+      s.shelf.forEach((p, j) => { const bx = x + 10 + j * 30; btn(ctx, 'hyl:' + j, bx, y + 140, 28, 28, '', { style: 'paper', data: j }); drawAt(ctx, potSprite(p, true, 0.5), bx + 14, y + 165); });
+    } else txt(ctx, t('Tryck på en plats för att ställa ut en kruka från hyllan.'), x + 10, y + 132, INK_SOFT);
   }
 
   return {
@@ -112,7 +113,7 @@ export function makeBok(G, opts = {}) {
     update(dt) { tm += dt; if (msgT > 0) msgT -= dt; },
     draw(ctx) {
       ctx.drawImage(workshopBg(), 0, 0);
-      ctx.fillStyle = 'rgba(20,10,6,.45)'; ctx.fillRect(0, 18, 384, 198);
+      ctx.fillStyle = 'rgba(30,22,18,.45)'; ctx.fillRect(0, 18, 384, 198);
       drawHud(ctx, s, G);
       const x = 8, y = 22, w = 368, h = 190;
       ctx.drawImage(plank(w, h), x, y);

@@ -1,7 +1,7 @@
 // Clemmies handledning: grävlingen som drev verkstaden förut säger vad nästa steg är, tills första krukan är
 // levererad (s.tut = 99). Inga rutor som måste klickas bort – bara en pratbubbla som följer det man gör.
 import { txt, wrap, INK } from './ui.js';
-import { bubble, clemmieSprite, drawAt, x2 } from './art.js';
+import { bubble, clemmieSprite, drawStanding } from './art.js';
 import { kilnBusy } from './state.js';
 import { t } from './i18n.js';
 
@@ -17,8 +17,8 @@ export function hint(s, scene) {
 }
 // Clemmie med pratbubbla (x = fötternas mitt, y = fötterna)
 export function drawClemmie(ctx, x, y, tm, text, bw = 150, tipY = null, boxCx = x) {
-  const sp = x2(clemmieSprite(tm));
-  drawAt(ctx, sp, x, y);
+  const sp = clemmieSprite(tm);
+  drawStanding(ctx, sp, x, y);
   if (!text) return;
   const lines = wrap(text, bw - 8);
   const h = lines.length * 7;

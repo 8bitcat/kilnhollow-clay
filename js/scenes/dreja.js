@@ -1,9 +1,9 @@
 // DREJSKIVAN. Leran snurrar på skivan och följer fingret: där fingret är, där hamnar krukans kant (på den höjden,
 // mjukt utsmetat över grannraderna). Den prickade linjen är målformen. Mätaren visar hur lik krukan är, och Klar
 // skickar den vidare till glaseringen. Allt sker med ett finger, och leran är förlåtande (den jämnar ut sig lite).
-import { ui, btn, txt, wrap, fit, meter, toast, plank, ICONS, INK, GOLD, PAPER, TEAL, WOOD_TXT, BIG, SMALL } from '../ui.js';
+import { ui, btn, txt, wrap, fit, meter, toast, plank, ICONS, INK, INK_SOFT, GOLD, GOLD_INK, OK_INK, BAD_INK, PAPER, TEAL, WOOD_TXT, BIG, SMALL } from '../ui.js';
 import { workshopBg, drawWheel, drawAt, stars as drawStars } from '../art.js';
-import { potCanvasLive, HW, RH, targetProf, throwQuality, miniPot, potSink } from '../pottery.js';
+import { potCanvasLive, HW, RH, targetProf, throwQuality, miniPot, potSize } from '../pottery.js';
 import { FORM, VILLAGER, starsFor } from '../data.js';
 import { drawHud, hudClick } from '../hud.js';
 import { hint, drawClemmie } from '../clemmie.js';
@@ -11,7 +11,7 @@ import { orderText } from './verkstad.js';
 import { play, loop } from '../sound.js';
 import { t } from '../i18n.js';
 
-const SC = 2, CX = 172, BASE = 176;     // krukan ritas i dubbel storlek, mitten och skivans ovansida
+const SC = 2, CX = 172, BASE = 176;     // krukan ritas i storlek 2 (egna bildpunkter), mitten och skivans ovansida
 
 export function makeDreja(G) {
   const s = G.ensureSave();
@@ -69,16 +69,14 @@ export function makeDreja(G) {
     },
     draw(ctx) {
       ctx.drawImage(workshopBg(), 0, 0);
-      ctx.fillStyle = 'rgba(20,10,6,.35)'; ctx.fillRect(0, 18, 384, 198);
+      ctx.fillStyle = 'rgba(30,22,18,.35)'; ctx.fillRect(0, 18, 384, 198);
       drawHud(ctx, s, G, { pause: true });
       drawWheel(ctx, CX, BASE + 4, 62, tm, 1.2 + spin * 1.4);
-      // krukan (dubbel storlek), med drejspår som rör sig
-      const img = potCanvasLive(f.id, prof, '', false);
-      const w = img.width * SC, h = img.height * SC;
-      ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(img, Math.round(CX - w / 2), Math.round(BASE + 2 - h + potSink(f.id, prof) * SC), w, h);
+      // krukan, ritad i sin egen storlek (en bildpunkt = en spelpixel)
+      const img = potCanvasLive(f.id, prof, '', false, SC), ps = potSize(f.id, prof, SC);
+      ctx.drawImage(img, ps.left(CX), ps.top(BASE));
       // målformen: prickad linje på båda sidor
-      ctx.fillStyle = 'rgba(255,240,200,.9)';
+      ctx.fillStyle = '#fff8ec';
       for (let y = 0; y < f.rows * RH * SC; y += 3) {
         const row = y / (RH * SC) - 0.5, i0 = Math.max(0, Math.min(f.rows - 1, Math.floor(row))), i1 = Math.min(f.rows - 1, i0 + 1);
         const r = (target[i0] + (target[i1] - target[i0]) * Math.max(0, Math.min(1, row - i0))) * HW * SC;
@@ -89,25 +87,25 @@ export function makeDreja(G) {
       // panelen till höger: beställningen, likheten och knapparna
       const px = 262, py = 24;
       ctx.drawImage(plank(118, 154), px, py);
-      txt(ctx, t(f.name), px + 18, py + 6, GOLD, { font: BIG, shadow: '#2a1a12' });
+      txt(ctx, t(f.name), px + 18, py + 6, GOLD, { font: BIG, shadow: '#56321e' });
       if (order) {
         const v = VILLAGER[order.who];
-        txt(ctx, t('Till {0}:', t(v.name)), px + 8, py + 20, WOOD_TXT);
-        wrap(orderText(order), 100).slice(0, 2).forEach((l, j) => txt(ctx, l, px + 8, py + 28 + j * 7, PAPER));
-        const ic = miniPot(order.form, order.glaze, order.accent); ctx.drawImage(ic, px + 118 - ic.width - 6, py + 18);
-      } else txt(ctx, t('Fri drejning'), px + 8, py + 20, WOOD_TXT);
+        txt(ctx, t('Till {0}:', t(v.name)), px + 8, py + 23, INK_SOFT);
+        wrap(orderText(order), 84).slice(0, 2).forEach((l, j) => txt(ctx, l, px + 8, py + 31 + j * 7, INK));
+        const ic = miniPot(order.form, order.glaze, order.accent); ctx.drawImage(ic, px + 118 - ic.width - 7, py + 22);
+      } else txt(ctx, t('Fri drejning'), px + 8, py + 23, INK_SOFT);
       const q = quality();
-      txt(ctx, t('Likhet'), px + 8, py + 52, PAPER);
-      txt(ctx, Math.round(q * 100) + ' %', px + 110, py + 52, q >= 0.85 ? '#a0f0a0' : q >= 0.6 ? GOLD : '#ffb090', { align: 'right', font: BIG });
-      meter(ctx, px + 8, py + 62, 102, 5, q, { col: q >= 0.85 ? '#6ac46a' : q >= 0.6 ? GOLD : '#d8703a' });
+      txt(ctx, t('Likhet'), px + 8, py + 54, INK);
+      txt(ctx, Math.round(q * 100) + ' %', px + 110, py + 52, q >= 0.85 ? OK_INK : q >= 0.6 ? GOLD_INK : BAD_INK, { align: 'right', font: BIG });
+      meter(ctx, px + 8, py + 62, 102, 5, q, { col: q >= 0.85 ? '#67a63e' : q >= 0.6 ? '#f6d050' : '#e8604c' });
       drawStars(ctx, px + 8, py + 72, starsFor(q));
       btn(ctx, 'klar', px + 8, py + 88, 102, 24, t('Klar'), { style: 'main', font: BIG, icon: ICONS.check });
       btn(ctx, 'om', px + 8, py + 116, 49, 16, t('Om'), { style: 'clay', font: SMALL });
       btn(ctx, 'tillbaka', px + 61, py + 116, 49, 16, t('Tillbaka'), { style: 'wood', font: SMALL, icon: ICONS.back });
-      txt(ctx, t('{0} lera', f.clay), px + 8, py + 140, WOOD_TXT);
+      txt(ctx, t('{0} lera', f.clay), px + 8, py + 139, INK_SOFT);
       const h0 = hint(s, 'dreja');
       if (h0) drawClemmie(ctx, 40, 212, tm, h0, 120);
-      else txt(ctx, t('Dra fingret mot leran'), 8, 28, PAPER);
+      else txt(ctx, t('Dra fingret mot leran'), 8, 28, PAPER, { shadow: '#56321e' });
       if (msg && msgT > 0) toast(ctx, msg, 172, 30);
     },
     down(x, y) { if (x < 258) touch = { x, y }; },

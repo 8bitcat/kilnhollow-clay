@@ -23,3 +23,6 @@
   med spelets syntljud; ljudfilerna kommer sedan med självuppdateringen (app-paket på Pages) utan nytt App Store-bygge.
 - 2026-12-14: Carl 13 dec «bygg och släpp till app store när du är klar» → inskick med AFTER_APPROVAL när bygget är VALID.
   Risken för 4.3 (två Kilnhollow-appar från samma konto, e2:s io.eightbitcat.kilnhollow) nämns för Carl i rapporten.
+- 2026-12-15: Carl «följ denna grafiska stil med allting» (Drömgården-stilen) → all grafik omritad i kod: 1 bildpunkt = 1 spelpixel
+  (inga x2-förstoringar), sel-out-kontur, varma ramper, markskuggor, pergament/träram-UI. Krukorna ritas i egen upplösning per skärm
+  (k=2 drejskiva, 3 glasyr, 0,5 hylla). Skickas som OTA 1.0.2; butiksbilderna visar gamla stilen tills nästa version (appen ligger hos Apple).

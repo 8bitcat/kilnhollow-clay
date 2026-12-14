@@ -2,9 +2,9 @@
 // Fyra verktyg: penseln (en ruta), randen (hela raden), hinken (hela krukan) och sudden. Glasyrerna man äger står i
 // burkar till höger. Beställningen syns uppe till vänster med en bock när färgen stämmer. Obränd glasyr är matt och
 // ljus – den riktiga färgen kommer i ugnen (en liten förhandsvisning visar hur den blir).
-import { ui, btn, txt, wrap, fit, toast, plank, meter, ICONS, INK, GOLD, PAPER, TEAL, WOOD_TXT, CLAY, BIG, SMALL } from '../ui.js';
-import { workshopBg, drawAt, stars as drawStars } from '../art.js';
-import { potCanvasLive, COLS, cellsValid, cellIx, potStats, glazeQuality, half, potCellAt, potSink } from '../pottery.js';
+import { ui, btn, txt, wrap, fit, toast, plank, note, meter, ICONS, INK, INK_SOFT, GOLD, GOLD_INK, OK_LIGHT, BAD_LIGHT, PAPER, TEAL, WOOD_TXT, CLAY, BIG, SMALL } from '../ui.js';
+import { workshopBg, drawAt, drawStanding, shadow, selout, PAL, stars as drawStars } from '../art.js';
+import { potCanvasLive, COLS, cellsValid, cellIx, potStats, glazeQuality, potCellAt, potSize } from '../pottery.js';
 import { FORM, GLAZES, GLAZE, VILLAGER, starsFor } from '../data.js';
 import { glazesOwned, rackFree, finishGlaze } from '../state.js';
 import { drawHud, hudClick } from '../hud.js';
@@ -12,6 +12,7 @@ import { hint, drawClemmie } from '../clemmie.js';
 import { orderText } from './verkstad.js';
 import { play } from '../sound.js';
 import { t } from '../i18n.js';
+import { grid, gset, outlined, gCanvas, mix, mul } from '../art.js';
 
 const SC = 3, CX = 150, BASE = 204;
 
@@ -24,16 +25,39 @@ function pixEllipse(ctx, cx, cy, rx, ry, col) {
   }
 }
 // bordet med en glaseringsskiva (bandsnurra) av järn som krukan står på
+const { tra: TRA, sten: STEN, papper: PAP, gul: GUL } = PAL;
+const css6 = (c) => '#' + c.toString(16).padStart(6, '0');
 function drawBench(ctx) {
-  ctx.fillStyle = '#2e1d17'; ctx.fillRect(60, BASE + 4, 180, 12);
-  ctx.fillStyle = '#7a4e32'; ctx.fillRect(60, BASE + 2, 180, 3);
-  ctx.fillStyle = '#9a6a44'; ctx.fillRect(60, BASE + 2, 180, 1);
-  // skivans fot och skiva
-  ctx.fillStyle = '#3c3632'; ctx.fillRect(CX - 10, BASE + 4, 20, 6);
-  pixEllipse(ctx, CX, BASE + 5, 62, 5, '#2a2624');
-  pixEllipse(ctx, CX, BASE + 3, 62, 5, '#5c5550');
-  pixEllipse(ctx, CX - 2, BASE + 2, 54, 3, '#77706a');
-  ctx.fillStyle = 'rgba(255,240,220,.35)'; ctx.fillRect(CX - 44, BASE - 1, 30, 1);
+  const R = (x, y, w, h, c) => { ctx.fillStyle = typeof c === 'number' ? css6(c) : c; ctx.fillRect(x, y, w, h); };
+  R(59, BASE + 1, 182, 16, selout(TRA[2])); R(60, BASE + 2, 180, 14, TRA[3]);
+  R(60, BASE + 2, 180, 1, TRA[0]); R(60, BASE + 3, 180, 2, TRA[1]); R(60, BASE + 5, 180, 1, TRA[2]);
+  for (let x = 60; x < 240; x += 30) R(x, BASE + 6, 1, 10, TRA[4]);
+  // skivans fot och skiva: platta toner, ljus överyta, mörkt kantband
+  R(CX - 9, BASE + 4, 18, 4, STEN[3]); R(CX - 9, BASE + 4, 4, 4, STEN[2]);
+  pixEllipse(ctx, CX, BASE + 4, 63, 6, css6(selout(STEN[2])));
+  pixEllipse(ctx, CX, BASE + 4, 62, 5, css6(STEN[3]));
+  pixEllipse(ctx, CX, BASE + 2, 62, 5, css6(STEN[1]));
+  pixEllipse(ctx, CX - 6, BASE + 1, 46, 3, css6(STEN[0]));
+  pixEllipse(ctx, CX + 4, BASE + 2, 40, 2, css6(STEN[1]));
+}
+
+// en glasyrburk av stengods: gräddvit kruka med glasyren synlig upptill och en sked i kanten
+const JARS = new Map();
+function jar(c) {
+  if (JARS.has(c)) return JARS.get(c);
+  const G = grid(13, 13), V = [0xfff8ec, 0xf0e4cc, 0xd8c8ac];
+  const L = mix(c, 0xffffff, 0.35), D = mul(c, 0.72);
+  for (let y = 2; y < 13; y++) for (let x = 0; x < 13; x++) {
+    if ((y === 12 && (x < 2 || x > 10)) || (y === 2 && (x === 0 || x === 12))) continue;
+    let col = x <= 1 ? V[0] : x >= 10 ? V[2] : V[1];
+    if (y >= 5 && y <= 9) col = x <= 1 ? L : x >= 10 ? D : c;             // glasyrbandet över burkens mitt
+    if (y === 10 && x % 3 === 1) col = x >= 10 ? D : c;                    // droppar under bandet
+    gset(G, x, y, col);
+  }
+  for (let x = 1; x < 12; x++) { gset(G, x, 2, x < 4 ? V[0] : V[1]); gset(G, x, 3, x < 3 ? L : x > 9 ? D : c); gset(G, x, 4, V[2]); }
+  for (let y = 0; y < 4; y++) gset(G, 9, y, 0xa46a3a);
+  gset(G, 2, 6, 0xfff8ec);
+  const img = gCanvas(outlined(G)); JARS.set(c, img); return img;
 }
 
 export function makeGlasyr(G) {
@@ -52,13 +76,12 @@ export function makeGlasyr(G) {
   // spelpixel → ruta på krukan (eller -1)
   // var krukan står: kant-botten på bordsskivan, framkanten lite nedanför
   function potRect() {
-    const img = potCanvasLive(f.id, pot.prof, '', false);
-    const w = img.width * SC, h = img.height * SC;
-    return { img, w, h, left: Math.round(CX - w / 2), top: Math.round(BASE + 2 - h + potSink(f.id, pot.prof) * SC) };
+    const ps = potSize(f.id, pot.prof, SC);
+    return { w: ps.w, h: ps.h, left: ps.left(CX), top: ps.top(BASE) };
   }
   function cellAt(x, y) {
     const { left, top } = potRect();
-    const i = potCellAt(f.id, pot.prof, (x - left) / SC - 1, (y - top) / SC - 1);
+    const i = potCellAt(f.id, pot.prof, (x - left - 1 + 0.5) / SC, (y - top - 1 + 0.5) / SC);
     return i >= 0 && valid[i] ? i : -1;
   }
   function paint(i) {
@@ -93,25 +116,20 @@ export function makeGlasyr(G) {
     update(dt) { tm += dt; if (msgT > 0) msgT -= dt; },
     draw(ctx) {
       ctx.drawImage(workshopBg(), 0, 0);
-      ctx.fillStyle = 'rgba(20,10,6,.4)'; ctx.fillRect(0, 18, 384, 198);
+      ctx.fillStyle = 'rgba(30,22,18,.38)'; ctx.fillRect(0, 18, 384, 198);
       drawHud(ctx, s, G, { pause: true });
-      // ljuskägla från fönstret över arbetsplatsen
-      const lg = ctx.createRadialGradient(CX - 20, 70, 10, CX, 120, 130);
-      lg.addColorStop(0, 'rgba(255,226,170,.22)'); lg.addColorStop(1, 'rgba(255,226,170,0)');
-      ctx.fillStyle = lg; ctx.fillRect(40, 18, 220, 198);
       // arbetsbordet och glaseringsskivan
       drawBench(ctx);
       const pr = potRect();
-      const img = potCanvasLive(f.id, pot.prof, str(), false);
+      const img = potCanvasLive(f.id, pot.prof, str(), false, SC);
       // skugga på skivan, åt höger bort från ljuset
-      pixEllipse(ctx, CX + 8, BASE + 3, pr.w * 0.42, 4, 'rgba(30,14,10,.45)');
-      ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(img, pr.left, pr.top, pr.w, pr.h);
+      shadow(ctx, CX + 6, BASE + 2, Math.round(pr.w * 0.4), 3);
+      ctx.drawImage(img, pr.left, pr.top);
       // förhandsvisning: så här blir den bränd
-      const prev = half(potCanvasLive(f.id, pot.prof, str(), true));
-      ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(196, 150, 46, 50);
-      drawAt(ctx, prev, 219, 196);
-      txt(ctx, t('Bränd'), 219, 152, WOOD_TXT, { align: 'center' });
+      const prev = potCanvasLive(f.id, pot.prof, str(), true, 0.5);
+      note(ctx, 196, 148, 46, 52, { tint: 0xf2e0b8, pin: false });
+      txt(ctx, t('Bränd'), 219, 152, INK_SOFT, { align: 'center' });
+      drawStanding(ctx, prev, 219, 194);
       // verktygen (vänster)
       const tools = [['pensel', ICONS.brush, t('Pensel')], ['rand', ICONS.row, t('Rand')], ['hink', ICONS.bucket, t('Hink')], ['sudd', ICONS.eraser, t('Sudd')]];
       tools.forEach(([id, ic, lab], i) => btn(ctx, 'tool:' + id, 6, 64 + i * 24, 54, 20, lab, { style: tool === id ? 'gold' : 'wood', font: SMALL, icon: ic, sel: tool === id }));
@@ -119,30 +137,27 @@ export function makeGlasyr(G) {
       const st = stats();
       if (order) {
         const v = VILLAGER[order.who], okMain = st.main === order.glaze, okAcc = !order.accent || st.accent === order.accent;
-        txt(ctx, t('Till {0}:', t(v.name)), 6, 24, WOOD_TXT);
-        wrap(orderText(order), 120).slice(0, 2).forEach((l, j) => txt(ctx, l, 6, 32 + j * 7, PAPER));
-        if (okMain && okAcc) ctx.drawImage(ICONS.check, 6, 48); else ctx.drawImage(ICONS.cross, 6, 48);
-        txt(ctx, okMain && okAcc ? t('Färgen stämmer') : t('Fel färg än'), 14, 48, okMain && okAcc ? '#a0f0a0' : '#ffb090');
-      } else txt(ctx, t('Fri glasering'), 6, 24, WOOD_TXT);
+        txt(ctx, t('Till {0}:', t(v.name)), 6, 24, WOOD_TXT, { shadow: '#56321e' });
+        wrap(orderText(order), 120).slice(0, 2).forEach((l, j) => txt(ctx, l, 6, 32 + j * 7, PAPER, { shadow: '#56321e' }));
+        if (okMain && okAcc) ctx.drawImage(ICONS.check, 5, 47); else ctx.drawImage(ICONS.cross, 5, 47);
+        txt(ctx, okMain && okAcc ? t('Färgen stämmer') : t('Fel färg än'), 16, 49, okMain && okAcc ? OK_LIGHT : BAD_LIGHT, { shadow: '#56321e' });
+      } else txt(ctx, t('Fri glasering'), 6, 24, WOOD_TXT, { shadow: '#56321e' });
       // glasyrburkarna (höger)
       const px = 262, py = 24;
       ctx.drawImage(plank(118, 186), px, py);
-      txt(ctx, t('Glasyr'), px + 18, py + 6, GOLD, { font: BIG, shadow: '#2a1a12' });
+      txt(ctx, t('Glasyr'), px + 18, py + 6, GOLD, { font: BIG, shadow: '#56321e' });
       own.forEach((g, i) => {
         const cx = px + 8 + (i % 3) * 36, cy = py + 20 + ((i / 3) | 0) * 30, id = 'gl:' + i;
         ui.add(id, cx, cy, 34, 28, i);
         const d = ui.pressed === id ? 1 : 0, on = i === gsel;
-        if (on) { ctx.fillStyle = GOLD; ctx.fillRect(cx - 1, cy - 1, 36, 30); }
-        ctx.fillStyle = '#2a1a12'; ctx.fillRect(cx + d, cy + d, 34, 28);
-        // burken
-        ctx.fillStyle = '#d8c8b0'; ctx.fillRect(cx + 9 + d, cy + 4 + d, 16, 13); ctx.fillStyle = '#b8a890'; ctx.fillRect(cx + 9 + d, cy + 15 + d, 16, 2);
-        ctx.fillStyle = '#' + g.c.toString(16).padStart(6, '0'); ctx.fillRect(cx + 10 + d, cy + 5 + d, 14, 5);
-        ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(cx + 11 + d, cy + 5 + d, 3, 1);
-        txt(ctx, fit(t(g.name), 32), cx + 17 + d, cy + 20 + d, on ? GOLD : PAPER, { align: 'center' });
+        note(ctx, cx + d, cy + d, 34, 28, { tint: on ? 0xfff0a0 : 0xf2e0b8, pin: false });
+        if (on) { ctx.fillStyle = '#f6d050'; ctx.fillRect(cx - 1, cy - 2, 36, 1); ctx.fillRect(cx - 1, cy + 29, 36, 1); ctx.fillRect(cx - 2, cy - 1, 1, 30); ctx.fillRect(cx + 35, cy - 1, 1, 30); }
+        ctx.drawImage(jar(g.c), cx + 10 + d, cy + 3 + d);
+        txt(ctx, fit(t(g.name), 32), cx + 17 + d, cy + 20 + d, on ? GOLD_INK : INK, { align: 'center' });
       });
       const q = glazeQuality(st);
-      txt(ctx, t('Täckning {0} %', Math.round(st.covered * 100)), px + 8, py + 134, PAPER);
-      meter(ctx, px + 8, py + 143, 102, 4, q, { col: q >= 0.85 ? '#6ac46a' : GOLD });
+      txt(ctx, t('Täckning {0} %', Math.round(st.covered * 100)), px + 8, py + 134, INK);
+      meter(ctx, px + 8, py + 143, 102, 4, q, { col: q >= 0.85 ? '#67a63e' : '#f6d050' });
       btn(ctx, 'klar', px + 8, py + 152, 102, 24, t('Klar'), { style: 'main', font: BIG, icon: ICONS.check });
       const h0 = hint(s, 'glasyr');
       if (h0) drawClemmie(ctx, 34, 212, tm, h0, 110);
