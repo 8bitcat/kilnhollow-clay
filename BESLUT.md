@@ -8,7 +8,8 @@
 - 2026-12-14: ASC-appen «Kilnhollow: Clay & Kiln» skapad (Apple ID 6846880461, App ID AV3UF96SQR, io.eightbitcat.kilnclay) med
   en egen kopia av ny-app.mjs utan Codemagic. App ID:ts interna namn får inte innehålla «:» och «&» och tvättas därför.
 - 2026-12-14: App Privacy = anonym statistik (PRODUCT_INTERACTION + DEVICE_ID, Analytics, inte kopplat). Ingen USER_ID-rad:
-  den gällde Cafe Tycoons vänner, som inte finns här.
+  den gällde Cafe Tycoons vänner, som inte finns här. Kompletterat samma dag (app/tools/apple-privacy.rb): DEVICE_ID även
+  för App Functionality, eftersom pushkoden skickas till kilnclay.8bitcat.io för kom-tillbaka-notisen. Publicerat.
 - 2026-12-14: Köpen som i KONCEPT.md: keys $9.99, starter $2.99, raku $4.99, alla engångsköp, alla länder utom Kina.
 - 2026-12-14: Pushservern kilnclay.8bitcat.io väcker sig med ett larm i Durable Object varje timme i stället för cron:
   Cloudflare-kontots gratisnivå har max 5 cron-scheman och de är upptagna. Uppgradering vore en ny kostnad, så den görs inte.
