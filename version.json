@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "title": "första versionen",
-  "zip": "app-paket/kilnclay-1.0.0.zip",
-  "sha256": ""
+  "version": "1.0.1",
+  "title": "snyggare krukor i 3D, glasyren täcker hela krukan",
+  "zip": "app-paket/kilnclay-1.0.1.zip",
+  "sha256": "55bf3efcaa59cc46c17802444c3f8955f065cdc51848dbe0440033b99f767419"
 }
