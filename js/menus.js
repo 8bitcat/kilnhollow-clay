@@ -11,10 +11,11 @@ import { CARDS, preview, giftReady, claim, gv, streakNow } from './gavor.js';
 import { notisOn, setNotis, askOnce, declineAsk } from './notify.js';
 import { restore, buy, priceText, canBuy } from './shop.js';
 import { PRODUCTS, owns } from './kop.js';
-import { APP_STORE_ID, VERSION, WEB } from './config.js';
+import { APP_STORE_ID, VERSION, WEB, STATS_APP } from './config.js';
 
-// «Fler spel från 8bitcat»: allt som är ute i App Store (2026-12-13), App Store-namnen på svenska och engelska och
-// ikonerna i img/more/<id>.jpg (ligger i appen, fungerar utan nät). Appen själv står aldrig här.
+// «Fler spel från 8bitcat»: listan läses från https://appar.8bitcat.io/flerspel med js/flerspel8.js (App Store direkt,
+// bara våra spel som är ute, uppdateras av sig själv, Apples ikoner). Listan nedan är bara reserven utan nät, med
+// ikonerna i img/more/<id>.jpg (ligger i appen). Appen själv står aldrig här.
 export const MORE = [
   { id: '6818844405', sv: 'Pixelcity: Familj & husdjur', en: 'Pixelcity: Life Sim' },
   { id: '6844266864', sv: 'Add & Conquer', en: 'Add & Conquer' },
@@ -30,22 +31,48 @@ export const MORE = [
   { id: '6821125548', sv: 'Pixelskolan: Matte & läxor', bara: 'sv' },
   { id: '6842198520', sv: 'Elprisprognos: Elpris idag', bara: 'sv' },
 ].filter((g) => g.id !== APP_STORE_ID);
+export const BUNDLE = 'io.eightbitcat.kilnclay';
+export const storeUrl = (id) => `https://apps.apple.com/app/id${id}?pt=129555837&ct=kilnclay-flerspel&mt=8`;
+// reserven i samma form som flerspel8.hamta ger: { id, namn, ikon, url }
+const reserv = () => MORE.filter((g) => !g.bara || g.bara === LANG).map((g) => ({ id: g.id, bundle: '', namn: g[LANG] || g.en, ikon: `img/more/${g.id}.jpg`, url: storeUrl(g.id) }));
+let moreList = null, moreBusy = false;
+export const moreGames = () => moreList || reserv();
+export function loadMore() {
+  if (moreBusy || !window.flerspel8) return;
+  moreBusy = true;
+  window.flerspel8.hamta({ app: STATS_APP, bundle: BUNDLE, reserv: reserv() })
+    .then((l) => { if (Array.isArray(l) && l.length) moreList = l.filter((a) => a.id !== APP_STORE_ID && a.bundle !== BUNDLE); })
+    .catch(() => { /* reserven gäller */ })
+    .finally(() => { moreBusy = false; });
+}
+// Apples ikon (mzstatic) i första hand; går den inte att hämta (utan nät) tas appens egen bild, annars bara ramen
 const ICON_PX = 24, iconCache = {};
-function moreIcon(id) {
-  if (iconCache[id] !== undefined) return iconCache[id];
-  iconCache[id] = null;
-  const img = new Image();
-  img.onload = () => {
-    const c = document.createElement('canvas'); c.width = ICON_PX; c.height = ICON_PX;
-    const x = c.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
-    x.drawImage(img, 0, 0, ICON_PX, ICON_PX);
-    iconCache[id] = c;
+function moreIcon(a) {
+  const k = a.id;
+  if (iconCache[k] !== undefined) return iconCache[k];
+  iconCache[k] = null;
+  const srcs = [a.ikon, `img/more/${a.id}.jpg`].filter(Boolean);
+  const tryNext = () => {
+    const src = srcs.shift();
+    if (!src) { iconCache[k] = false; return; }
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas'); c.width = ICON_PX; c.height = ICON_PX;
+      const x = c.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+      x.drawImage(img, 0, 0, ICON_PX, ICON_PX);
+      iconCache[k] = c;
+    };
+    img.onerror = tryNext;
+    img.src = src;
   };
-  img.onerror = () => { iconCache[id] = false; };
-  img.src = `img/more/${id}.jpg`;
+  tryNext();
   return null;
 }
-export const storeUrl = (id) => `https://apps.apple.com/app/id${id}?pt=129555837&ct=kilnclay-flerspel&mt=8`;
+// «Tipsa en vän»: delar appens riktiga App Store-länk (flerspel8.dela: iOS delningsruta → navigator.share → kopiera)
+export async function shareGame() {
+  if (!window.flerspel8) return 'avbruten';
+  return window.flerspel8.dela({ id: APP_STORE_ID, titel: 'Kilnhollow: Clay & Kiln', text: t('Dreja krukor med mig i Kilnhollow: Clay & Kiln!') });
+}
 const reviewUrl = () => `https://apps.apple.com/app/id${APP_STORE_ID}?action=write-review`;
 const open = (u) => { try { window.open(u, '_blank'); } catch { /* ok */ } };
 
@@ -72,13 +99,14 @@ const GUIDE = [
 ];
 
 export function makeMenus(G) {
-  let kind = null, tm = 0, data = null, flash = '', flashT = 0, confetti = [], confirmNew = 0, busy = false, gStep = 0;
+  let kind = null, tm = 0, data = null, flash = '', flashT = 0, confetti = [], confirmNew = 0, busy = false, gStep = 0, morePage = 0;
+  loadMore();   // listan hämtas i förväg (sparas 12 h), så rutan är klar när den öppnas
   const say = (m) => { flash = m; flashT = 2.5; };
   const M = {
     get open() { return kind; },
     show(k, d = null) {
       kind = k; data = d; flashT = 0; play('open');
-      if (k === 'more') G.st8?.('fler_spel');
+      if (k === 'more') { G.st8?.('fler_spel'); morePage = 0; loadMore(); }
       if (k === 'offer') G.st8?.('erbjudande_' + (d?.k || ''));
       if (k === 'guide') { gStep = 0; G.st8?.('guide_start'); }
       if (k === 'reward') confetti = Array.from({ length: 40 }, (_, i) => ({ x: 192 + (Math.random() - 0.5) * 40, y: 80, vx: (Math.random() - 0.5) * 150, vy: -60 - Math.random() * 90, c: ['#3f8f9a', '#e6b84a', '#a8673f', '#f1e2c8', '#c0463a'][i % 5] }));
@@ -119,7 +147,7 @@ export function makeMenus(G) {
           else say(t('Inga köp att återställa'));
         } else if (id === 'm:rate') { play('click'); G.st8?.('betyg_knapp'); if (APP_STORE_ID) open(reviewUrl()); else say(t('Betygsätt när appen finns i App Store')); }
         else if (id === 'm:privacy') { play('click'); open(WEB + 'privacy.html'); }
-        else if (id === 'm:more') { kind = 'more'; play('open'); G.st8?.('fler_spel'); }
+        else if (id === 'm:more') { kind = 'more'; play('open'); G.st8?.('fler_spel'); morePage = 0; loadMore(); }
         else if (id === 'm:guide') { kind = null; play('click'); G.ensureSave(); G.goto('verkstad', { guide: true }); }
         else if (id === 'm:home') { M.hide(); G.persist(); G.goto('start'); }
         else if (id === 'm:new') { if (confirmNew > 0) { kind = null; play('click'); G.newGame(); } else { confirmNew = 2.5; play('tap'); } }
@@ -129,7 +157,16 @@ export function makeMenus(G) {
           if (p) { G.persist(); play('gift'); G.st8?.('gava_' + (p.ix + 1)); M.show('reward', { title: t('Dagens gåva'), p, after: data?.after }); }
         }
       } else if (kind === 'more') {
-        if (id.startsWith('m:app:')) { play('click'); G.st8?.('fler_spel_oppnad'); open(storeUrl(r.data)); }
+        if (id.startsWith('m:app:')) { play('click'); G.st8?.('fler_spel_oppnad'); open(r.data); }
+        else if (id === 'm:more:prev') { morePage = Math.max(0, morePage - 1); play('tap'); }
+        else if (id === 'm:more:next') { morePage++; play('tap'); }
+        else if (id === 'm:dela' && !busy) {
+          busy = true; play('click'); G.st8?.('dela');
+          const res = await shareGame();
+          busy = false;
+          if (res === 'kopierad') say(t('Länken är kopierad'));
+          else if (res === 'delad') say(t('Tack för att du tipsar!'));
+        }
       } else if (kind === 'notis') {
         if (id === 'm:notis:ja') { kind = null; play('click'); askOnce(); }
         else if (id === 'm:notis:nej') { kind = null; play('click'); declineAsk(); }
@@ -226,18 +263,26 @@ export function makeMenus(G) {
   function drawMore(ctx) {
     const [x, y] = panel(ctx, 360, 198, t('Fler spel från 8bitcat'));
     txt(ctx, t('Tryck på ett spel för att öppna App Store'), x + 10, y + 22, INK_SOFT);
-    const list = MORE.filter((g) => !g.bara || g.bara === LANG);
-    list.forEach((g, i) => {
+    const all = moreGames(), PER = 12, pages = Math.max(1, Math.ceil(all.length / PER));
+    morePage = Math.min(morePage, pages - 1);
+    all.slice(morePage * PER, morePage * PER + PER).forEach((g, i) => {
       const col = i % 4, rw = (i / 4) | 0, cx = x + 10 + col * 86, cy = y + 32 + rw * 40;
       const id = 'm:app:' + g.id;
-      ui.add(id, cx, cy, 82, 36, g.id);
+      ui.add(id, cx, cy, 82, 36, g.url || storeUrl(g.id));
       const d = ui.pressed === id ? 1 : 0;
       note(ctx, cx + d, cy + d, 82, 36, { pin: false });
-      const ic = moreIcon(g.id);
+      const ic = moreIcon(g);
       ctx.fillStyle = '#56321e'; ctx.fillRect(cx + 2 + d, cy + 5 + d, ICON_PX + 2, ICON_PX + 2);
       if (ic) ctx.drawImage(ic, cx + 3 + d, cy + 6 + d);
-      wrap(g[LANG] || g.en, 48).slice(0, 3).forEach((l, j) => txt(ctx, l, cx + 31 + d, cy + 7 + j * 8 + d, INK));
+      wrap(g.namn || '', 48).slice(0, 3).forEach((l, j) => txt(ctx, l, cx + 31 + d, cy + 7 + j * 8 + d, INK));
     });
+    const by = y + 158;
+    if (pages > 1) {
+      btn(ctx, 'm:more:prev', x + 10, by, 24, 18, '', { style: 'paper', icon: ICONS.back, disabled: morePage === 0 });
+      txt(ctx, `${morePage + 1} / ${pages}`, x + 59, by + 6, INK_SOFT, { align: 'center' });
+      btn(ctx, 'm:more:next', x + 84, by, 24, 18, '', { style: 'paper', icon: ICONS.arrow, disabled: morePage >= pages - 1 });
+    }
+    btn(ctx, 'm:dela', x + 226, by, 124, 18, busy ? '...' : t('Tipsa en vän'), { style: 'main', font: SMALL, icon: ICONS.gift, disabled: busy });
   }
   function drawPause(ctx) {
     dim(ctx, 0.55);

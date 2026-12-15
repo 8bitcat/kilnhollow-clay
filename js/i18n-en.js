@@ -43,6 +43,8 @@ export const EN = {
   'Bonus i dag: +{0} %': 'Bonus today: +{0} %', 'Ta emot': 'Collect', 'Mysterielådan!': 'The mystery box!',
   '+{0} mynt, +{1} lera': '+{0} coins, +{1} clay', 'Kom tillbaka i morgon för nästa kort!': 'Come back tomorrow for the next card!',
   'Fler spel från 8bitcat': 'More games from 8bitcat', 'Tryck på ett spel för att öppna App Store': 'Tap a game to open the App Store',
+  'Tipsa en vän': 'Tell a friend', 'Länken är kopierad': 'Link copied', 'Tack för att du tipsar!': 'Thanks for sharing!',
+  'Dreja krukor med mig i Kilnhollow: Clay & Kiln!': 'Throw pots with me in Kilnhollow: Clay & Kiln!',
   'Paus': 'Paused', 'Fortsätt': 'Continue', 'Ska jag säga till?': 'Shall I let you know?',
   'Clemmie säger till när bränningen är klar och när byborna har nya beställningar. Högst två gånger om dagen, aldrig på natten.': 'Clemmie tells you when the firing is done and when the villagers have new orders. At most twice a day, never at night.',
   'Inte nu': 'Not now', 'Ja, gärna': 'Yes, please', 'Belöning': 'Reward',
