@@ -33,3 +33,6 @@
   index.html, så inget att lägga till där. Provat: tools/dela-prov.mjs. gh stod på carlpalsson → push med 8bitcats token för just
   den pushen (kontot byttes inte, andra sessioner använder det).
 - 2026-12-15: AI-ljud (17 effekter + musik verkstad/torg, ACE-Step) valt på mått med kc_valj.py auto (verkstad=2, torg=1) och skickat som OTA 1.0.3. Musiksteget fick 8 GB minnestak i kc_kedja.sh efter att ha dödats vid 6 GB.
+- 2026-12-15 Kontrolltornet «Bygg om och skicka in»: 15 språk med Cafe Tycoon 1.2:s motor; översättningarna gjordes av fyra agenter och kontrolleras med tools/i18n-sprak.mjs. Färg+form-ordningen ändrades där språket böjer färgen (it/pt/nl/fr/es/pl/id) – rekommenderat val för att slippa genusböjning.
+- 2026-12-15 Händelsen: «Vintermarknaden» 19 dec–6 jan (samma datum som Cafe Tycoons julhändelse), slutbelöning seladon (en sällsynt glasyr som annars kostar 420 mynt på steg 3). Datumen styrs från servern. Språk + händelse släpptes som OTA 1.0.4 direkt, eftersom 1.0 är ute och de inte kräver nytt bygge.
+- 2026-12-15 Game Center: topplistor på lämnade krukor och stjärnor (inte mynt, som köpet Mästarens nyckelknippa dubblar). Prestationerna för verkstadsstegen räknas på byggt steg (s.stage), inte på köpet. Kräver bygge 1.1.
