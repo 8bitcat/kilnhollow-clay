@@ -33,7 +33,9 @@ const klick = async (p, x, y) => { const [cx, cy] = await p.evaluate(([x, y]) =>
   const { ctx, p, errs } = await oppna();
   await klick(p, 30, 10);                                   // «Fler spel» på startskärmen
   ok(await p.evaluate(() => window.__pp.G.menus.open) === 'more', 'Fler spel-rutan öppnas');
-  await p.waitForTimeout(2500);                             // listan + Apples ikoner
+  // listan från appar.8bitcat.io (kan ta några sekunder) + Apples ikoner
+  await p.waitForFunction(async () => (await import('./js/menus.js')).moreGames().some((a) => /mzstatic/.test(a.ikon || '')), null, { timeout: 10000 }).catch(() => {});
+  await p.waitForTimeout(1500);
   const lista = await p.evaluate(async () => (await import('./js/menus.js')).moreGames());
   ok(lista.length > 13 && lista.every((a) => /^https:\/\/apps\.apple\.com\//.test(a.url)), `levande listan: ${lista.length} spel, alla App Store-länkar`);
   ok(lista.some((a) => /mzstatic/.test(a.ikon || '')), 'Apples ikoner (mzstatic)');
