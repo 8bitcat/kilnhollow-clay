@@ -26,3 +26,9 @@
 - 2026-12-15: Carl «följ denna grafiska stil med allting» (Drömgården-stilen) → all grafik omritad i kod: 1 bildpunkt = 1 spelpixel
   (inga x2-förstoringar), sel-out-kontur, varma ramper, markskuggor, pergament/träram-UI. Krukorna ritas i egen upplösning per skärm
   (k=2 drejskiva, 3 glasyr, 0,5 hylla). Skickas som OTA 1.0.2; butiksbilderna visar gamla stilen tills nästa version (appen ligger hos Apple).
+- 2026-12-15 Kontrolltornet «Dela + Fler spel»: spelet hade ingen delning alls, så «Tipsa en vän» lades i Fler spel-rutan (rekommenderat val).
+  Den delar https://apps.apple.com/app/id6846880461 med flerspel8.dela (kopierad oförändrad). @capacitor/share finns inte i 1.0-bygget,
+  så iOS delningsruta kommer via navigator.share i WKWebView, och annars kopieras länken. Inget nytt bygge behövs → OTA 1.0.3.
+  Fler spel läser appar.8bitcat.io/flerspel (31 spel 15 dec, sidor om 12); den inbyggda listan är reserv utan nät. Ingen CSP i
+  index.html, så inget att lägga till där. Provat: tools/dela-prov.mjs. gh stod på carlpalsson → push med 8bitcats token för just
+  den pushen (kontot byttes inte, andra sessioner använder det).
