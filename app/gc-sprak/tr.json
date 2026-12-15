@@ -1,0 +1,24 @@
+{
+  "leaderboards": {
+    "krukor": {"namn": "Teslim Edilen Çömlekler", "enhet": " çömlek", "enhetEtt": " çömlek"},
+    "stjarnor": {"namn": "Yıldızlar", "enhet": " yıldız", "enhetEtt": " yıldız"}
+  },
+  "achievements": {
+    "forsta_krukan": {"namn": "İlk Çömlek", "fore": "İlk çömleğini bir köylüye teslim et.", "efter": "İlk çömleğini teslim ettin."},
+    "krukor_25": {"namn": "Köyün Çömlekçisi", "fore": "Köylülere 25 çömlek teslim et.", "efter": "25 çömlek teslim ettin."},
+    "krukor_100": {"namn": "Köyün Gözdesi", "fore": "Köylülere 100 çömlek teslim et.", "efter": "100 çömlek teslim ettin."},
+    "krukor_500": {"namn": "Usta Çömlekçi", "fore": "Köylülere 500 çömlek teslim et.", "efter": "500 çömlek teslim ettin."},
+    "gasugnen": {"namn": "Gaz Fırını", "fore": "Atölyenin ikinci aşaması olan gaz fırınını inşa et.", "efter": "Gaz fırınını inşa ettin."},
+    "drejskivor": {"namn": "İki Çark", "fore": "İki çark inşa et ve çırak Pip'i yanına al.", "efter": "İki çark inşa ettin."},
+    "fonsterhyllan": {"namn": "Pencere Rafı", "fore": "Pencere rafını inşa et.", "efter": "Pencere rafını inşa ettin."},
+    "galleriet": {"namn": "Kendi Galerin", "fore": "Atölyenin son aşaması olan galeriyi inşa et.", "efter": "Kendi galerini inşa ettin."},
+    "perfekt": {"namn": "Kusursuz Çömlek", "fore": "En az %90 kaliteyle bir çömlek yap.", "efter": "Kusursuz bir çömlek yaptın."},
+    "krukbok_10": {"namn": "Çömlek Albümü", "fore": "Çömlek albümünde 10 sayfa doldur.", "efter": "Çömlek albümünde 10 sayfa doldurdun."},
+    "krukbok_27": {"namn": "Albümün Yarısı", "fore": "Çömlek albümünde 27 sayfa doldur.", "efter": "Çömlek albümünün yarısını doldurdun."},
+    "krukbok_54": {"namn": "Tam Albüm", "fore": "Her biçimi her sırda yap.", "efter": "Çömlek albümünün tamamını doldurdun."},
+    "alla_glasyrer": {"namn": "Tüm Sırlar", "fore": "Dokuz sırrın hepsinin kilidini aç.", "efter": "Dokuz sırrın hepsine sahipsin."},
+    "branningar_100": {"namn": "Yüz Pişirme", "fore": "Fırını 100 kez yak.", "efter": "Fırını 100 kez yaktın."},
+    "svit_7": {"namn": "Üst Üste Bir Hafta", "fore": "Atölyeyi yedi gün üst üste aç.", "efter": "Atölyeyi yedi gün üst üste açtın."},
+    "vintermarknaden": {"namn": "Kış Pazarı", "fore": "Kış Pazarı'nda beş gün kış görevini tamamla.", "efter": "Kış Pazarı'nı tamamladın."}
+  }
+}

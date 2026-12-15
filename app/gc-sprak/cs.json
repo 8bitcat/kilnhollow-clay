@@ -1,0 +1,24 @@
+{
+  "leaderboards": {
+    "krukor": {"namn": "Předané nádoby", "enhet": " nádob", "enhetEtt": " nádoba"},
+    "stjarnor": {"namn": "Hvězdy", "enhet": " hvězd", "enhetEtt": " hvězda"}
+  },
+  "achievements": {
+    "forsta_krukan": {"namn": "První nádoba", "fore": "Předej svou první nádobu vesničanovi.", "efter": "Předal jsi svou první nádobu."},
+    "krukor_25": {"namn": "Vesnický hrnčíř", "fore": "Předej vesničanům 25 nádob.", "efter": "Předal jsi 25 nádob."},
+    "krukor_100": {"namn": "Miláček celé vesnice", "fore": "Předej vesničanům 100 nádob.", "efter": "Předal jsi 100 nádob."},
+    "krukor_500": {"namn": "Mistr hrnčíř", "fore": "Předej vesničanům 500 nádob.", "efter": "Předal jsi 500 nádob."},
+    "gasugnen": {"namn": "Plynová pec", "fore": "Postav druhou fázi dílny, plynovou pec.", "efter": "Postavil jsi plynovou pec."},
+    "drejskivor": {"namn": "Dva hrnčířské kruhy", "fore": "Postav dva hrnčířské kruhy a přijmi učně Pipa.", "efter": "Postavil jsi dva hrnčířské kruhy."},
+    "fonsterhyllan": {"namn": "Police v okně", "fore": "Postav polici v okně.", "efter": "Postavil jsi polici v okně."},
+    "galleriet": {"namn": "Vlastní galerie", "fore": "Postav galerii, poslední fázi dílny.", "efter": "Postavil jsi vlastní galerii."},
+    "perfekt": {"namn": "Dokonalá nádoba", "fore": "Vyrob nádobu s kvalitou alespoň 90 %.", "efter": "Vyrobil jsi dokonalou nádobu."},
+    "krukbok_10": {"namn": "Kniha nádob", "fore": "Zaplň 10 stran v knize nádob.", "efter": "Zaplnil jsi 10 stran v knize nádob."},
+    "krukbok_27": {"namn": "Půlka knihy nádob", "fore": "Zaplň 27 stran v knize nádob.", "efter": "Zaplnil jsi polovinu knihy nádob."},
+    "krukbok_54": {"namn": "Celá kniha nádob", "fore": "Vyrob každý tvar v každé glazuře.", "efter": "Zaplnil jsi celou knihu nádob."},
+    "alla_glasyrer": {"namn": "Všechny glazury", "fore": "Odemkni všech devět glazur.", "efter": "Máš všech devět glazur."},
+    "branningar_100": {"namn": "Sto výpalů", "fore": "Vypal pec stokrát.", "efter": "Vypálil jsi pec stokrát."},
+    "svit_7": {"namn": "Týden v řadě", "fore": "Otevři dílnu sedm dní po sobě.", "efter": "Otevřel jsi dílnu sedm dní po sobě."},
+    "vintermarknaden": {"namn": "Zimní trh", "fore": "Splň zimní úkol v pěti dnech zimního trhu.", "efter": "Zvládl jsi zimní trh."}
+  }
+}

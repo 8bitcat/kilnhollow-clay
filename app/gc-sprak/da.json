@@ -1,0 +1,24 @@
+{
+  "leaderboards": {
+    "krukor": {"namn": "Afleverede krukker", "enhet": " krukker", "enhetEtt": " krukke"},
+    "stjarnor": {"namn": "Stjerner", "enhet": " stjerner", "enhetEtt": " stjerne"}
+  },
+  "achievements": {
+    "forsta_krukan": {"namn": "Første krukke", "fore": "Aflever din første krukke til en landsbyboer.", "efter": "Du afleverede din første krukke."},
+    "krukor_25": {"namn": "Landsbyens pottemager", "fore": "Aflever 25 krukker til landsbyboerne.", "efter": "Du har afleveret 25 krukker."},
+    "krukor_100": {"namn": "Hele landsbyens favorit", "fore": "Aflever 100 krukker til landsbyboerne.", "efter": "Du har afleveret 100 krukker."},
+    "krukor_500": {"namn": "Mesterpottemager", "fore": "Aflever 500 krukker til landsbyboerne.", "efter": "Du har afleveret 500 krukker."},
+    "gasugnen": {"namn": "Gasovnen", "fore": "Byg værkstedets andet trin, gasovnen.", "efter": "Du byggede gasovnen."},
+    "drejskivor": {"namn": "To drejeskiver", "fore": "Byg to drejeskiver, og tag lærlingen Pip ind.", "efter": "Du byggede to drejeskiver."},
+    "fonsterhyllan": {"namn": "Vindueshylden", "fore": "Byg vindueshylden.", "efter": "Du byggede vindueshylden."},
+    "galleriet": {"namn": "Eget galleri", "fore": "Byg galleriet, værkstedets sidste trin.", "efter": "Du byggede dit eget galleri."},
+    "perfekt": {"namn": "Perfekt krukke", "fore": "Lav en krukke med mindst 90 % kvalitet.", "efter": "Du lavede en perfekt krukke."},
+    "krukbok_10": {"namn": "Krukkebogen", "fore": "Fyld 10 sider i krukkebogen.", "efter": "Du har fyldt 10 sider i krukkebogen."},
+    "krukbok_27": {"namn": "Halvdelen af krukkebogen", "fore": "Fyld 27 sider i krukkebogen.", "efter": "Du har fyldt halvdelen af krukkebogen."},
+    "krukbok_54": {"namn": "Hele krukkebogen", "fore": "Lav hver form i hver glasur.", "efter": "Du har fyldt hele krukkebogen."},
+    "alla_glasyrer": {"namn": "Alle glasurer", "fore": "Lås alle ni glasurer op.", "efter": "Du har alle ni glasurer."},
+    "branningar_100": {"namn": "Hundrede brændinger", "fore": "Fyr op i ovnen 100 gange.", "efter": "Du har fyret op i ovnen 100 gange."},
+    "svit_7": {"namn": "En uge i træk", "fore": "Åbn værkstedet syv dage i træk.", "efter": "Du åbnede værkstedet syv dage i træk."},
+    "vintermarknaden": {"namn": "Vintermarkedet", "fore": "Klar vinteropgaven på fem dage under vintermarkedet.", "efter": "Du klarede vintermarkedet."}
+  }
+}

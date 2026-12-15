@@ -1,0 +1,24 @@
+{
+  "leaderboards": {
+    "krukor": {"namn": "Poteries livrées", "enhet": " poteries", "enhetEtt": " poterie"},
+    "stjarnor": {"namn": "Étoiles", "enhet": " étoiles", "enhetEtt": " étoile"}
+  },
+  "achievements": {
+    "forsta_krukan": {"namn": "Première poterie", "fore": "Livre ta première poterie à un villageois.", "efter": "Tu as livré ta première poterie."},
+    "krukor_25": {"namn": "Potier du village", "fore": "Livre 25 poteries aux villageois.", "efter": "Tu as livré 25 poteries."},
+    "krukor_100": {"namn": "Chouchou du village", "fore": "Livre 100 poteries aux villageois.", "efter": "Tu as livré 100 poteries."},
+    "krukor_500": {"namn": "Maître potier", "fore": "Livre 500 poteries aux villageois.", "efter": "Tu as livré 500 poteries."},
+    "gasugnen": {"namn": "Le four à gaz", "fore": "Construis la deuxième étape de l'atelier, le four à gaz.", "efter": "Tu as construit le four à gaz."},
+    "drejskivor": {"namn": "Deux tours", "fore": "Construis deux tours et engage Pip l'apprenti.", "efter": "Tu as construit deux tours."},
+    "fonsterhyllan": {"namn": "L'étagère de fenêtre", "fore": "Construis l'étagère de fenêtre.", "efter": "Tu as construit l'étagère de fenêtre."},
+    "galleriet": {"namn": "Ta propre galerie", "fore": "Construis la galerie, la dernière étape de l'atelier.", "efter": "Tu as construit ta propre galerie."},
+    "perfekt": {"namn": "Poterie parfaite", "fore": "Fais une poterie d'au moins 90 % de qualité.", "efter": "Tu as fait une poterie parfaite."},
+    "krukbok_10": {"namn": "Le catalogue", "fore": "Remplis 10 pages du catalogue.", "efter": "Tu as rempli 10 pages du catalogue."},
+    "krukbok_27": {"namn": "La moitié du catalogue", "fore": "Remplis 27 pages du catalogue.", "efter": "Tu as rempli la moitié du catalogue."},
+    "krukbok_54": {"namn": "Le catalogue complet", "fore": "Fais chaque forme dans chaque émail.", "efter": "Tu as rempli tout le catalogue."},
+    "alla_glasyrer": {"namn": "Tous les émaux", "fore": "Débloque les neuf émaux.", "efter": "Tu as les neuf émaux."},
+    "branningar_100": {"namn": "Cent cuissons", "fore": "Lance le four 100 fois.", "efter": "Tu as lancé le four 100 fois."},
+    "svit_7": {"namn": "Une semaine de suite", "fore": "Ouvre l'atelier sept jours de suite.", "efter": "Tu as ouvert l'atelier sept jours de suite."},
+    "vintermarknaden": {"namn": "Marché d'hiver", "fore": "Réussis la mission d'hiver cinq jours pendant le marché d'hiver.", "efter": "Tu as réussi le marché d'hiver."}
+  }
+}

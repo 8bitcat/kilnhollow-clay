@@ -1,0 +1,24 @@
+{
+  "leaderboards": {
+    "krukor": {"namn": "Leverte potter", "enhet": " potter", "enhetEtt": " potte"},
+    "stjarnor": {"namn": "Stjerner", "enhet": " stjerner", "enhetEtt": " stjerne"}
+  },
+  "achievements": {
+    "forsta_krukan": {"namn": "Første potte", "fore": "Lever din første potte til en bybeboer.", "efter": "Du leverte din første potte."},
+    "krukor_25": {"namn": "Landsbyens pottemaker", "fore": "Lever 25 potter til bybeboerne.", "efter": "Du har levert 25 potter."},
+    "krukor_100": {"namn": "Hele landsbyens favoritt", "fore": "Lever 100 potter til bybeboerne.", "efter": "Du har levert 100 potter."},
+    "krukor_500": {"namn": "Mesterpottemaker", "fore": "Lever 500 potter til bybeboerne.", "efter": "Du har levert 500 potter."},
+    "gasugnen": {"namn": "Gassovnen", "fore": "Bygg verkstedets andre trinn, gassovnen.", "efter": "Du bygde gassovnen."},
+    "drejskivor": {"namn": "To dreieskiver", "fore": "Bygg to dreieskiver og ta inn lærlingen Pip.", "efter": "Du bygde to dreieskiver."},
+    "fonsterhyllan": {"namn": "Vindushylla", "fore": "Bygg vindushylla.", "efter": "Du bygde vindushylla."},
+    "galleriet": {"namn": "Eget galleri", "fore": "Bygg galleriet, verkstedets siste trinn.", "efter": "Du bygde ditt eget galleri."},
+    "perfekt": {"namn": "Perfekt potte", "fore": "Lag en potte med minst 90 % kvalitet.", "efter": "Du laget en perfekt potte."},
+    "krukbok_10": {"namn": "Potteboka", "fore": "Fyll 10 sider i potteboka.", "efter": "Du har fylt 10 sider i potteboka."},
+    "krukbok_27": {"namn": "Halve potteboka", "fore": "Fyll 27 sider i potteboka.", "efter": "Du har fylt halve potteboka."},
+    "krukbok_54": {"namn": "Hele potteboka", "fore": "Lag hver form i hver glasur.", "efter": "Du har fylt hele potteboka."},
+    "alla_glasyrer": {"namn": "Alle glasurer", "fore": "Lås opp alle de ni glasurene.", "efter": "Du har alle de ni glasurene."},
+    "branningar_100": {"namn": "Hundre brenninger", "fore": "Fyr opp ovnen 100 ganger.", "efter": "Du har fyrt opp ovnen 100 ganger."},
+    "svit_7": {"namn": "En uke på rad", "fore": "Åpne verkstedet sju dager på rad.", "efter": "Du åpnet verkstedet sju dager på rad."},
+    "vintermarknaden": {"namn": "Vintermarkedet", "fore": "Fullfør vinteroppdraget fem dager under vintermarkedet.", "efter": "Du klarte vintermarkedet."}
+  }
+}

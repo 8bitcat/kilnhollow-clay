@@ -1,0 +1,24 @@
+{
+  "leaderboards": {
+    "krukor": {"namn": "Piezas entregadas", "enhet": " piezas", "enhetEtt": " pieza"},
+    "stjarnor": {"namn": "Estrellas", "enhet": " estrellas", "enhetEtt": " estrella"}
+  },
+  "achievements": {
+    "forsta_krukan": {"namn": "Primera pieza", "fore": "Entrega tu primera pieza a un vecino.", "efter": "Entregaste tu primera pieza."},
+    "krukor_25": {"namn": "Alfarero del pueblo", "fore": "Entrega 25 piezas a los vecinos.", "efter": "Has entregado 25 piezas."},
+    "krukor_100": {"namn": "Favorito del pueblo", "fore": "Entrega 100 piezas a los vecinos.", "efter": "Has entregado 100 piezas."},
+    "krukor_500": {"namn": "Maestro alfarero", "fore": "Entrega 500 piezas a los vecinos.", "efter": "Has entregado 500 piezas."},
+    "gasugnen": {"namn": "El horno de gas", "fore": "Construye la segunda etapa del taller, el horno de gas.", "efter": "Construiste el horno de gas."},
+    "drejskivor": {"namn": "Dos tornos", "fore": "Construye dos tornos y acoge a Pip, el aprendiz.", "efter": "Construiste dos tornos."},
+    "fonsterhyllan": {"namn": "La repisa", "fore": "Construye la repisa de la ventana.", "efter": "Construiste la repisa de la ventana."},
+    "galleriet": {"namn": "Tu propia galería", "fore": "Construye la galería, la última etapa del taller.", "efter": "Construiste tu propia galería."},
+    "perfekt": {"namn": "Pieza perfecta", "fore": "Haz una pieza con al menos un 90 % de calidad.", "efter": "Hiciste una pieza perfecta."},
+    "krukbok_10": {"namn": "El catálogo", "fore": "Llena 10 páginas del catálogo.", "efter": "Has llenado 10 páginas del catálogo."},
+    "krukbok_27": {"namn": "Medio catálogo", "fore": "Llena 27 páginas del catálogo.", "efter": "Has llenado medio catálogo."},
+    "krukbok_54": {"namn": "El catálogo completo", "fore": "Haz cada forma en cada esmalte.", "efter": "Has llenado todo el catálogo."},
+    "alla_glasyrer": {"namn": "Todos los esmaltes", "fore": "Desbloquea los nueve esmaltes.", "efter": "Tienes los nueve esmaltes."},
+    "branningar_100": {"namn": "Cien cocciones", "fore": "Enciende el horno 100 veces.", "efter": "Has encendido el horno 100 veces."},
+    "svit_7": {"namn": "Una semana seguida", "fore": "Abre el taller siete días seguidos.", "efter": "Abriste el taller siete días seguidos."},
+    "vintermarknaden": {"namn": "Mercado de invierno", "fore": "Completa la misión invernal cinco días durante el mercado de invierno.", "efter": "Completaste el mercado de invierno."}
+  }
+}

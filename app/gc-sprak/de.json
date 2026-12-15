@@ -1,0 +1,24 @@
+{
+  "leaderboards": {
+    "krukor": {"namn": "Gelieferte Töpfe", "enhet": " Töpfe", "enhetEtt": " Topf"},
+    "stjarnor": {"namn": "Sterne", "enhet": " Sterne", "enhetEtt": " Stern"}
+  },
+  "achievements": {
+    "forsta_krukan": {"namn": "Der erste Topf", "fore": "Liefere deinen ersten Topf an einen Dorfbewohner.", "efter": "Du hast deinen ersten Topf geliefert."},
+    "krukor_25": {"namn": "Dorftöpfer", "fore": "Liefere 25 Töpfe an die Dorfbewohner.", "efter": "Du hast 25 Töpfe geliefert."},
+    "krukor_100": {"namn": "Liebling des Dorfes", "fore": "Liefere 100 Töpfe an die Dorfbewohner.", "efter": "Du hast 100 Töpfe geliefert."},
+    "krukor_500": {"namn": "Töpfermeister", "fore": "Liefere 500 Töpfe an die Dorfbewohner.", "efter": "Du hast 500 Töpfe geliefert."},
+    "gasugnen": {"namn": "Der Gasofen", "fore": "Bau die zweite Werkstattstufe, den Gasofen.", "efter": "Du hast den Gasofen gebaut."},
+    "drejskivor": {"namn": "Zwei Scheiben", "fore": "Bau zwei Töpferscheiben und nimm Lehrling Pip auf.", "efter": "Du hast zwei Töpferscheiben gebaut."},
+    "fonsterhyllan": {"namn": "Das Fensterregal", "fore": "Bau das Fensterregal.", "efter": "Du hast das Fensterregal gebaut."},
+    "galleriet": {"namn": "Eigene Galerie", "fore": "Bau die Galerie, die letzte Werkstattstufe.", "efter": "Du hast deine eigene Galerie gebaut."},
+    "perfekt": {"namn": "Perfekter Topf", "fore": "Mach einen Topf mit mindestens 90 % Qualität.", "efter": "Du hast einen perfekten Topf gemacht."},
+    "krukbok_10": {"namn": "Das Topfbuch", "fore": "Füll 10 Seiten im Topfbuch.", "efter": "Du hast 10 Seiten im Topfbuch gefüllt."},
+    "krukbok_27": {"namn": "Halbes Topfbuch", "fore": "Füll 27 Seiten im Topfbuch.", "efter": "Du hast das halbe Topfbuch gefüllt."},
+    "krukbok_54": {"namn": "Volles Topfbuch", "fore": "Mach jede Form in jeder Glasur.", "efter": "Du hast das ganze Topfbuch gefüllt."},
+    "alla_glasyrer": {"namn": "Alle Glasuren", "fore": "Schalte alle neun Glasuren frei.", "efter": "Du hast alle neun Glasuren."},
+    "branningar_100": {"namn": "Hundert Brände", "fore": "Brenn 100 Mal im Ofen.", "efter": "Du hast 100 Mal im Ofen gebrannt."},
+    "svit_7": {"namn": "Eine Woche am Stück", "fore": "Öffne die Werkstatt sieben Tage in Folge.", "efter": "Du hast die Werkstatt sieben Tage in Folge geöffnet."},
+    "vintermarknaden": {"namn": "Wintermarkt", "fore": "Schaff den Winterauftrag an fünf Tagen des Wintermarkts.", "efter": "Du hast den Wintermarkt geschafft."}
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "leaderboards": {
+    "krukor": {"namn": "Vasi consegnati", "enhet": " vasi", "enhetEtt": " vaso"},
+    "stjarnor": {"namn": "Stelle", "enhet": " stelle", "enhetEtt": " stella"}
+  },
+  "achievements": {
+    "forsta_krukan": {"namn": "Il primo vaso", "fore": "Consegna il tuo primo vaso a un abitante.", "efter": "Hai consegnato il tuo primo vaso."},
+    "krukor_25": {"namn": "Vasaio del villaggio", "fore": "Consegna 25 vasi agli abitanti.", "efter": "Hai consegnato 25 vasi."},
+    "krukor_100": {"namn": "Il preferito del villaggio", "fore": "Consegna 100 vasi agli abitanti.", "efter": "Hai consegnato 100 vasi."},
+    "krukor_500": {"namn": "Maestro vasaio", "fore": "Consegna 500 vasi agli abitanti.", "efter": "Hai consegnato 500 vasi."},
+    "gasugnen": {"namn": "Il forno a gas", "fore": "Costruisci la seconda fase della bottega, il forno a gas.", "efter": "Hai costruito il forno a gas."},
+    "drejskivor": {"namn": "Due torni", "fore": "Costruisci due torni e prendi l'apprendista Pip.", "efter": "Hai costruito due torni."},
+    "fonsterhyllan": {"namn": "Il davanzale", "fore": "Costruisci il davanzale.", "efter": "Hai costruito il davanzale."},
+    "galleriet": {"namn": "Una galleria tutta tua", "fore": "Costruisci la galleria, l'ultima fase della bottega.", "efter": "Hai costruito la tua galleria."},
+    "perfekt": {"namn": "Vaso perfetto", "fore": "Crea un vaso con almeno il 90% di qualità.", "efter": "Hai creato un vaso perfetto."},
+    "krukbok_10": {"namn": "Il libro dei vasi", "fore": "Riempi 10 pagine del libro dei vasi.", "efter": "Hai riempito 10 pagine del libro dei vasi."},
+    "krukbok_27": {"namn": "Metà libro dei vasi", "fore": "Riempi 27 pagine del libro dei vasi.", "efter": "Hai riempito metà del libro dei vasi."},
+    "krukbok_54": {"namn": "Libro dei vasi completo", "fore": "Crea ogni forma in ogni smalto.", "efter": "Hai riempito tutto il libro dei vasi."},
+    "alla_glasyrer": {"namn": "Tutti gli smalti", "fore": "Sblocca tutti e nove gli smalti.", "efter": "Hai tutti e nove gli smalti."},
+    "branningar_100": {"namn": "Cento cotture", "fore": "Accendi il forno 100 volte.", "efter": "Hai acceso il forno 100 volte."},
+    "svit_7": {"namn": "Una settimana di fila", "fore": "Apri la bottega sette giorni di fila.", "efter": "Hai aperto la bottega sette giorni di fila."},
+    "vintermarknaden": {"namn": "Mercatino d'inverno", "fore": "Completa la sfida d'inverno in cinque giorni del Mercatino d'inverno.", "efter": "Hai completato il Mercatino d'inverno."}
+  }
+}

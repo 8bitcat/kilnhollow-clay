@@ -1,0 +1,24 @@
+{
+  "leaderboards": {
+    "krukor": {"namn": "Luovutetut ruukut", "enhet": " ruukkua", "enhetEtt": " ruukku"},
+    "stjarnor": {"namn": "Tähdet", "enhet": " tähteä", "enhetEtt": " tähti"}
+  },
+  "achievements": {
+    "forsta_krukan": {"namn": "Ensimmäinen ruukku", "fore": "Luovuta ensimmäinen ruukkusi kyläläiselle.", "efter": "Luovutit ensimmäisen ruukkusi."},
+    "krukor_25": {"namn": "Kylän savenvalaja", "fore": "Luovuta 25 ruukkua kyläläisille.", "efter": "Olet luovuttanut 25 ruukkua."},
+    "krukor_100": {"namn": "Koko kylän suosikki", "fore": "Luovuta 100 ruukkua kyläläisille.", "efter": "Olet luovuttanut 100 ruukkua."},
+    "krukor_500": {"namn": "Mestarisavenvalaja", "fore": "Luovuta 500 ruukkua kyläläisille.", "efter": "Olet luovuttanut 500 ruukkua."},
+    "gasugnen": {"namn": "Kaasu-uuni", "fore": "Rakenna verstaan toinen vaihe, kaasu-uuni.", "efter": "Rakensit kaasu-uunin."},
+    "drejskivor": {"namn": "Kaksi dreijaa", "fore": "Rakenna kaksi dreijaa ja ota oppipoika Pip töihin.", "efter": "Rakensit kaksi dreijaa."},
+    "fonsterhyllan": {"namn": "Ikkunahylly", "fore": "Rakenna ikkunahylly.", "efter": "Rakensit ikkunahyllyn."},
+    "galleriet": {"namn": "Oma galleria", "fore": "Rakenna galleria, verstaan viimeinen vaihe.", "efter": "Rakensit oman gallerian."},
+    "perfekt": {"namn": "Täydellinen ruukku", "fore": "Tee ruukku, jonka laatu on vähintään 90 %.", "efter": "Teit täydellisen ruukun."},
+    "krukbok_10": {"namn": "Ruukkukirja", "fore": "Täytä 10 sivua ruukkukirjasta.", "efter": "Olet täyttänyt 10 sivua ruukkukirjasta."},
+    "krukbok_27": {"namn": "Puolikas ruukkukirja", "fore": "Täytä 27 sivua ruukkukirjasta.", "efter": "Olet täyttänyt puolet ruukkukirjasta."},
+    "krukbok_54": {"namn": "Koko ruukkukirja", "fore": "Tee jokainen muoto jokaisella lasitteella.", "efter": "Olet täyttänyt koko ruukkukirjan."},
+    "alla_glasyrer": {"namn": "Kaikki lasitteet", "fore": "Avaa kaikki yhdeksän lasitetta.", "efter": "Sinulla on kaikki yhdeksän lasitetta."},
+    "branningar_100": {"namn": "Sata polttoa", "fore": "Polta uunissa 100 kertaa.", "efter": "Olet polttanut uunissa 100 kertaa."},
+    "svit_7": {"namn": "Viikko putkeen", "fore": "Avaa verstas seitsemänä päivänä putkeen.", "efter": "Avasit verstaan seitsemänä päivänä putkeen."},
+    "vintermarknaden": {"namn": "Talvimarkkinat", "fore": "Tee talvitehtävä viitenä päivänä talvimarkkinoiden aikana.", "efter": "Selvitit talvimarkkinat."}
+  }
+}

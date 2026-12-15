@@ -1,0 +1,24 @@
+{
+  "leaderboards": {
+    "krukor": {"namn": "Geleverde potten", "enhet": " potten", "enhetEtt": " pot"},
+    "stjarnor": {"namn": "Sterren", "enhet": " sterren", "enhetEtt": " ster"}
+  },
+  "achievements": {
+    "forsta_krukan": {"namn": "De eerste pot", "fore": "Lever je eerste pot af bij een dorpeling.", "efter": "Je hebt je eerste pot afgeleverd."},
+    "krukor_25": {"namn": "Dorpspottenbakker", "fore": "Lever 25 potten af bij de dorpelingen.", "efter": "Je hebt 25 potten afgeleverd."},
+    "krukor_100": {"namn": "Lieveling van het dorp", "fore": "Lever 100 potten af bij de dorpelingen.", "efter": "Je hebt 100 potten afgeleverd."},
+    "krukor_500": {"namn": "Meesterpottenbakker", "fore": "Lever 500 potten af bij de dorpelingen.", "efter": "Je hebt 500 potten afgeleverd."},
+    "gasugnen": {"namn": "De gasoven", "fore": "Bouw de tweede fase van de werkplaats, de gasoven.", "efter": "Je hebt de gasoven gebouwd."},
+    "drejskivor": {"namn": "Twee draaischijven", "fore": "Bouw twee draaischijven en neem leerling Pip aan.", "efter": "Je hebt twee draaischijven gebouwd."},
+    "fonsterhyllan": {"namn": "De vensterbank", "fore": "Bouw de vensterbank.", "efter": "Je hebt de vensterbank gebouwd."},
+    "galleriet": {"namn": "Je eigen galerie", "fore": "Bouw de galerie, de laatste fase van de werkplaats.", "efter": "Je hebt je eigen galerie gebouwd."},
+    "perfekt": {"namn": "Perfecte pot", "fore": "Maak een pot met minstens 90% kwaliteit.", "efter": "Je hebt een perfecte pot gemaakt."},
+    "krukbok_10": {"namn": "Het pottenboek", "fore": "Vul 10 pagina's in het pottenboek.", "efter": "Je hebt 10 pagina's in het pottenboek gevuld."},
+    "krukbok_27": {"namn": "Half pottenboek", "fore": "Vul 27 pagina's in het pottenboek.", "efter": "Je hebt het halve pottenboek gevuld."},
+    "krukbok_54": {"namn": "Het volle pottenboek", "fore": "Maak elke vorm in elk glazuur.", "efter": "Je hebt het hele pottenboek gevuld."},
+    "alla_glasyrer": {"namn": "Elk glazuur", "fore": "Ontgrendel alle negen glazuren.", "efter": "Je hebt alle negen glazuren."},
+    "branningar_100": {"namn": "Honderd keer gestookt", "fore": "Stook de oven 100 keer.", "efter": "Je hebt de oven 100 keer gestookt."},
+    "svit_7": {"namn": "Een week op rij", "fore": "Open de werkplaats zeven dagen op rij.", "efter": "Je hebt de werkplaats zeven dagen op rij geopend."},
+    "vintermarknaden": {"namn": "Wintermarkt", "fore": "Voltooi de winteropdracht op vijf dagen van de Wintermarkt.", "efter": "Je hebt de Wintermarkt voltooid."}
+  }
+}

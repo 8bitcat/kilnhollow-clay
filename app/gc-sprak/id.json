@@ -1,0 +1,24 @@
+{
+  "leaderboards": {
+    "krukor": {"namn": "Gerabah Diserahkan", "enhet": " gerabah", "enhetEtt": " gerabah"},
+    "stjarnor": {"namn": "Bintang", "enhet": " bintang", "enhetEtt": " bintang"}
+  },
+  "achievements": {
+    "forsta_krukan": {"namn": "Gerabah Pertama", "fore": "Serahkan gerabah pertamamu ke warga.", "efter": "Kamu menyerahkan gerabah pertamamu."},
+    "krukor_25": {"namn": "Perajin Desa", "fore": "Serahkan 25 gerabah ke warga.", "efter": "Kamu sudah menyerahkan 25 gerabah."},
+    "krukor_100": {"namn": "Favorit Desa", "fore": "Serahkan 100 gerabah ke warga.", "efter": "Kamu sudah menyerahkan 100 gerabah."},
+    "krukor_500": {"namn": "Empu Gerabah", "fore": "Serahkan 500 gerabah ke warga.", "efter": "Kamu sudah menyerahkan 500 gerabah."},
+    "gasugnen": {"namn": "Tungku Gas", "fore": "Bangun tahap kedua studio, tungku gas.", "efter": "Kamu membangun tungku gas."},
+    "drejskivor": {"namn": "Dua Meja Putar", "fore": "Bangun dua meja putar dan terima Pip sebagai murid.", "efter": "Kamu membangun dua meja putar."},
+    "fonsterhyllan": {"namn": "Rak Jendela", "fore": "Bangun rak jendela.", "efter": "Kamu membangun rak jendela."},
+    "galleriet": {"namn": "Galeri Sendiri", "fore": "Bangun galeri, tahap terakhir studio.", "efter": "Kamu membangun galerimu sendiri."},
+    "perfekt": {"namn": "Gerabah Sempurna", "fore": "Buat gerabah dengan kualitas minimal 90%.", "efter": "Kamu membuat gerabah sempurna."},
+    "krukbok_10": {"namn": "Buku Gerabah", "fore": "Isi 10 halaman buku gerabah.", "efter": "Kamu mengisi 10 halaman buku gerabah."},
+    "krukbok_27": {"namn": "Setengah Buku Gerabah", "fore": "Isi 27 halaman buku gerabah.", "efter": "Kamu mengisi setengah buku gerabah."},
+    "krukbok_54": {"namn": "Buku Gerabah Lengkap", "fore": "Buat setiap bentuk di setiap glasir.", "efter": "Kamu mengisi seluruh buku gerabah."},
+    "alla_glasyrer": {"namn": "Semua Glasir", "fore": "Buka kesembilan glasir.", "efter": "Kamu punya kesembilan glasir."},
+    "branningar_100": {"namn": "Seratus Pembakaran", "fore": "Nyalakan tungku 100 kali.", "efter": "Kamu menyalakan tungku 100 kali."},
+    "svit_7": {"namn": "Seminggu Beruntun", "fore": "Buka studio tujuh hari berturut-turut.", "efter": "Kamu membuka studio tujuh hari berturut-turut."},
+    "vintermarknaden": {"namn": "Pasar Musim Dingin", "fore": "Selesaikan misi musim dingin selama lima hari di Pasar Musim Dingin.", "efter": "Kamu menyelesaikan Pasar Musim Dingin."}
+  }
+}

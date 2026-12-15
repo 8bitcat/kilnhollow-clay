@@ -1,0 +1,24 @@
+{
+  "leaderboards": {
+    "krukor": {"namn": "Oddane naczynia", "enhet": " naczyń", "enhetEtt": " naczynie"},
+    "stjarnor": {"namn": "Gwiazdki", "enhet": " gwiazdek", "enhetEtt": " gwiazdka"}
+  },
+  "achievements": {
+    "forsta_krukan": {"namn": "Pierwsze naczynie", "fore": "Oddaj pierwsze naczynie mieszkańcowi.", "efter": "Twoje pierwsze naczynie trafiło do mieszkańca."},
+    "krukor_25": {"namn": "Garncarz wioski", "fore": "Oddaj mieszkańcom 25 naczyń.", "efter": "Mieszkańcy dostali od ciebie 25 naczyń."},
+    "krukor_100": {"namn": "Ulubieniec wioski", "fore": "Oddaj mieszkańcom 100 naczyń.", "efter": "Mieszkańcy dostali od ciebie 100 naczyń."},
+    "krukor_500": {"namn": "Mistrz garncarski", "fore": "Oddaj mieszkańcom 500 naczyń.", "efter": "Mieszkańcy dostali od ciebie 500 naczyń."},
+    "gasugnen": {"namn": "Piec gazowy", "fore": "Zbuduj drugi etap pracowni, piec gazowy.", "efter": "Piec gazowy stoi w twojej pracowni."},
+    "drejskivor": {"namn": "Dwa koła", "fore": "Zbuduj dwa koła garncarskie i przyjmij ucznia Pipa.", "efter": "Twoja pracownia ma dwa koła garncarskie."},
+    "fonsterhyllan": {"namn": "Półka w oknie", "fore": "Zbuduj półkę w oknie.", "efter": "Półka w oknie jest gotowa."},
+    "galleriet": {"namn": "Własna galeria", "fore": "Zbuduj galerię, ostatni etap pracowni.", "efter": "Twoja własna galeria jest otwarta."},
+    "perfekt": {"namn": "Idealne naczynie", "fore": "Zrób naczynie o jakości co najmniej 90%.", "efter": "Twoje idealne naczynie jest gotowe."},
+    "krukbok_10": {"namn": "Księga naczyń", "fore": "Wypełnij 10 stron w księdze naczyń.", "efter": "W księdze naczyń masz 10 wypełnionych stron."},
+    "krukbok_27": {"namn": "Pół księgi naczyń", "fore": "Wypełnij 27 stron w księdze naczyń.", "efter": "Połowa księgi naczyń jest wypełniona."},
+    "krukbok_54": {"namn": "Pełna księga naczyń", "fore": "Zrób każdy kształt w każdym szkliwie.", "efter": "Cała księga naczyń jest wypełniona."},
+    "alla_glasyrer": {"namn": "Wszystkie szkliwa", "fore": "Odblokuj wszystkie dziewięć szkliw.", "efter": "Masz wszystkie dziewięć szkliw."},
+    "branningar_100": {"namn": "Sto wypałów", "fore": "Rozpal piec 100 razy.", "efter": "Twój piec był rozpalany już 100 razy."},
+    "svit_7": {"namn": "Tydzień z rzędu", "fore": "Otwieraj pracownię siedem dni z rzędu.", "efter": "Pracownia była otwarta siedem dni z rzędu."},
+    "vintermarknaden": {"namn": "Zimowy jarmark", "fore": "Wykonaj zimowe zadanie w pięć dni Zimowego jarmarku.", "efter": "Zimowy jarmark zaliczony."}
+  }
+}
