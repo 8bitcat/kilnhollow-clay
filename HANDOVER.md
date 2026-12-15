@@ -4,8 +4,10 @@ App: io.eightbitcat.kilnclay · Apple ID 6846880461 · repo 8bitcat/kilnhollow-c
 
 ## Läget nu
 - **App Store:** version 1.0 (bygge 1) ligger hos Apple (inskick 6186b504, AFTER_APPROVAL). Den ska inte dras tillbaka.
-- **Självuppdatering (OTA):** 1.0.3 är ute på Pages (version.json 1.0.3, sha256 3e183d3e…37fb stämmer med zip:en). Appen hämtar
-  den vid start och byter till den vid nästa start.
+- **Självuppdatering (OTA):** 1.0.3 (dela + Fler spel) gick ut på Pages. Efter det har en annan session släppt 1.0.4
+  (09e6645, «15 språk och vintermarknaden»). Den bygger på 1.0.3 och har därför dela och Fler spel med. Den sessionen äger
+  1.1-arbetet (språk, vintermarknaden, Game Center) och skriver sin egen överlämning för det.
+- **Paus 15 dec 22:25 (flytt till C:):** dela-uppdraget i det här fönstret var klart före pausen. Inget pågår och inga vakter körs.
 
 ## Klart i det här fönstret (Kontrolltornet «Dela + Fler spel»)
 - «Tipsa en vän» (EN «Tell a friend») i Fler spel-rutan delar `https://apps.apple.com/app/id6846880461` med flerspel8.dela
