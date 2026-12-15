@@ -32,3 +32,4 @@
   Fler spel läser appar.8bitcat.io/flerspel (31 spel 15 dec, sidor om 12); den inbyggda listan är reserv utan nät. Ingen CSP i
   index.html, så inget att lägga till där. Provat: tools/dela-prov.mjs. gh stod på carlpalsson → push med 8bitcats token för just
   den pushen (kontot byttes inte, andra sessioner använder det).
+- 2026-12-15: AI-ljud (17 effekter + musik verkstad/torg, ACE-Step) valt på mått med kc_valj.py auto (verkstad=2, torg=1) och skickat som OTA 1.0.3. Musiksteget fick 8 GB minnestak i kc_kedja.sh efter att ha dödats vid 6 GB.
