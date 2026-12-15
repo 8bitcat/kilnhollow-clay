@@ -6,12 +6,13 @@ import { ui, btn, txt, tw, wrap, fit, note, dim, plank, panel, toggle, band, ICO
 import { stars, clemmieSprite, drawAt, drawStanding } from './art.js';
 import { formIcon, miniPot } from './pottery.js';
 import { play, isMuted, setMuted, isMusicOff, setMusicOff } from './sound.js';
-import { t, LANG, setLang } from './i18n.js';
+import { t, LANG, LANGS, setLang, langName } from './i18n.js';
 import { CARDS, preview, giftReady, claim, gv, streakNow } from './gavor.js';
 import { notisOn, setNotis, askOnce, declineAsk } from './notify.js';
 import { restore, buy, priceText, canBuy } from './shop.js';
 import { PRODUCTS, owns } from './kop.js';
 import { APP_STORE_ID, VERSION, WEB, STATS_APP } from './config.js';
+import { hasEvent, eventInfo, kortDatum, ev, giftOpen, claimGift, EV_GOAL, EV_DAYS, EV_GIFT, EV_TASK, finalName } from './handelse.js';
 
 // «Fler spel från 8bitcat»: listan läses från https://appar.8bitcat.io/flerspel med js/flerspel8.js (App Store direkt,
 // bara våra spel som är ute, uppdateras av sig själv, Apples ikoner). Listan nedan är bara reserven utan nät, med
@@ -121,6 +122,7 @@ export function makeMenus(G) {
       if (!kind) return;
       ui.add('m:block', 0, 0, 384, 216);
       if (kind === 'settings') drawSettings(ctx);
+      else if (kind === 'langs') drawLangs(ctx);
       else if (kind === 'gift') drawGift(ctx);
       else if (kind === 'more') drawMore(ctx);
       else if (kind === 'notis') drawNotis(ctx);
@@ -128,6 +130,7 @@ export function makeMenus(G) {
       else if (kind === 'pause') drawPause(ctx);
       else if (kind === 'offer') drawOffer(ctx);
       else if (kind === 'guide') drawGuide(ctx);
+      else if (kind === 'event') drawEvent(ctx);
       if (flash && flashT > 0) { const w = tw(flash) + 14; band(ctx, 192 - (w >> 1), 200, w, 11); txt(ctx, flash, 192, 203, PAPER, { align: 'center', shadow: '#56321e' }); }
     },
     async click(r) {
@@ -137,7 +140,7 @@ export function makeMenus(G) {
         if (id === 'm:musik') { setMusicOff(!isMusicOff()); play('tap'); }
         else if (id === 'm:ljud') { setMuted(!isMuted()); play('tap'); }
         else if (id === 'm:notis') { setNotis(!notisOn()); play('tap'); }
-        else if (id.startsWith('m:lang:')) { const l = id.slice(7); if (l !== LANG) { G.persist(); setLang(l); } }
+        else if (id === 'm:langs') { kind = 'langs'; play('open'); }
         else if (id === 'm:restore') {
           play('click');
           const n = await restore(false);
@@ -151,6 +154,8 @@ export function makeMenus(G) {
         else if (id === 'm:guide') { kind = null; play('click'); G.ensureSave(); G.goto('verkstad', { guide: true }); }
         else if (id === 'm:home') { M.hide(); G.persist(); G.goto('start'); }
         else if (id === 'm:new') { if (confirmNew > 0) { kind = null; play('click'); G.newGame(); } else { confirmNew = 2.5; play('tap'); } }
+      } else if (kind === 'langs') {
+        if (id.startsWith('m:lang:')) { const l = id.slice(7); play('click'); if (l !== LANG) { G.st8?.('sprak_' + l); G.persist(); setLang(l); } else kind = 'settings'; }
       } else if (kind === 'gift') {
         if (id === 'm:claim') {
           const p = claim(G.ensureSave());
@@ -173,6 +178,11 @@ export function makeMenus(G) {
       } else if (kind === 'guide') {
         if (id === 'm:guide:next') { if (gStep < GUIDE.length - 1) { gStep++; play('tap'); } else { guideDone(); G.st8?.('guide_klar'); M.hide(); } }
         else if (id === 'm:guide:skip') { guideDone(); G.st8?.('guide_hoppad'); M.hide(); }
+      } else if (kind === 'event') {
+        if (id === 'm:evgift') {
+          const p = claimGift(G.ensureSave());
+          if (p) { G.persist(); play('gift'); G.st8?.('vinter_gava'); M.show('reward', { title: t('Vintergåvan'), lines: [t('+{0} mynt', p.kr), t('+{0} lera', p.lera)] }); }
+        } else if (id === 'm:evgo') { kind = null; play('click'); G.ensureSave(); G.goto('torg'); }
       } else if (kind === 'reward') { if (id === 'm:ok' || id === 'm:block') M.hide(); }
       else if (kind === 'pause') {
         if (id === 'm:resume') M.hide();
@@ -212,6 +222,38 @@ export function makeMenus(G) {
     btn(ctx, 'm:guide:next', nx + nw - 74, ny + nh - 20, 66, 15, last ? t('Börja spela') : t('Nästa'), { style: 'main', font: SMALL, icon: ICONS.arrow });
     if (!last) btn(ctx, 'm:guide:skip', nx + 42, ny + nh - 20, 66, 15, t('Hoppa över'), { style: 'paper', font: SMALL });
   }
+  // vintermarknaden (handelse.js): datum, dagens gåva, dagens uppdrag och de fem dagarna till slutbelöningen
+  function drawEvent(ctx) {
+    const H = eventInfo(), s = G.save;
+    const [x, y] = panel(ctx, 300, 176, t('Vintermarknaden'));
+    txt(ctx, `${kortDatum(H.fran)} - ${kortDatum(H.till)}`, x + 286, y + 22, INK_SOFT, { align: 'right' });
+    if (!hasEvent()) { txt(ctx, t('Vintermarknaden är över för i år.'), x + 150, y + 80, INK, { align: 'center' }); return; }
+    const e = s ? ev(s) : { n: 0, done: false, days: 0, final: false };
+    wrap(t('Det snöar i Kilnhollow! Byborna handlar julklappar på torget. Varje dag finns en vintergåva och ett vinteruppdrag.'), 270).forEach((l, i) => txt(ctx, l, x + 14, y + 32 + i * 8, INK));
+    // dagens gåva
+    note(ctx, x + 12, y + 62, 134, 60, { tint: 0xe8f0f8 });
+    txt(ctx, t('Vintergåvan'), x + 20, y + 68, '#2e5a7a');
+    txt(ctx, t('+{0} mynt, +{1} lera', EV_GIFT.kr, EV_GIFT.lera), x + 20, y + 78, INK);
+    if (!s || giftOpen(s)) btn(ctx, 'm:evgift', x + 20, y + 94, 118, 20, t('Ta emot'), { style: 'main', font: SMALL, icon: ICONS.gift });
+    else { ctx.drawImage(ICONS.check, x + 20, y + 98); txt(ctx, t('Kom tillbaka i morgon!'), x + 30, y + 99, INK_SOFT); }
+    // dagens uppdrag
+    note(ctx, x + 154, y + 62, 134, 60, { tint: 0xfff0c8 });
+    txt(ctx, t('Vinteruppdrag'), x + 162, y + 68, CLAY);
+    txt(ctx, fit(t('Lämna {0} krukor', EV_GOAL), 120), x + 162, y + 78, INK);
+    txt(ctx, fit(t('+{0} mynt  +{1} stjärnor', EV_TASK.kr, EV_TASK.stars), 120), x + 162, y + 87, GOLD_INK);
+    if (e.done) { ctx.drawImage(ICONS.check, x + 162, y + 99); txt(ctx, t('Klart i dag!'), x + 172, y + 100, INK_SOFT); }
+    else btn(ctx, 'm:evgo', x + 162, y + 94, 118, 20, t('Till torget {0}/{1}', e.n, EV_GOAL), { style: 'wood', font: SMALL, icon: ICONS.arrow });
+    // fem dagar → slutbelöningen
+    for (let i = 0; i < EV_DAYS; i++) {
+      const cx = x + 14 + i * 22, on = i < e.days;
+      ctx.fillStyle = '#56321e'; ctx.fillRect(cx, y + 130, 18, 18);
+      ctx.fillStyle = on ? '#c8e0ec' : '#e0c890'; ctx.fillRect(cx + 1, y + 131, 16, 16);
+      if (on) ctx.drawImage(ICONS.snow, cx + 5, y + 135); else txt(ctx, String(i + 1), cx + 9, y + 136, INK_SOFT, { align: 'center' });
+    }
+    const fin = e.final ? t('Slutbelöningen är din!') : t('{0} dagar ger glasyren {1}', EV_DAYS, t(finalName()));
+    wrap(fin, 130).slice(0, 2).forEach((l, i) => txt(ctx, l, x + 128, y + 132 + i * 8, INK));
+    drawStanding(ctx, formIcon('vas', 'seladon', true, null, 0.4), x + 272, y + 160);
+  }
   function drawSettings(ctx) {
     const [x, y] = panel(ctx, 300, 186, t('Inställningar'));
     const row = (i, label, id, on) => { const yy = y + 26 + i * 17; txt(ctx, label, x + 14, yy + 3, INK); toggle(ctx, id, x + 130, yy, on); };
@@ -219,8 +261,7 @@ export function makeMenus(G) {
     row(1, t('Ljud'), 'm:ljud', !isMuted());
     row(2, t('Påminnelser'), 'm:notis', notisOn());
     txt(ctx, t('Språk'), x + 14, y + 80, INK);
-    btn(ctx, 'm:lang:sv', x + 130, y + 76, 52, 13, 'SVENSKA', { style: 'paper', font: SMALL, sel: LANG === 'sv' });
-    btn(ctx, 'm:lang:en', x + 186, y + 76, 52, 13, 'ENGLISH', { style: 'paper', font: SMALL, sel: LANG === 'en' });
+    btn(ctx, 'm:langs', x + 130, y + 76, 108, 13, langName().toUpperCase(), { style: 'paper', font: SMALL, icon: ICONS.globe });
     btn(ctx, 'm:restore', x + 14, y + 100, 132, 16, t('Återställ köp'), { style: 'paper', font: SMALL });
     btn(ctx, 'm:rate', x + 154, y + 100, 132, 16, t('Betygsätt'), { style: 'paper', font: SMALL, icon: ICONS.star });
     btn(ctx, 'm:more', x + 14, y + 120, 132, 16, t('Fler spel'), { style: 'paper', font: SMALL });
@@ -229,6 +270,14 @@ export function makeMenus(G) {
     else if (G.hasSave()) btn(ctx, 'm:new', x + 14, y + 144, 132, 18, confirmNew > 0 ? t('Säker? Tryck igen') : t('Börja om'), { style: 'paper', font: SMALL });
     btn(ctx, 'm:guide', x + 154, y + 144, 132, 18, t('Visa guiden'), { style: 'paper', font: SMALL, icon: ICONS.book });
     txt(ctx, 'Kilnhollow ' + VERSION + ' · 8bitcat', x + 286, y + 172, INK_SOFT, { align: 'right' });
+  }
+  // språktavlan (1.1): alla 15 språk på egna namn, tre spalter. Ett tryck byter och laddar om.
+  function drawLangs(ctx) {
+    const [x, y] = panel(ctx, 252, 166, t('Språk'));
+    LANGS.forEach(([id, namn], i) => {
+      const col = i % 3, row = (i / 3) | 0;
+      btn(ctx, 'm:lang:' + id, x + 10 + col * 79, y + 28 + row * 26, 74, 20, namn.toUpperCase(), { style: id === LANG ? 'main' : 'paper', font: SMALL, sel: id === LANG });
+    });
   }
   function giftCard(ctx, i, cx, cy, cw, ch, cur, ready) {
     const c = CARDS[i], done = i < cur || (i === cur && !ready), now = i === cur && ready;

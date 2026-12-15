@@ -184,6 +184,8 @@ export const MARKS = {
     // v0.177: breve (Ă Ğ), krok ovanför (Ở) och prick under (Ạ) för turkiskan och vietnamesiskan
     breve: { 3: ['#.#', '.#.'], 4: ['#..#', '.##.'], 5: ['#...#', '.###.'] }, hook: { 3: ['.##', '.#.'], 4: ['.##.', '..#.'], 5: ['..##.', '...#.'] },
     dotbelow: { 3: ['.#.'], 4: ['.#..'], 5: ['..#..'] },
+    // 1.1: hake och ring för tjeckiskan (Č Ř Š Ž Ě Ň Ť Ď Ů), som Cafe Tycoon 1.2
+    caron: { 3: ['#.#'], 4: ['#..#'], 5: ['.#.#.'] }, ring: { 3: ['.#.'], 4: ['.#..'], 5: ['..#..'] },
   },
   big: {
     acute: { 3: ['..#', '.#.'], 4: ['..#.', '.#..'], 5: ['...#.', '..#..'] }, grave: { 3: ['#..', '.#.'], 4: ['.#..', '..#.'], 5: ['.#...', '..#..'] },
@@ -192,6 +194,7 @@ export const MARKS = {
     cedil: { 3: ['.#.', '##.'], 4: ['.#..', '##..'], 5: ['..#..', '.##..'] }, ogonek: { 3: ['.#.', '..#'], 4: ['..#.', '...#'], 5: ['...#.', '....#'] },
     breve: { 3: ['#.#', '.#.'], 4: ['#..#', '.##.'], 5: ['#...#', '.###.'] }, hook: { 3: ['.##', '..#', '.#.'], 4: ['.##.', '...#', '..#.'], 5: ['..##.', '....#', '...#.'] },
     dotbelow: { 3: ['.#.'], 4: ['.#..'], 5: ['..#..'] },
+    caron: { 3: ['#.#', '.#.'], 4: ['#..#', '.##.'], 5: ['.#.#.', '..#..'] }, ring: { 3: ['.#.', '#.#'], 4: ['.##.', '#..#'], 5: ['..#..', '.#.#.'] },
   },
 };
 export const ACCENTED = {
@@ -234,7 +237,7 @@ Object.assign(BIG, {
 // under) byggs av tecknets NFD-delar: grundglyfen är det längsta förledet som redan finns (Â, Ơ …), och
 // varje märke ovanför läggs ovanpå det förra (Ấ = Â + akut), märken under läggs under. Gemenerna behöver
 // inget eget: norm() gör texten versal.
-const KIND = { '́': 'acute', '̀': 'grave', '̂': 'circ', '̈': 'uml', '̃': 'tilde', '̇': 'dot', '̧': 'cedil', '̨': 'ogonek', '̆': 'breve', '̉': 'hook', '̣': 'dotbelow' };
+const KIND = { '́': 'acute', '̀': 'grave', '̂': 'circ', '̈': 'uml', '̃': 'tilde', '̇': 'dot', '̧': 'cedil', '̨': 'ogonek', '̆': 'breve', '̉': 'hook', '̣': 'dotbelow', '̌': 'caron', '̊': 'ring' };
 const BELOW = new Set(['cedil', 'ogonek', 'dotbelow']);
 function compose(F, marks, ch) {
   if (F[ch]) return F[ch];
@@ -256,7 +259,7 @@ function compose(F, marks, ch) {
   return g(base.rows, up, down);
 }
 const VIET = 'AĂÂEÊIOÔƠUƯY'.split('').flatMap((v) => ['', '́', '̀', '̉', '̃', '̣'].map((t) => (v + t).normalize('NFC')));
-export const EXTRA_LETTERS = ['Ş', 'Ğ', 'İ', ...VIET];
+export const EXTRA_LETTERS = ['Ş', 'Ğ', 'İ', ...'ČŘŠŽĚŇŤĎŮ', ...VIET];
 for (const [F, marks] of [[SMALL, MARKS.small], [BIG, MARKS.big]]) for (const ch of EXTRA_LETTERS) { const G = compose(F, marks, ch); if (G) F[ch] = G; }
 // typografiska tecken → de som finns i pixeltypsnitten
 const ALIAS = { '’': "'", '‘': "'", '´': "'", '“': '"', '”': '"', '„': '"', '«': '"', '»': '"', '–': '-', '—': '-', ' ': ' ', ' ': ' ' };

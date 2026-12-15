@@ -12,6 +12,7 @@ import { hint, drawClemmie } from '../clemmie.js';
 import { orderText } from './verkstad.js';
 import { play, music } from '../sound.js';
 import { t } from '../i18n.js';
+import { hasEvent, onDeliver, snow, ev, EV_GOAL, finalName } from '../handelse.js';
 
 const THANKS = ['Tack! Precis som jag ville ha den.', 'Så fin! Den får stå i fönstret.', 'Underbart, tack ska du ha!', 'Vilken glans! Tack!', 'Perfekt till kalaset!'];
 const MEH = ['Tack, den duger fint.', 'Bra, tack!'];
@@ -43,6 +44,16 @@ export function makeTorg(G) {
       G.notisAsk = true;
     }
     if (pot.q >= 0.9) G.happy('perfekt');
+    // vintermarknaden: dagens vinteruppdrag (tre krukor) och slutbelöningen efter fem dagar
+    const evr = onDeliver(s);
+    if (evr) {
+      G.st8('vinter_uppdrag');
+      const lines = [t('+{0} mynt  +{1} stjärnor', evr.kr, evr.stars)];
+      if (evr.final) lines.push(t('Ny glasyr: {0}!', t(finalName())));
+      else if (evr.finalKr) lines.push(t('+{0} mynt', evr.finalKr));
+      setTimeout(() => G.menus.show('reward', { title: t('Vinteruppdraget klart!'), lines, glaze: evr.final || null }), res.unlocked ? 2600 : 900);
+      if (evr.final || evr.finalKr) { G.st8('vinter_klar'); G.happy('vinter'); }
+    }
     G.persist();
     if (!s.orders.length) setTimeout(() => { summary = endDay(s); G.persist(); play('niva'); G.happy('dag'); G.st8('dag_' + Math.min(summary.day, 7)); }, 1300);
   }
@@ -95,6 +106,12 @@ export function makeTorg(G) {
         R(335, 170, 34, 13, selout(T[2])); R(336, 171, 32, 11, T[2]); R(336, 171, 32, 1, T[0]); R(336, 172, 1, 10, T[1]); R(336, 176, 32, 1, T[3]); R(336, 181, 32, 1, T[3]); R(352, 172, 1, 9, T[3]);
         R(340, 166, 24, 5, selout(0xa8673f)); R(341, 166, 22, 4, 0xa8673f); R(341, 166, 22, 1, 0xc8885a); }
       drawAt(ctx, olle, 352, 168);
+      if (hasEvent()) {
+        snow(ctx, tm, { y0: 14 });
+        const e = ev(s), m = e.done ? t('Vinteruppdraget klart i dag!') : t('Vinteruppdrag: {0}/{1} krukor', e.n, EV_GOAL), w = tw(m) + 16;
+        note(ctx, 380 - w, 24, w, 12, { tint: e.done ? 0xd8f0c0 : 0xe8f0f8, pin: false });
+        ctx.drawImage(ICONS.snow, 383 - w, 26); txt(ctx, m, 380 - w + 11, 27, INK);
+      }
       btn(ctx, 'lera', 320, 184, 60, 24, t('Lera +{0}', CLAY_PACK), { style: 'clay', font: SMALL, icon: ICONS.clay, sub: t('{0} mynt', CLAY_PRICE), disabled: s.coins < CLAY_PRICE });
       // knappar
       btn(ctx, 'hem', 4, 186, 74, 24, t('Verkstan'), { style: 'wood', font: SMALL, icon: ICONS.back });

@@ -40,7 +40,10 @@ Fem steg: vedugnen, en gasugn, två drejskivor med lärlingen Pip, en fönsterhy
 VARJE DAG
 En daglig gåva, bonus för dagar i rad och en påminnelse när bränningen är klar (bara om du vill).
 
-Inget konto och ingen reklam. Fungerar utan nät. Frivilliga engångsköp – allt går också att låsa upp genom att spela. Svenska och engelska.
+VINTERMARKNAD OCH GAME CENTER
+Under vintermarknaden snöar det i byn: en vintergåva och ett vinteruppdrag varje dag, och fem klara dagar ger seladonglasyren. Tävla i Game Center med topplistor och 16 prestationer.
+
+Inget konto och ingen reklam. Fungerar utan nät. Frivilliga engångsköp – allt går också att låsa upp genom att spela. Finns på 15 språk.
 
 Gjort av 8bitcat.
 ```
@@ -52,5 +55,8 @@ krukmakare,keramik,lera,ugn,drejskiva,glasyr,hantverk,by,djur,avkopplande,pixel,
 
 **What's New**
 ```
-Första versionen.
+Vintermarknaden: snö i Kilnhollow, en vintergåva och ett vinteruppdrag varje dag och seladonglasyren efter fem dagar.
+Game Center med topplistor och 16 prestationer.
+Spelet finns nu på 15 språk.
+Ny pixelgrafik i hela byn.
 ```

@@ -21,6 +21,9 @@ import { bindSave, claimPendingClay, PRODUCTS } from './kop.js';
 import { startShop } from './shop.js';
 import { startNotify } from './notify.js';
 import { t } from './i18n.js';
+import { hamtaHandelse } from './handelse.js';
+import { gcLogin, gcSync } from './gamecenter.js';
+import { gv } from './gavor.js';
 
 startaAppuppdatering();   // tidigt: Capgo vill ha notifyAppReady inom 15 s (på webben gör den ingenting)
 
@@ -60,7 +63,7 @@ const G = {
   keys: { up: false, down: false, left: false, right: false },
   speed: 1,                                    // testerna kan snabba upp tiden (__pp.speed)
   hasSave() { return !!G.save && (G.save.day > 1 || G.save.fires > 0 || G.save.delivered > 0); },
-  persist() { if (G.save) save(G.save); },
+  persist() { if (G.save) { save(G.save); try { gcSync(G.save, gv.streak); } catch { /* Game Center får aldrig stoppa spelet */ } } },
   ensureSave() { if (!G.save) { G.save = newGame(); claimPendingClay(G.save); G.persist(); } return G.save; },
   newGame() { wipe(); G.save = newGame(); claimPendingClay(G.save); G.persist(); G.goto('verkstad'); },
   // pågående kruka (drejad men inte glaserad) ligger i sparfilen, så att den finns kvar efter omstart
@@ -103,6 +106,9 @@ G.onPurchase = (k) => {
 };
 startShop((k) => G.onPurchase(k));
 startNotify(G);
+hamtaHandelse();   // vintermarknadens datum från servern (G4); utan nät gäller standarddatumen
+// Game Center (1.1): tyst inloggning utan await; när spelaren är inloggad skickas det som finns i sparfilen
+gcLogin().then((r) => { if (r?.authenticated && G.save) gcSync(G.save, gv.streak); }).catch(() => {});
 const overlay = () => (G.menus.open ? G.menus : G.butik.open ? G.butik : null);
 
 // spelpixel → CSS-pixel i fönstret (testerna klickar med den)

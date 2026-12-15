@@ -145,4 +145,14 @@ export const EN = {
   'Större hylla, tre platser i ugnen och borgmästarens urnor': "A bigger shelf, three kiln slots and the mayor's urns",
   'Ställ ut dina finaste krukor – besökarna betalar även när du är borta. Guldkant': "Exhibit your finest pots - visitors pay even when you're away. Gold rim",
   'Hilda': 'Hilda', 'Tage': 'Tage', 'Nypon': 'Rosehip', 'Bruno': 'Bruno', 'Vilma': 'Vilma', 'Olle': 'Olle', 'Borgmästaren': 'The Mayor',
+
+  // --- vintermarknaden (1.1, js/handelse.js) ---
+  'Vintermarknaden': 'Winter Market', 'Vintergåvan': 'Winter Gift', 'Vinteruppdrag': 'Winter task',
+  'Vintermarknaden är över för i år.': 'The Winter Market is over for this year.',
+  'Det snöar i Kilnhollow! Byborna handlar julklappar på torget. Varje dag finns en vintergåva och ett vinteruppdrag.': "It's snowing in Kilnhollow! The villagers are buying gifts at the market. Every day there is a winter gift and a winter task.",
+  'Kom tillbaka i morgon!': 'Come back tomorrow!', 'Lämna {0} krukor': 'Deliver {0} pots', 'Klart i dag!': 'Done for today!',
+  'Till torget {0}/{1}': 'To the market {0}/{1}', 'Slutbelöningen är din!': 'The final reward is yours!',
+  '{0} dagar ger glasyren {1}': '{0} days give the {1} glaze', 'Dag {0} av {1}': 'Day {0} of {1}',
+  'Vinteruppdraget klart!': 'Winter task done!', 'Vinteruppdraget klart i dag!': 'Winter task done for today!',
+  'Vinteruppdrag: {0}/{1} krukor': 'Winter task: {0}/{1} pots',
 };

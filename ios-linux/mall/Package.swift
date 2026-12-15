@@ -1,6 +1,6 @@
 // swift-tools-version: 5.9
 // Mall: appen som SwiftPM-app (forbered.sh fyller i namnet efter varianten, variant.sh) för xtool (bygge utan Mac, i WSL).
-// Samma beroenden som app/ios/App/CapApp-SPM/Package.swift (Capacitor 8.7.1 + Kilnhollows sex plugins); plugins/
+// Samma beroenden som app/ios/App/CapApp-SPM/Package.swift (Capacitor 8.7.1 + Kilnhollows sju plugins); plugins/
 // fylls av ios-linux/forbered.sh med kopior ur app/node_modules.
 import PackageDescription
 
@@ -18,6 +18,8 @@ let package = Package(
         .package(name: "CapacitorPushNotifications", path: "plugins/push-notifications"),
         .package(name: "CapgoCapacitorUpdater", path: "plugins/capacitor-updater"),
         .package(name: "CapgoNativePurchases", path: "plugins/native-purchases"),
+        // 1.1: Game Center, lokal plugin i app/plugins/kiln-gamecenter (forbered.sh kopierar den hit)
+        .package(name: "KilnGamecenter", path: "plugins/kiln-gamecenter"),
     ],
     targets: [
         .target(
@@ -31,6 +33,7 @@ let package = Package(
                 .product(name: "CapacitorPushNotifications", package: "CapacitorPushNotifications"),
                 .product(name: "CapgoCapacitorUpdater", package: "CapgoCapacitorUpdater"),
                 .product(name: "CapgoNativePurchases", package: "CapgoNativePurchases"),
+                .product(name: "KilnGamecenter", package: "KilnGamecenter"),
             ]
         ),
     ]

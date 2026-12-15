@@ -15,7 +15,8 @@
     "@capacitor/local-notifications": "^8.3.1",
     "@capacitor/push-notifications": "^8.1.2",
     "@capgo/capacitor-updater": "^8.54.2",
-    "@capgo/native-purchases": "^8.11.2"
+    "@capgo/native-purchases": "^8.11.2",
+    "kiln-gamecenter": "file:plugins/kiln-gamecenter"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.6.2"

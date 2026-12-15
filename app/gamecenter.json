@@ -1,0 +1,353 @@
+{
+ "_om": "Game Center för Kilnhollow: Clay & Kiln (1.1, format som Cafe Tycoon 1.2). Läses av app/tools/asc-gamecenter.mjs (koll | allt | version | inskick). id blir vendorIdentifier kiln.<id> i App Store Connect och i spelet (js/gamecenter.js, GC och gcMal). Texter per spelspråk (sv en de fr es it pt nl nb da fi pl tr id cs, som js/i18n.js LANGS). Bilderna (512x512) görs av tools/gc-bilder.mjs.",
+ "leaderboards": [
+  {
+   "id": "krukor",
+   "referens": "Lämnade krukor totalt",
+   "namn": {
+    "sv": "Lämnade krukor",
+    "en": "Pots Delivered"
+   },
+   "format": "INTEGER",
+   "sort": "DESC",
+   "typ": "BEST_SCORE",
+   "min": 1,
+   "max": 10000000,
+   "enhet": {
+    "sv": " krukor",
+    "en": " pots"
+   },
+   "enhetEtt": {
+    "sv": " kruka",
+    "en": " pot"
+   }
+  },
+  {
+   "id": "stjarnor",
+   "referens": "Stjärnor totalt",
+   "namn": {
+    "sv": "Stjärnor",
+    "en": "Stars"
+   },
+   "format": "INTEGER",
+   "sort": "DESC",
+   "typ": "BEST_SCORE",
+   "min": 1,
+   "max": 10000000,
+   "enhet": {
+    "sv": " stjärnor",
+    "en": " stars"
+   },
+   "enhetEtt": {
+    "sv": " stjärna",
+    "en": " star"
+   }
+  }
+ ],
+ "achievements": [
+  {
+   "id": "forsta_krukan",
+   "referens": "Första krukan",
+   "poang": 10,
+   "dold": false,
+   "namn": {
+    "sv": "Första krukan",
+    "en": "First Pot"
+   },
+   "fore": {
+    "sv": "Lämna din första kruka till en bybo.",
+    "en": "Deliver your first pot to a villager."
+   },
+   "efter": {
+    "sv": "Du lämnade din första kruka.",
+    "en": "You delivered your first pot."
+   },
+   "bild": "gc/forsta_krukan.png"
+  },
+  {
+   "id": "krukor_25",
+   "referens": "Byns krukmakare",
+   "poang": 20,
+   "dold": false,
+   "namn": {
+    "sv": "Byns krukmakare",
+    "en": "Village Potter"
+   },
+   "fore": {
+    "sv": "Lämna 25 krukor till byborna.",
+    "en": "Deliver 25 pots to the villagers."
+   },
+   "efter": {
+    "sv": "Du har lämnat 25 krukor.",
+    "en": "You have delivered 25 pots."
+   },
+   "bild": "gc/krukor_25.png"
+  },
+  {
+   "id": "krukor_100",
+   "referens": "Hela byns favorit",
+   "poang": 50,
+   "dold": false,
+   "namn": {
+    "sv": "Hela byns favorit",
+    "en": "Village Favourite"
+   },
+   "fore": {
+    "sv": "Lämna 100 krukor till byborna.",
+    "en": "Deliver 100 pots to the villagers."
+   },
+   "efter": {
+    "sv": "Du har lämnat 100 krukor.",
+    "en": "You have delivered 100 pots."
+   },
+   "bild": "gc/krukor_100.png"
+  },
+  {
+   "id": "krukor_500",
+   "referens": "Mästarkrukmakare",
+   "poang": 100,
+   "dold": false,
+   "namn": {
+    "sv": "Mästarkrukmakare",
+    "en": "Master Potter"
+   },
+   "fore": {
+    "sv": "Lämna 500 krukor till byborna.",
+    "en": "Deliver 500 pots to the villagers."
+   },
+   "efter": {
+    "sv": "Du har lämnat 500 krukor.",
+    "en": "You have delivered 500 pots."
+   },
+   "bild": "gc/krukor_500.png"
+  },
+  {
+   "id": "gasugnen",
+   "referens": "Gasugnen",
+   "poang": 20,
+   "dold": false,
+   "namn": {
+    "sv": "Gasugnen",
+    "en": "The Gas Kiln"
+   },
+   "fore": {
+    "sv": "Bygg verkstadens andra steg, gasugnen.",
+    "en": "Build the second workshop stage, the gas kiln."
+   },
+   "efter": {
+    "sv": "Du byggde gasugnen.",
+    "en": "You built the gas kiln."
+   },
+   "bild": "gc/gasugnen.png"
+  },
+  {
+   "id": "drejskivor",
+   "referens": "Två drejskivor",
+   "poang": 40,
+   "dold": false,
+   "namn": {
+    "sv": "Två drejskivor",
+    "en": "Two Wheels"
+   },
+   "fore": {
+    "sv": "Bygg två drejskivor och ta in lärlingen Pip.",
+    "en": "Build two wheels and take on Pip the apprentice."
+   },
+   "efter": {
+    "sv": "Du byggde två drejskivor.",
+    "en": "You built two wheels."
+   },
+   "bild": "gc/drejskivor.png"
+  },
+  {
+   "id": "fonsterhyllan",
+   "referens": "Fönsterhyllan",
+   "poang": 60,
+   "dold": false,
+   "namn": {
+    "sv": "Fönsterhyllan",
+    "en": "The Window Shelf"
+   },
+   "fore": {
+    "sv": "Bygg fönsterhyllan.",
+    "en": "Build the window shelf."
+   },
+   "efter": {
+    "sv": "Du byggde fönsterhyllan.",
+    "en": "You built the window shelf."
+   },
+   "bild": "gc/fonsterhyllan.png"
+  },
+  {
+   "id": "galleriet",
+   "referens": "Eget galleri",
+   "poang": 100,
+   "dold": false,
+   "namn": {
+    "sv": "Eget galleri",
+    "en": "Your Own Gallery"
+   },
+   "fore": {
+    "sv": "Bygg galleriet, verkstadens sista steg.",
+    "en": "Build the gallery, the last workshop stage."
+   },
+   "efter": {
+    "sv": "Du byggde ditt eget galleri.",
+    "en": "You built your own gallery."
+   },
+   "bild": "gc/galleriet.png"
+  },
+  {
+   "id": "perfekt",
+   "referens": "Perfekt kruka",
+   "poang": 30,
+   "dold": false,
+   "namn": {
+    "sv": "Perfekt kruka",
+    "en": "Perfect Pot"
+   },
+   "fore": {
+    "sv": "Gör en kruka med minst 90 % kvalitet.",
+    "en": "Make a pot with at least 90% quality."
+   },
+   "efter": {
+    "sv": "Du gjorde en perfekt kruka.",
+    "en": "You made a perfect pot."
+   },
+   "bild": "gc/perfekt.png"
+  },
+  {
+   "id": "krukbok_10",
+   "referens": "Krukboken",
+   "poang": 20,
+   "dold": false,
+   "namn": {
+    "sv": "Krukboken",
+    "en": "The Pot Book"
+   },
+   "fore": {
+    "sv": "Fyll 10 sidor i krukboken.",
+    "en": "Fill 10 pages in the pot book."
+   },
+   "efter": {
+    "sv": "Du har fyllt 10 sidor i krukboken.",
+    "en": "You have filled 10 pages in the pot book."
+   },
+   "bild": "gc/krukbok_10.png"
+  },
+  {
+   "id": "krukbok_27",
+   "referens": "Halva krukboken",
+   "poang": 60,
+   "dold": false,
+   "namn": {
+    "sv": "Halva krukboken",
+    "en": "Half the Pot Book"
+   },
+   "fore": {
+    "sv": "Fyll 27 sidor i krukboken.",
+    "en": "Fill 27 pages in the pot book."
+   },
+   "efter": {
+    "sv": "Du har fyllt halva krukboken.",
+    "en": "You have filled half the pot book."
+   },
+   "bild": "gc/krukbok_27.png"
+  },
+  {
+   "id": "krukbok_54",
+   "referens": "Hela krukboken",
+   "poang": 150,
+   "dold": false,
+   "namn": {
+    "sv": "Hela krukboken",
+    "en": "The Complete Pot Book"
+   },
+   "fore": {
+    "sv": "Gör varje form i varje glasyr.",
+    "en": "Make every shape in every glaze."
+   },
+   "efter": {
+    "sv": "Du har fyllt hela krukboken.",
+    "en": "You have filled the whole pot book."
+   },
+   "bild": "gc/krukbok_54.png"
+  },
+  {
+   "id": "alla_glasyrer",
+   "referens": "Alla glasyrer",
+   "poang": 80,
+   "dold": false,
+   "namn": {
+    "sv": "Alla glasyrer",
+    "en": "Every Glaze"
+   },
+   "fore": {
+    "sv": "Lås upp alla nio glasyrerna.",
+    "en": "Unlock all nine glazes."
+   },
+   "efter": {
+    "sv": "Du har alla nio glasyrerna.",
+    "en": "You have all nine glazes."
+   },
+   "bild": "gc/alla_glasyrer.png"
+  },
+  {
+   "id": "branningar_100",
+   "referens": "Hundra bränningar",
+   "poang": 50,
+   "dold": false,
+   "namn": {
+    "sv": "Hundra bränningar",
+    "en": "A Hundred Firings"
+   },
+   "fore": {
+    "sv": "Bränn ugnen 100 gånger.",
+    "en": "Fire the kiln 100 times."
+   },
+   "efter": {
+    "sv": "Du har bränt ugnen 100 gånger.",
+    "en": "You have fired the kiln 100 times."
+   },
+   "bild": "gc/branningar_100.png"
+  },
+  {
+   "id": "svit_7",
+   "referens": "En vecka i rad",
+   "poang": 40,
+   "dold": false,
+   "namn": {
+    "sv": "En vecka i rad",
+    "en": "A Week in a Row"
+   },
+   "fore": {
+    "sv": "Öppna verkstaden sju dagar i rad.",
+    "en": "Open the workshop seven days in a row."
+   },
+   "efter": {
+    "sv": "Du öppnade verkstaden sju dagar i rad.",
+    "en": "You opened the workshop seven days in a row."
+   },
+   "bild": "gc/svit_7.png"
+  },
+  {
+   "id": "vintermarknaden",
+   "referens": "Vintermarknaden",
+   "poang": 50,
+   "dold": false,
+   "namn": {
+    "sv": "Vintermarknaden",
+    "en": "Winter Market"
+   },
+   "fore": {
+    "sv": "Klara vinteruppdraget fem dagar under vintermarknaden.",
+    "en": "Complete the winter task on five days of the Winter Market."
+   },
+   "efter": {
+    "sv": "Du klarade vintermarknaden.",
+    "en": "You completed the Winter Market."
+   },
+   "bild": "gc/vintermarknaden.png"
+  }
+ ]
+}

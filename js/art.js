@@ -252,6 +252,9 @@ const IC = {
   eraser: [['..aab', '.aabb', 'ccbb.', 'cdb..'], { a: PINK[0], b: PINK[2], c: VITT[0], d: VITT[2] }],
   hand: [['..a.a..', '.aaaa.a', '.aaaaaa', '.aaaaab', '.aaaab.', '..abb..'], { a: 0xffe0c0, b: 0xd8986e }],
   music: [['..aaa', '..a.a', '..a.a', 'aaa.a', 'aaa..'], { a: TRA[3] }],
+  snow: [['..a..', 'a.b.a', '.bab.', 'abcba', '.bab.', 'a.b.a', '..a..'], { a: VAT[1], b: 0xc8e0ec, c: VITT[0] }],
+  trophy: [['a.....a', 'abbbbba', 'abbcbba', '.bbbbb.', '..bbb..', '...b...', '..ddd..'], { a: GUL[2], b: GUL[1], c: GUL[0], d: TRA[3] }],
+  globe: [['.aaa.', 'abaab', 'aabba', 'baaba', '.bbb.'], { a: VAT[1], b: GRAS[2] }],
   speaker: [['...a...', '..aa.b.', 'aaaa..b', 'aaaa..b', '..aa.b.', '...a...'], { a: TRA[3], b: VAT[2] }],
 };
 export const ICONS = {};

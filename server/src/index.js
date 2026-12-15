@@ -12,6 +12,7 @@
 //   POST /test/skicka {nyckel, token}      → skickar en push till en kod och svarar med Apples svar
 //   POST /test/stada {nyckel, tokens:[]}   → tar bort testkoder
 //   GET  /                                 → {ok, tjanst, koder}
+//   GET  /handelse                         → {ok, id, fran, till}  vintermarknadens datum (spelet läser dem, G4)
 // Hemligheter: APNS_KEY (Apples .p8), TEST_NYCKEL. Variabler: TEAM_ID, APNS_KEY_ID, TOPIC.
 import { DurableObject } from 'cloudflare:workers';
 
@@ -24,7 +25,22 @@ const TYST = 6 * DAG, MELLAN = 4 * DAG, SLUTA = 21 * DAG;
 const TEXT = {
   sv: 'Byborna saknar dina krukor. Drejskivan står redo i Kilnhollow! 🏺',
   en: 'The villagers miss your pots. The wheel is ready in Kilnhollow! 🏺',
+  de: 'Die Dorfbewohner vermissen deine Töpfe. Die Drehscheibe in Kilnhollow wartet! 🏺',
+  fr: 'Les villageois regrettent tes poteries. Le tour t’attend à Kilnhollow ! 🏺',
+  es: 'Los aldeanos echan de menos tus vasijas. ¡El torno te espera en Kilnhollow! 🏺',
+  it: 'Gli abitanti sentono la mancanza dei tuoi vasi. Il tornio ti aspetta a Kilnhollow! 🏺',
+  pt: 'Os aldeões sentem falta dos teus vasos. A roda de oleiro espera-te em Kilnhollow! 🏺',
+  nl: 'De dorpelingen missen je potten. De draaischijf in Kilnhollow staat klaar! 🏺',
+  nb: 'Landsbyfolket savner krukkene dine. Dreieskiven venter i Kilnhollow! 🏺',
+  da: 'Landsbyens beboere savner dine krukker. Drejeskiven venter i Kilnhollow! 🏺',
+  fi: 'Kyläläiset kaipaavat ruukkujasi. Dreija odottaa Kilnhollowissa! 🏺',
+  pl: 'Mieszkańcy tęsknią za twoimi garnkami. Koło garncarskie czeka w Kilnhollow! 🏺',
+  tr: 'Köylüler çömleklerini özledi. Çark Kilnhollow’da seni bekliyor! 🏺',
+  id: 'Penduduk desa merindukan pot buatanmu. Roda putar menunggumu di Kilnhollow! 🏺',
+  cs: 'Vesničané postrádají tvé hrnce. Hrnčířský kruh v Kilnhollow čeká! 🏺',
 };
+// vintermarknaden (bonus 11): datumen kan flyttas här utan nytt bygge eller ny självuppdatering
+const HANDELSE = { id: 'vinter26', fran: '2026-12-19', till: '2027-01-06' };
 // telefonens lokala timme: tz = Date.getTimezoneOffset() (minuter, UTC − lokal)
 const TIMME = 3600 * 1000;
 const lokalTimme = (nu, tz) => new Date(nu - (tz || 0) * 60000).getUTCHours();
@@ -75,6 +91,7 @@ export default {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
     if (req.method === 'GET' && url.pathname === '/') return svar({ ok: true, tjanst: 'Kilnhollow', koder: await hubOf(env).antal() });
+    if (req.method === 'GET' && url.pathname === '/handelse') return svar({ ok: true, ...HANDELSE });
     if (req.method !== 'POST') return svar({ ok: false, fel: 'bara POST' }, 405);
     let d;
     try { d = await req.json(); } catch { return svar({ ok: false, fel: 'trasig JSON' }, 400); }
@@ -95,7 +112,7 @@ export default {
     if (!TOKEN_RE.test(token)) return svar({ ok: false, fel: 'token' }, 400);
     if (url.pathname === '/token') {
       if (d.on === false) { await hub.glom([token]); return svar({ ok: true, av: true }); }
-      const lang = d.lang === 'sv' ? 'sv' : 'en';
+      const lang = TEXT[d.lang] ? d.lang : 'en';
       const tz = Math.max(-840, Math.min(720, Math.round(+d.tz || 0)));
       await hub.spara(token, lang, tz, Date.now());
       return svar({ ok: true });

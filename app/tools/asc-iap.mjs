@@ -50,6 +50,14 @@ const PRODUKTER = [
   { sku: PFX + 'raku', typ: 'NON_CONSUMABLE', usd: 4.99, loc: {
     'en-US': ['Raku Kiln', 'The kiln fires twice as fast, raku glaze'], sv: ['Rakuugnen', 'Ugnen bränner dubbelt så fort, rakuglasyr'] } },
 ];
+// köpen på spelets övriga 13 språk (1.1): app/store/iap-sprak/iap-<spel-id>.json = { <sista delen av sku>: [namn, beskrivning] }
+const IAP_BUTIK = { de: 'de-DE', fr: 'fr-FR', es: 'es-ES', it: 'it', pt: 'pt-BR', nl: 'nl-NL', nb: 'no', da: 'da', fi: 'fi', pl: 'pl', tr: 'tr', id: 'id', cs: 'cs' };
+for (const [id, loc] of Object.entries(IAP_BUTIK)) {
+  const f = path.join(STORE, 'iap-sprak', `iap-${id}.json`);
+  if (!fs.existsSync(f)) continue;
+  const J = JSON.parse(fs.readFileSync(f, 'utf8'));
+  for (const P of PRODUKTER) { const v = J[P.sku.slice(PFX.length)]; if (v) P.loc[loc] = v; }
+}
 for (const P of PRODUKTER) {
   P.namn = P.loc['en-US'][0];   // referensnamnet i App Store Connect
   for (const [l, [n, d]] of Object.entries(P.loc)) if (!n || !d || n.length > 30 || d.length > 45) throw new Error(`fel längd (${P.sku} ${l}): "${n}" ${n?.length}/30, "${d}" ${d?.length}/45`);

@@ -39,7 +39,10 @@ Five stages: the wood kiln, a gas kiln, two wheels with Pip the apprentice, a wi
 EVERY DAY
 A daily gift, a streak bonus and an optional reminder when the firing is done (only if you want one).
 
-No account and no ads. Plays offline. Optional one-time purchases – everything can also be unlocked by playing. English and Swedish.
+WINTER MARKET AND GAME CENTER
+During the Winter Market it snows in the village: a winter gift and a winter task every day, and five completed days give the celadon glaze. Compete in Game Center with leaderboards and 16 achievements.
+
+No account and no ads. Plays offline. Optional one-time purchases – everything can also be unlocked by playing. Available in 15 languages.
 
 Made by 8bitcat.
 ```
@@ -61,7 +64,10 @@ https://8bitcat.github.io/kilnhollow-clay/
 
 **What's New**
 ```
-First version.
+Winter Market: snow in Kilnhollow, a winter gift and a winter task every day, and the celadon glaze after five days.
+Game Center with leaderboards and 16 achievements.
+The game is now available in 15 languages.
+New pixel art throughout the village.
 ```
 
 **Copyright**
@@ -83,7 +89,9 @@ First version.
 
 6) Data: we do not track. No ATT, IDFA or ad/analytics SDK. Anonymous usage statistics (a random install id not linked to the user, app version and a few game events) go to our own server stats.8bitcat.io; declared in App Privacy as Product Interaction and Device ID, used for Analytics, not linked, not used for tracking. Game updates (HTML/JS content only) are checked at https://8bitcat.github.io/kilnhollow-clay/version.json. Apple's rating prompt (SKStoreReviewController) may appear after a finished day or a new workshop stage, at the earliest on day 3, never from a button; the RATE button in the settings opens the App Store review page.
 
-7) Regional differences: none. English and Swedish, following the device language. Not offered in China mainland.
+7) Regional differences: none. 15 languages, following the device language (can be changed with the globe button in the settings). Not offered in China mainland.
+
+9) New in 1.1: the WINTER MARKET card on the start screen (right) opens the event: a daily winter gift, a daily task (deliver 3 pots at the market) and the celadon glaze after five completed days; dates come from our server. GAME CENTER: silent sign-in at launch, the trophy button (top right of the start screen) opens Apple's Game Center screen with 2 leaderboards and 16 achievements. The game never waits for Game Center.
 
 8) Third-party content: none. All art, characters, music and code are original (8bitcat).
 ```
