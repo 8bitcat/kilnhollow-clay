@@ -46,6 +46,7 @@ function load(key, path) {
   if (pending[key]) return pending[key];
   // iPhone: Capacitors filserver svarar ljudfiler med status 0 (ok = false) fast filen kom (APPLE-FEL.md, Beacon Beat 5c97e93).
   return (pending[key] = fetch(url(path)).then((r) => { if ((!r.ok && r.status !== 0)) throw new Error(r.status); return r.arrayBuffer(); })
+    .then((ab) => { if (!ab || !ab.byteLength) throw new Error('tom fil'); return ab; })   // status 0 utan fil → reservljud
     .then(decode).then((b) => (buf[key] = b)).catch(() => (buf[key] = null)));
 }
 const sfxKey = (f) => 's_' + f, musKey = (f) => 'm_' + f;
