@@ -6,6 +6,9 @@ Pågående uppdrag: Kontrolltornet «Bygg om och skicka in» (D:\GamesProjects\k
 AFTER_APPROVAL utan att fråga (stanna bara vid ny kostnad eller prisändring på ett köp som redan är ute).
 
 ## Läget nu
+- **16 dec: OTA 1.0.5 «Ljudet spelas nu på iPhone»** (2bc8903, tagg v1.0.5) är ute på Pages, sha kontrollerad. Ljudet
+  laddades inte på iPhone (status 0 från Capacitor). Prov: `node tools/ljud-status0-prov.mjs`. Bygge 1.1 får rättningen automatiskt.
+  Guidens 1c-ändring (punkt 2 nedan) släpps därför som OTA 1.0.6, inte 1.0.5.
 - **App Store:** 1.0 (bygge 1) är READY_FOR_SALE (koll 15 dec). Version 1.1 finns INTE i ASC än.
 - **OTA 1.0.4** (15 språk + vintermarknaden, bygger på 1.0.3 med dela/Fler spel/AI-ljud) är ute på Pages:
   version.json säger 1.0.4 (09e6645, tagg v1.0.4). 1.0-appen byter till den vid nästa start.

@@ -36,3 +36,9 @@
 - 2026-12-15 Kontrolltornet «Bygg om och skicka in»: 15 språk med Cafe Tycoon 1.2:s motor; översättningarna gjordes av fyra agenter och kontrolleras med tools/i18n-sprak.mjs. Färg+form-ordningen ändrades där språket böjer färgen (it/pt/nl/fr/es/pl/id) – rekommenderat val för att slippa genusböjning.
 - 2026-12-15 Händelsen: «Vintermarknaden» 19 dec–6 jan (samma datum som Cafe Tycoons julhändelse), slutbelöning seladon (en sällsynt glasyr som annars kostar 420 mynt på steg 3). Datumen styrs från servern. Språk + händelse släpptes som OTA 1.0.4 direkt, eftersom 1.0 är ute och de inte kräver nytt bygge.
 - 2026-12-15 Game Center: topplistor på lämnade krukor och stjärnor (inte mynt, som köpet Mästarens nyckelknippa dubblar). Prestationerna för verkstadsstegen räknas på byggt steg (s.stage), inte på köpet. Kräver bygge 1.1.
+- 2026-12-16 Ljudet på iPhone (Carl 15–16 dec, superprio): Capacitors filserver svarar ljudfiler med status 0, så sound.js
+  kastade bort alla 19 ljudfiler och bara syntljudet hördes. Rättat (85bedad: status 0 godtas, tom fil ger reservljud) och
+  släppt som OTA 1.0.5 «Ljudet spelas nu på iPhone» (2bc8903, tagg v1.0.5; Pages och sha256 845e3518… kontrollerade).
+  OTA i stället för nytt bygge: 1.0 är ute med självuppdatering, och rättningen ligger bara i spelkoden. Prov:
+  `node tools/ljud-status0-prov.mjs` (19/19 med status 0, 0/19 med koden före rättningen). Guidens 1c-ändring, som var
+  tänkt som 1.0.5, blir 1.0.6.
