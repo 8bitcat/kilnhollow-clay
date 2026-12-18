@@ -225,7 +225,13 @@ export function panel(ctx, w, h, title, closeId = 'm:close') {
   const x = (384 - w) >> 1, y = (216 - h) >> 1;
   ctx.drawImage(plank(w, h), x, y);
   txt(ctx, title, x + 18, y + 6, GOLD, { font: BIG, shadow: TRA[4] });
-  if (closeId) btn(ctx, closeId, x + w - 20, y + 3, 15, 13, '', { style: 'paper', icon: ICONS.cross });
+  if (closeId) {
+    // u5 (rapporten 18 dec): tryck utanför rutan stänger, och krysset tar emot tryck på 30×24 (≈ 50×40 pt), fast det ritas
+    // lika litet som förut. Senare registrerade ytor vinner, så rutans egna knappar går före.
+    ui.add(closeId, 0, 0, 384, 216); ui.add('__ruta', x, y, w, h);
+    ui.add(closeId, x + w - 28, y - 4, 30, 24);
+    btn(ctx, closeId, x + w - 20, y + 3, 15, 13, '', { style: 'paper', icon: ICONS.cross });
+  }
   return [x, y];
 }
 export { css, SMALL, BIG, Pix, mix, mul, hash, bayer, ICONS };

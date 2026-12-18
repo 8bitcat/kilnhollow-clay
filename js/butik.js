@@ -38,8 +38,9 @@ export function makeButik(G) {
     draw(ctx, tm = 0) {
       if (!open) return;
       dim(ctx, 0.6);
-      ui.add('shop:block', 0, 0, 384, 216);
       const x = 12, y = 8, w = 360, h = 200;
+      ui.add('shop:close', 0, 0, 384, 216); ui.add('shop:block', x, y, w, h);   // u5: tryck utanför stänger
+      ui.add('shop:close', x + w - 28, y - 4, 30, 24);
       ctx.drawImage(plank(w, h), x, y);
       txt(ctx, t('Butiken'), x + 18, y + 6, GOLD, { font: BIG, shadow: '#56321e' });
       txt(ctx, t('Allt går också att låsa upp genom att spela.'), x + 70, y + 7, WOOD_TXT, { shadow: '#56321e' });

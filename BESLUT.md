@@ -61,3 +61,6 @@
   som köper och går direkt till drejskivan. Pank med krukor på hyllan → «Till torget». Olles kredit ligger kvar före rutan.
 - 2026-12-18 p4 Mätning: lera_slut (rutan visas), lera_kopt, butik_<hud|start|bygg> och version_<x_y_z> en gång per ny
   version på enheten (servern sparar versionen bara vid installationen, så alla stod som 1.0.0).
+- 2026-12-18 u5 Tryckytor: tryck utanför en ruta (panel med kryss) eller butiken stänger, krysset tar emot tryck på 30×24
+  bildpunkter men ritas som förut, hela raden i Inställningar (Musik, Ljud, Påminnelser, Språk) är tryckbar, och bokens flikar
+  är 19 bildpunkter höga (förut 15 = 25 pt).

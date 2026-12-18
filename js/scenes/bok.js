@@ -117,8 +117,9 @@ export function makeBok(G, opts = {}) {
       drawHud(ctx, s, G);
       const x = 8, y = 22, w = 368, h = 190;
       ctx.drawImage(plank(w, h), x, y);
-      TABS.forEach(([id, lab], i) => btn(ctx, 'tab:' + id, x + 18 + i * 76, y + 4, 72, 15, lab, { style: tab === id ? 'gold' : 'wood', font: SMALL, sel: tab === id }));
-      btn(ctx, 'hem', x + w - 58, y + 4, 52, 15, t('Verkstan'), { style: 'paper', font: SMALL, icon: ICONS.back });
+      // u5: flikarna 19 bildpunkter höga (förut 15 = 25 pt)
+      TABS.forEach(([id, lab], i) => btn(ctx, 'tab:' + id, x + 18 + i * 76, y + 3, 72, 19, lab, { style: tab === id ? 'gold' : 'wood', font: SMALL, sel: tab === id }));
+      btn(ctx, 'hem', x + w - 58, y + 3, 52, 19, t('Verkstan'), { style: 'paper', font: SMALL, icon: ICONS.back });
       const cy = y + 24;
       if (tab === 'bygg') drawBygg(ctx, x, cy, w);
       else if (tab === 'glasyr') drawGlasyr(ctx, x, cy, w);

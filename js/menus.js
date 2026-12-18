@@ -267,11 +267,12 @@ export function makeMenus(G) {
   }
   function drawSettings(ctx) {
     const [x, y] = panel(ctx, 300, 186, t('Inställningar'));
-    const row = (i, label, id, on) => { const yy = y + 26 + i * 17; txt(ctx, label, x + 14, yy + 3, INK); toggle(ctx, id, x + 130, yy, on); };
+    const row = (i, label, id, on) => { const yy = y + 26 + i * 17; ui.add(id, x + 8, yy - 3, 230, 17); txt(ctx, label, x + 14, yy + 3, INK); toggle(ctx, id, x + 130, yy, on); };   // u5: hela raden
     row(0, t('Musik'), 'm:musik', !isMusicOff());
     row(1, t('Ljud'), 'm:ljud', !isMuted());
     row(2, t('Påminnelser'), 'm:notis', notisOn());
     txt(ctx, t('Språk'), x + 14, y + 80, INK);
+    ui.add('m:langs', x + 8, y + 73, 230, 19);   // u5: hela raden
     btn(ctx, 'm:langs', x + 130, y + 76, 108, 13, langName().toUpperCase(), { style: 'paper', font: SMALL, icon: ICONS.globe });
     btn(ctx, 'm:restore', x + 14, y + 100, 132, 16, t('Återställ köp'), { style: 'paper', font: SMALL });
     btn(ctx, 'm:rate', x + 154, y + 100, 132, 16, t('Betygsätt'), { style: 'paper', font: SMALL, icon: ICONS.star });
