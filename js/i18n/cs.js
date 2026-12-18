@@ -290,6 +290,7 @@ export default {
     "En kruka passar en beställning. Gå till torget och lämna den.": "Hrnec se hodí k objednávce. Jdi na trh a předej ho.",
     "Ugnen bränner. Dreja nästa beställning under tiden.": "Pec pálí. Mezitím vytoč další objednávku.",
     "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Klepni na další lístek. Až bude tabule prázdná, den končí.",
-    "Krukor som ingen beställt kan du sälja i ståndet.": "Hrnce, které nikdo neobjednal, prodáš ve stánku."
+    "Krukor som ingen beställt kan du sälja i ståndet.": "Hrnce, které nikdo neobjednal, prodáš ve stánku.",
+    "Tryck på en bybo som har en bock för att lämna krukan.": "Klepni na vesničana s fajfkou a předej hrnec."
   }
 };

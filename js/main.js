@@ -79,6 +79,7 @@ const G = {
   goto(name, opts = {}) {
     ui.release();
     if (G.menus?.open) G.menus.hide();
+    G.hudLag = { coins: 0, stars: 0 };   // a4: inga mynt kvar i luften när man byter scen
     G.scene = (SCENES[name] || makeStart)(G, opts);
     window.__pp.scene = G.scene;
   },

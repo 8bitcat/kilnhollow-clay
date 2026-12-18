@@ -277,6 +277,7 @@ export default {
     "En kruka passar en beställning. Gå till torget och lämna den.": "Garnek pasuje do zamówienia. Idź na targ i oddaj go.",
     "Ugnen bränner. Dreja nästa beställning under tiden.": "Piec wypala. W tym czasie utocz kolejne zamówienie.",
     "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Dotknij następnej karteczki. Gdy tablica opustoszeje, dzień się kończy.",
-    "Krukor som ingen beställt kan du sälja i ståndet.": "Garnki, których nikt nie zamówił, sprzedasz na straganie."
+    "Krukor som ingen beställt kan du sälja i ståndet.": "Garnki, których nikt nie zamówił, sprzedasz na straganie.",
+    "Tryck på en bybo som har en bock för att lämna krukan.": "Dotknij mieszkańca z ptaszkiem, by oddać garnek."
   }
 };

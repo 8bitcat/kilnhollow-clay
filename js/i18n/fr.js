@@ -290,6 +290,7 @@ export default {
     "En kruka passar en beställning. Gå till torget och lämna den.": "Un pot correspond à une commande. Va au marché pour le remettre.",
     "Ugnen bränner. Dreja nästa beställning under tiden.": "Le four cuit. Tourne la commande suivante en attendant.",
     "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Touche le billet suivant. Quand le tableau est vide, la journée est finie.",
-    "Krukor som ingen beställt kan du sälja i ståndet.": "Les pots que personne n'a commandés se vendent à l'étal."
+    "Krukor som ingen beställt kan du sälja i ståndet.": "Les pots que personne n'a commandés se vendent à l'étal.",
+    "Tryck på en bybo som har en bock för att lämna krukan.": "Touche un villageois coché pour remettre le pot."
   }
 };

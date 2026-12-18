@@ -277,6 +277,7 @@ export default {
     "En kruka passar en beställning. Gå till torget och lämna den.": "Ada pot yang cocok dengan pesanan. Pergi ke pasar dan serahkan.",
     "Ugnen bränner. Dreja nästa beställning under tiden.": "Tungku sedang membakar. Sementara itu, buat pesanan berikutnya.",
     "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Ketuk catatan berikutnya. Saat papan kosong, hari selesai.",
-    "Krukor som ingen beställt kan du sälja i ståndet.": "Pot yang tak dipesan bisa dijual di kios."
+    "Krukor som ingen beställt kan du sälja i ståndet.": "Pot yang tak dipesan bisa dijual di kios.",
+    "Tryck på en bybo som har en bock för att lämna krukan.": "Ketuk warga bertanda centang untuk menyerahkan pot."
   }
 };

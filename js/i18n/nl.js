@@ -290,6 +290,7 @@ export default {
     "En kruka passar en beställning. Gå till torget och lämna den.": "Een pot past bij een bestelling. Ga naar de markt en geef hem af.",
     "Ugnen bränner. Dreja nästa beställning under tiden.": "De oven bakt. Draai intussen de volgende bestelling.",
     "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Tik op het volgende briefje. Als het bord leeg is, is de dag voorbij.",
-    "Krukor som ingen beställt kan du sälja i ståndet.": "Potten die niemand bestelde, verkoop je bij het kraampje."
+    "Krukor som ingen beställt kan du sälja i ståndet.": "Potten die niemand bestelde, verkoop je bij het kraampje.",
+    "Tryck på en bybo som har en bock för att lämna krukan.": "Tik op een dorpeling met een vinkje om de pot te geven."
   }
 };

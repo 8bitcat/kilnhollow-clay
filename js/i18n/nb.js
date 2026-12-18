@@ -290,6 +290,7 @@ export default {
     "En kruka passar en beställning. Gå till torget och lämna den.": "En krukke passer til en bestilling. Gå til torget og lever den.",
     "Ugnen bränner. Dreja nästa beställning under tiden.": "Ovnen brenner. Drei neste bestilling i mellomtiden.",
     "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Trykk på neste lapp. Når tavlen er tom, er dagen over.",
-    "Krukor som ingen beställt kan du sälja i ståndet.": "Krukker ingen har bestilt, kan du selge i boden."
+    "Krukor som ingen beställt kan du sälja i ståndet.": "Krukker ingen har bestilt, kan du selge i boden.",
+    "Tryck på en bybo som har en bock för att lämna krukan.": "Trykk på en med hake for å levere krukken."
   }
 };

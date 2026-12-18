@@ -21,11 +21,13 @@ export function drawHud(ctx, s, G, { pause = false } = {}) {
   txt(ctx, fit(t(stageOf(s).name), 58), 4, 11, WOOD_TXT);
   // mynt, lera (+), stjärnor
   let x = 67;
-  ctx.drawImage(ICONS.coin, x, 3); txt(ctx, String(Math.floor(s.coins)), x + 11, 4, '#fff4dc', { font: BIG, shadow: '#56321e' }); x += 46;
+  // a4: siffrorna räknar upp när mynten och stjärnorna från torget kommer fram (G.hudLag), och studsar (G.hudBump)
+  const lag = G?.hudLag || {}, now = performance.now(), up = (k) => (G?.hudBump?.[k] > now ? 1 : 0);
+  ctx.drawImage(ICONS.coin, x, 3 - up('coins')); txt(ctx, String(Math.floor(s.coins - (lag.coins || 0))), x + 11, 4 - up('coins'), '#fff4dc', { font: BIG, shadow: '#56321e' }); x += 46;
   ctx.drawImage(ICONS.clay, x, 4); txt(ctx, String(s.clay), x + 12, 4, '#fff4dc', { font: BIG, shadow: '#56321e' });
   ui.add('hud:clay', x + 26, 0, 22, 21);   // u2: större tryckyta än knappen
   btn(ctx, 'hud:clay', x + 31, 2, 12, 13, '+', { style: 'clay', font: SMALL, data: { pack: CLAY_PACK, price: CLAY_PRICE } }); x += 49;
-  ctx.drawImage(ICONS.star, x, 3); txt(ctx, String(s.stars), x + 11, 4, '#fff4dc', { font: BIG, shadow: '#56321e' }); x += 34;
+  ctx.drawImage(ICONS.star, x, 3 - up('stars')); txt(ctx, String(Math.round(s.stars - (lag.stars || 0))), x + 11, 4 - up('stars'), '#fff4dc', { font: BIG, shadow: '#56321e' }); x += 34;
   // nästa mål
   const g = nextGoal(s);
   // u2 (rapporten 18 dec): mätarna fick ikon och siffror (mynt och stjärnor kvar till nästa steg), och ett tryck öppnar Bygg

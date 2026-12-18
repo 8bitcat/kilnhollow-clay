@@ -290,6 +290,7 @@ export default {
     "En kruka passar en beställning. Gå till torget och lämna den.": "Ruukku sopii tilaukseen. Mene torille ja luovuta se.",
     "Ugnen bränner. Dreja nästa beställning under tiden.": "Uuni polttaa. Dreijaa sillä välin seuraava tilaus.",
     "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Napauta seuraavaa lappua. Kun taulu on tyhjä, päivä on ohi.",
-    "Krukor som ingen beställt kan du sälja i ståndet.": "Ruukut, joita kukaan ei tilannut, voit myydä kojussa."
+    "Krukor som ingen beställt kan du sälja i ståndet.": "Ruukut, joita kukaan ei tilannut, voit myydä kojussa.",
+    "Tryck på en bybo som har en bock för att lämna krukan.": "Napauta kyläläistä, jolla on rasti, niin luovutat ruukun."
   }
 };

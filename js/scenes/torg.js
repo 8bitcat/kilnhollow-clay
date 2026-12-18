@@ -21,6 +21,10 @@ const MEH = ['Tack, den duger fint.', 'Bra, tack!'];
 export function makeTorg(G) {
   const s = G.ensureSave();
   let tm = 0, msg = '', msgT = 0, fx = [], talk = null, summary = null, shake = null;
+  // a2/a4/a5 (rapporten 18 dec): bybornas synliga x (glider till sin plats), de som går hem med krukan och mynten och
+  // stjärnorna som flyger till remsan (G.hudLag håller tillbaka siffran där tills de kommit fram)
+  const px = {}, leavers = [], coinsFx = [];
+  G.hudLag = { coins: 0, stars: 0 };
   const say = (m) => { msg = m; msgT = 2.6; };
   music('torg');
 
@@ -30,14 +34,23 @@ export function makeTorg(G) {
     const o = s.orders[i];
     const j = bestFor(s, o);
     if (j < 0) { play('fel'); shake = { i, t: 0.4 }; say(t('Du har ingen {0} på hyllan än', orderText(o).toLowerCase())); return; }
-    const sp = spots()[i], pot = s.shelf[j];
+    const sp = spots()[i], pot = s.shelf[j], vx = Math.round(px[o.id] ?? sp.x);
     const res = deliver(s, i, j);
     if (!res) return;
     play('kassa'); setTimeout(() => play('mynt'), 160);
-    fx.push({ pot, x: 120 + (j % 8) * 18, y: 150, tx: sp.x, ty: sp.y - 40, t: 0 });
-    fx.push({ text: '+' + res.coins, col: '#fff0a0', x: sp.x, y: sp.y - 50, t: 0, icon: ICONS.coin });
-    fx.push({ text: '+' + res.stars, col: '#ffe070', x: sp.x + 14, y: sp.y - 40, t: 0.15, icon: ICONS.star });
-    talk = { x: sp.x, y: sp.y - 30, text: t((pot.q >= 0.75 ? THANKS : MEH)[(s.delivered + i) % (pot.q >= 0.75 ? THANKS.length : MEH.length)]), t: 2.4, who: res.who };
+    // a2: bybon står kvar tills krukan landat, hoppar till, tackar och går hem med den. Krukan flyger från sin plats på
+    // ståndet (förut 8 bildpunkter fel), och siffrorna stiger rakt över bybon, inte över grannens namn.
+    delete px[o.id];
+    leavers.push({ who: o.who, i, x: vx, y: sp.y, t: 0, pot, dir: vx < 196 ? -1 : 1 });
+    fx.push({ pot, x: 112 + (j % 8) * 20, y: 150, tx: vx, ty: sp.y - 26, t: 0 });
+    fx.push({ text: '+' + res.coins, col: '#fff0a0', x: vx + 2, y: sp.y - 66, t: -0.45, icon: ICONS.coin });
+    fx.push({ text: '+' + res.stars, col: '#ffe070', x: vx + 2, y: sp.y - 77, t: -0.55, icon: ICONS.star });
+    // a4: mynten och stjärnorna flyger till remsan, som räknar upp och studsar när de kommer fram
+    G.hudLag.coins += res.coins; G.hudLag.stars += res.stars;
+    const nc = Math.min(6, Math.max(2, Math.round(res.coins / 6))), ns = Math.min(4, Math.max(1, res.stars));
+    for (let k = 0; k < nc; k++) coinsFx.push({ kind: 'coins', amt: res.coins / nc, x0: vx - 4 + k * 2, y0: sp.y - 58, x1: 71, y1: 7, t: -0.9 - k * 0.07 });
+    for (let k = 0; k < ns; k++) coinsFx.push({ kind: 'stars', amt: res.stars / ns, x0: vx + 4 - k * 2, y0: sp.y - 62, x1: 166, y1: 7, t: -1.05 - k * 0.08 });
+    talk = { x: vx, y: sp.y - 30, text: t((pot.q >= 0.75 ? THANKS : MEH)[(s.delivered + i) % (pot.q >= 0.75 ? THANKS.length : MEH.length)]), t: 2.4, who: res.who };
     // u6 (rapporten 18 dec): avslutar leveransen dagen visas specialglasyren och vinteruppdraget i dagens ruta, inte i
     // egna rutor ovanpå den
     const last = !s.orders.length, extras = [];
@@ -66,7 +79,7 @@ export function makeTorg(G) {
       if (evr.final || evr.finalKr) { G.st8('vinter_klar'); G.happy('vinter'); }
     }
     G.persist();
-    if (last) setTimeout(() => { summary = { ...endDay(s), extras }; G.persist(); play('niva'); G.happy('dag'); G.st8('dag_' + Math.min(summary.day, 7)); }, 1300);
+    if (last) setTimeout(() => { summary = { ...endDay(s), extras }; G.persist(); play('niva'); G.happy('dag'); G.st8('dag_' + Math.min(summary.day, 7)); }, 2000);
   }
 
   return {
@@ -78,6 +91,18 @@ export function makeTorg(G) {
       if (talk && (talk.t -= dt) <= 0) talk = null;
       if (shake && (shake.t -= dt) <= 0) shake = null;
       if (G.notisAsk && !G.menus.open && !summary && fx.length === 0) { G.notisAsk = false; G.askNotis(); }
+      // a2/a5: byborna glider till sina platser; nya bybor kommer gående från höger
+      for (const sp of spots()) {
+        if (px[sp.o.id] == null) px[sp.o.id] = tm > 0.3 ? 404 : sp.x;
+        px[sp.o.id] += (sp.x - px[sp.o.id]) * Math.min(1, dt * 5);
+      }
+      for (const l of leavers) l.t += dt;
+      for (let k = leavers.length - 1; k >= 0; k--) { const l = leavers[k]; if (l.t > 1.5 && (l.x + l.dir * (l.t - 1.5) * 70 < -20 || l.x + l.dir * (l.t - 1.5) * 70 > 404)) leavers.splice(k, 1); }
+      for (const c of coinsFx) c.t += dt;
+      for (let k = coinsFx.length - 1; k >= 0; k--) {
+        const c = coinsFx[k];
+        if (c.t >= 0.55) { G.hudLag[c.kind] = Math.max(0, G.hudLag[c.kind] - c.amt); G.hudBump = { ...(G.hudBump || {}), [c.kind]: performance.now() + 160 }; if (c.kind === 'coins') play('tick'); coinsFx.splice(k, 1); }
+      }
     },
     draw(ctx) {
       ctx.drawImage(marketBg(), 0, 0);
@@ -92,15 +117,22 @@ export function makeTorg(G) {
         if (wanted) { ctx.fillStyle = '#386c2e'; ctx.fillRect(x - 2, y + 2, 5, 4); ctx.fillStyle = '#86c04a'; ctx.fillRect(x - 1, y + 3, 3, 2); }
       });
       if (!s.shelf.length && !talk) { const m = t('Ståndet är tomt - bränn krukor i ugnen'), w = tw(m) + 10; note(ctx, 186 - (w >> 1), 132, w, 11, { pin: false }); txt(ctx, m, 186, 135, INK, { align: 'center' }); }
+      // de som lämnat: står kvar med krukan, hoppar till när den landar och går sedan hem (a2, a3)
+      for (const l of leavers) {
+        const v = VILLAGER[l.who], img = villagerSprite(v, tm, l.i), walk = Math.max(0, l.t - 1.5);
+        const x = Math.round(l.x + l.dir * walk * 70), hop = l.t > 0.5 && l.t < 0.8 ? Math.round(Math.sin((l.t - 0.5) / 0.3 * Math.PI) * 4) : 0;
+        const step = walk > 0 ? (((walk * 8) | 0) % 2) : 0;
+        drawStanding(ctx, img, x, l.y - hop - step);
+        if (l.t >= 0.5) { const ps = potSprite(l.pot, true, 0.5); drawAt(ctx, ps, x + l.dir * 6, l.y - 14 - hop - step); }
+      }
       // byborna
       for (const sp of spots()) {
-        const v = VILLAGER[sp.o.who], dx = shake?.i === sp.i ? Math.round(Math.sin(tm * 60) * 2) : 0;
+        const v = VILLAGER[sp.o.who], dx = (shake?.i === sp.i ? Math.round(Math.sin(tm * 60) * 2) : 0) + Math.round((px[sp.o.id] ?? sp.x) - sp.x);
         const id = 'v:' + sp.i, d = ui.pressed === id ? 1 : 0;
-        const img = villagerSprite(v, tm, sp.i);
-        const bob = Math.round(Math.sin(tm * 2 + sp.i) * 0.6);
+        const img = villagerSprite(v, tm, sp.i), moving = Math.abs(dx) > 2, step = moving ? (((tm * 8) | 0) % 2) : 0;
         ui.add(id, sp.x - 16, sp.y - 60, 32, 60, sp.i);
-        drawStanding(ctx, img, sp.x + dx, sp.y + d);
-        void bob;
+        drawStanding(ctx, img, sp.x + dx, sp.y + d - step);
+        if (moving) continue;   // bubblan kommer när bybon står på sin plats
         const ic = miniPot(sp.o.form, sp.o.glaze, sp.o.accent);
         const nm = fit(t(v.name), Math.min(56, 220 / Math.max(1, s.orders.length)) - 6), iw = Math.max(ic.width, 22, tw(nm));
         const [bx, by] = bubble(ctx, sp.x, sp.y - img.height - 2, iw, ic.height + 8, sp.o.special);
@@ -129,9 +161,14 @@ export function makeTorg(G) {
       const rest = s.shelf.filter((p) => !s.orders.some((o) => potFits(p, o)));
       if (rest.length) btn(ctx, 'salj', 4, 158, 74, 24, t('Sälj {0}', rest.length), { style: 'gold', font: SMALL, icon: ICONS.coin, sub: '+' + rest.reduce((a, p) => a + Math.max(2, Math.round(priceOf(p).coins * 0.5)), 0) });
       // effekter
+      for (const c of coinsFx) {
+        if (c.t < 0) continue;
+        const k = Math.min(1, c.t / 0.55), e = k * k;
+        ctx.drawImage(c.kind === 'coins' ? ICONS.coinS : ICONS.starS, Math.round(c.x0 + (c.x1 - c.x0) * e) - 2, Math.round(c.y0 + (c.y1 - c.y0) * e - Math.sin(k * Math.PI) * 14) - 2);
+      }
       for (const f of fx) {
         const k = Math.min(1, f.t / 0.5);
-        if (f.pot) { const sp = potSprite(f.pot, true, 0.5); if (f.t < 0.5) drawAt(ctx, sp, Math.round(f.x + (f.tx - f.x) * k), Math.round(f.y + (f.ty - f.y) * k - Math.sin(k * Math.PI) * 20)); }
+        if (f.pot) { const sp = potSprite(f.pot, true, 0.5); if (f.t >= 0 && f.t < 0.5) drawAt(ctx, sp, Math.round(f.x + (f.tx - f.x) * k), Math.round(f.y + (f.ty - f.y) * k - Math.sin(k * Math.PI) * 20)); }
         else if (f.t > 0) { const yy = Math.round(f.y - f.t * 22); if (f.t < 1.1 || ((f.t * 10) | 0) % 2) { if (f.icon) ctx.drawImage(f.icon, f.x - 11, yy - 1); txt(ctx, f.text, f.x, yy, f.col, { font: BIG, shadow: '#56321e' }); } }
       }
       if (talk) {
@@ -141,6 +178,11 @@ export function makeTorg(G) {
       }
       const h0 = hint(s, 'torg');
       if (h0 && !talk) { const lines = wrap(h0, 120); note(ctx, 4, 24, 128, lines.length * 7 + 8, { tint: 0xfff4d0 }); lines.forEach((l, i) => txt(ctx, l, 9, 29 + i * 7, INK)); }
+      // u4: de tre första dagarna står det vad man gör, så länge någon kan få en kruka
+      else if (!h0 && !talk && !summary && s.day <= 3 && !guideActive(s) && s.orders.some((o) => bestFor(s, o) >= 0)) {
+        const m = t('Tryck på en bybo som har en bock för att lämna krukan.'), w = tw(m) + 22;
+        note(ctx, 192 - (w >> 1), 40, w, 13, { tint: 0xfff4d0, pin: false }); ctx.drawImage(ICONS.check, 192 - (w >> 1) + 5, 43); txt(ctx, m, 192 - (w >> 1) + 15, 44, INK);
+      }
       if (msg && msgT > 0) toast(ctx, msg, 192, 26);
       if (summary) {
         ui.add('sumblock', 0, 0, 384, 216);

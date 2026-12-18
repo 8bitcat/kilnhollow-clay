@@ -81,3 +81,10 @@
 - 2026-12-18 m4 Medan ugnen bränner pekar guiden (utan spärr och utan stegnummer) på nästa lapp: «Medan du väntar kan du dreja X:s kruka».
 - 2026-12-18 m5 Clemmie efter guiden: resten av dag 1 (lämna på torget, nästa beställning medan ugnen bränner, nästa lapp,
   sälja det ingen beställt i ståndet) och, vilken dag det än är, «Du har råd med Gasugnen! Tryck på Bygg».
+- 2026-12-18 u4 Torget dag 1–3 (efter guiden): «Tryck på en bybo som har en bock för att lämna krukan» med bockikonen, så
+  länge någon kan få en kruka.
+- 2026-12-18 a2 Leveransen: bybon står kvar tills krukan landat (den flyger nu från sin riktiga plats på ståndet), hoppar
+  till, tackar och går hem med krukan i handen. De andra glider till sina platser (bubblan kommer när de står still), nya
+  bybor kommer gående från höger, och siffrorna stiger rakt över bybon. Dagens ruta kommer efter 2 s i stället för 1,3 s.
+- 2026-12-18 a4 Mynten och stjärnorna flyger från bybon till remsan, som räknar upp (G.hudLag) och studsar (G.hudBump).
+  Prov: node tools/remsa.mjs (bildremsa med falsk klocka).

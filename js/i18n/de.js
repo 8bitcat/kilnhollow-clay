@@ -290,6 +290,7 @@ export default {
     "En kruka passar en beställning. Gå till torget och lämna den.": "Ein Topf passt zu einer Bestellung. Geh zum Markt und gib ihn ab.",
     "Ugnen bränner. Dreja nästa beställning under tiden.": "Der Ofen brennt. Dreh in der Zwischenzeit die nächste Bestellung.",
     "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Tippe auf den nächsten Zettel. Ist die Tafel leer, ist der Tag vorbei.",
-    "Krukor som ingen beställt kan du sälja i ståndet.": "Töpfe, die niemand bestellt hat, kannst du am Stand verkaufen."
+    "Krukor som ingen beställt kan du sälja i ståndet.": "Töpfe, die niemand bestellt hat, kannst du am Stand verkaufen.",
+    "Tryck på en bybo som har en bock för att lämna krukan.": "Tippe auf einen Dorfbewohner mit Haken, um den Topf zu übergeben."
   }
 };

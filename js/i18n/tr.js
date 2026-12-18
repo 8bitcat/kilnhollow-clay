@@ -277,6 +277,7 @@ export default {
     "En kruka passar en beställning. Gå till torget och lämna den.": "Bir çömlek siparişe uyuyor. Pazara git ve teslim et.",
     "Ugnen bränner. Dreja nästa beställning under tiden.": "Fırın pişiriyor. Bu arada sıradaki siparişi yap.",
     "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Sonraki nota dokun. Pano boşalınca gün biter.",
-    "Krukor som ingen beställt kan du sälja i ståndet.": "Kimsenin sipariş etmediği çömlekleri tezgâhta satabilirsin."
+    "Krukor som ingen beställt kan du sälja i ståndet.": "Kimsenin sipariş etmediği çömlekleri tezgâhta satabilirsin.",
+    "Tryck på en bybo som har en bock för att lämna krukan.": "Çömleği vermek için tikli bir köylüye dokun."
   }
 };

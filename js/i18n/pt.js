@@ -290,6 +290,7 @@ export default {
     "En kruka passar en beställning. Gå till torget och lämna den.": "Uma peça serve para um pedido. Vá à feira e entregue.",
     "Ugnen bränner. Dreja nästa beställning under tiden.": "O forno está queimando. Torneie o próximo pedido enquanto isso.",
     "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Toque no próximo bilhete. Quando o quadro esvaziar, o dia acaba.",
-    "Krukor som ingen beställt kan du sälja i ståndet.": "Peças que ninguém pediu podem ser vendidas na barraca."
+    "Krukor som ingen beställt kan du sälja i ståndet.": "Peças que ninguém pediu podem ser vendidas na barraca.",
+    "Tryck på en bybo som har en bock för att lämna krukan.": "Toque num aldeão com um visto para entregar a peça."
   }
 };
