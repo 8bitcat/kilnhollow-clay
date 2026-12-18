@@ -1,6 +1,6 @@
 {
-  "version": "1.0.8",
-  "title": "Ugnen, bygget och tavlan lever, och välkommen tillbaka",
-  "zip": "app-paket/kilnclay-1.0.8.zip",
-  "sha256": "55eb6811438651021d61827b95910460549ee3d65a91d5fe8dced47f406269b8"
+  "version": "1.0.9",
+  "title": "Brådskande beställningar, lär upp Pip och dela din kruka",
+  "zip": "app-paket/kilnclay-1.0.9.zip",
+  "sha256": "1cabcc975afc8f3b971c64faf718ef7423a58fd88c991ed9e38593445670351f"
 }
