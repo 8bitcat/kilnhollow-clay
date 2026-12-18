@@ -264,7 +264,13 @@ export function makeVerkstad(G, opts = {}) {
       drawBoard(ctx);
       drawRack(ctx);
       drawWheel(ctx, 192, 124, 32, tm, 0.25);
-      if (stageN(s) >= 3) { drawWheel(ctx, 244, 136, 14, tm, 1.2); drawStanding(ctx, pipSprite(tm), 234, 158); }
+      if (stageN(s) >= 3) {
+        // s7: ett tryck på Pip öppnar lärlingsrutan (lär upp Pip)
+        ui.add('pip', 220, 126, 38, 32);
+        const pd = ui.pressed === 'pip' ? 1 : 0;
+        drawWheel(ctx, 244, 136, 14, tm, 1.2); drawStanding(ctx, pipSprite(tm), 234, 158 + pd);
+        if (!s.pipSeen) dot(ctx, 242, 124, tm);
+      }
       drawKiln(ctx);
       drawShelf(ctx);
       // knappar
@@ -305,6 +311,7 @@ export function makeVerkstad(G, opts = {}) {
       else if (id === 'bygg') { play('click'); G.goto('bok', { tab: 'bygg' }); }
       else if (id === 'galleri') { play('click'); G.goto('bok', { tab: 'galleri' }); }
       else if (id === 'gava') G.menus.show('gift');
+      else if (id === 'pip') { if (!s.pipSeen) { s.pipSeen = 1; G.persist(); } G.st8('pip_oppnad'); G.menus.show('pip'); }
     },
     key(code) {
       if (code === 'Escape') { if (picker) picker = false; else G.menus.show('pause'); }

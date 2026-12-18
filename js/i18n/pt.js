@@ -302,6 +302,17 @@ export default {
     "Dagens gåva väntar": "O presente do dia espera",
     "Hämta {0} mynt": "Pegar {0} moedas",
     "Brådskande! Dubbla mynt om {0} får krukan inom 10 minuter.": "Urgente! Moedas em dobro se {0} receber a peça em 10 minutos.",
-    "I tid! x2": "A tempo! x2"
+    "I tid! x2": "A tempo! x2",
+    "Lärlingen Pip": "O aprendiz Pip",
+    "Drejar en kruka var {0}:e sekund": "Modela uma peça a cada {0} segundos",
+    "Kan dreja:": "Sabe modelar:",
+    "Snabbare": "Mais rápido",
+    "Högsta farten": "Velocidade máx.",
+    "Kvalitet {0} %": "Qualidade {0}%",
+    "Lär Pip en ny form:": "Ensine a Pip uma forma:",
+    "Fler former när verkstaden byggs ut.": "Mais formas quando a oficina crescer.",
+    "Du har {0} mynt": "Você tem {0} moedas",
+    "Pip drejar snabbare!": "Pip modela mais rápido!",
+    "Pip kan nu dreja: {0}": "Pip agora modela: {0}"
   }
 };

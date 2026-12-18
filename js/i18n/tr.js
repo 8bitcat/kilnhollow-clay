@@ -289,6 +289,17 @@ export default {
     "Dagens gåva väntar": "Günün hediyesi bekliyor",
     "Hämta {0} mynt": "{0} para al",
     "Brådskande! Dubbla mynt om {0} får krukan inom 10 minuter.": "Acil! {0} çömleği 10 dakika içinde alırsa çift para.",
-    "I tid! x2": "Zamanında! x2"
+    "I tid! x2": "Zamanında! x2",
+    "Lärlingen Pip": "Çırak Pip",
+    "Drejar en kruka var {0}:e sekund": "Her {0} saniyede bir çömlek yapar",
+    "Kan dreja:": "Yapabildikleri:",
+    "Snabbare": "Daha hızlı",
+    "Högsta farten": "En yüksek hız",
+    "Kvalitet {0} %": "Kalite %{0}",
+    "Lär Pip en ny form:": "Pip'e yeni şekil öğret:",
+    "Fler former när verkstaden byggs ut.": "Atölye büyüdükçe yeni şekiller.",
+    "Du har {0} mynt": "{0} paran var",
+    "Pip drejar snabbare!": "Pip daha hızlı!",
+    "Pip kan nu dreja: {0}": "Pip artık yapabilir: {0}"
   }
 };

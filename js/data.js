@@ -45,6 +45,10 @@ export const STAGES = [
 ];
 export const FIRST_FIRE = 12;              // första bränningen går fort (ugnen är förvärmd)
 export const PIP_EVERY = 150;              // sekunder per skål som lärlingen drejar
+// s7 (rapporten 18 dec): lär upp Pip – fyra steg snabbare (och lite bättre krukor) och fler former, mot mynt
+export const PIP_SPEED = [1, 0.8, 0.65, 0.5, 0.4];          // PIP_EVERY × faktorn → 150, 120, 98, 75, 60 s
+export const PIP_SPEED_COST = [400, 900, 1800, 3200];
+export const PIP_FORM_COST = { kruka: 300, vas: 600, tekanna: 1000, lykta: 1500 };
 export const GALLERY_SPOTS = 4;
 export const GALLERY_RATE = 1.2;           // mynt per minut och kruka (gånger kvaliteten)
 export const GALLERY_CAP_H = 8;            // galleriet samlar högst 8 timmar

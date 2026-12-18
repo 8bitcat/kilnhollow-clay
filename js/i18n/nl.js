@@ -302,6 +302,17 @@ export default {
     "Dagens gåva väntar": "Het cadeau van vandaag wacht",
     "Hämta {0} mynt": "{0} munten ophalen",
     "Brådskande! Dubbla mynt om {0} får krukan inom 10 minuter.": "Haast! Dubbele munten als {0} de pot binnen 10 minuten krijgt.",
-    "I tid! x2": "Op tijd! x2"
+    "I tid! x2": "Op tijd! x2",
+    "Lärlingen Pip": "Leerling Pip",
+    "Drejar en kruka var {0}:e sekund": "Draait elke {0} seconden een pot",
+    "Kan dreja:": "Kan draaien:",
+    "Snabbare": "Sneller",
+    "Högsta farten": "Topsnelheid",
+    "Kvalitet {0} %": "Kwaliteit {0}%",
+    "Lär Pip en ny form:": "Leer Pip een nieuwe vorm:",
+    "Fler former när verkstaden byggs ut.": "Meer vormen als de werkplaats groeit.",
+    "Du har {0} mynt": "Je hebt {0} munten",
+    "Pip drejar snabbare!": "Pip draait sneller!",
+    "Pip kan nu dreja: {0}": "Pip kan nu draaien: {0}"
   }
 };

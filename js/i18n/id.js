@@ -289,6 +289,17 @@ export default {
     "Dagens gåva väntar": "Hadiah hari ini menunggu",
     "Hämta {0} mynt": "Ambil {0} koin",
     "Brådskande! Dubbla mynt om {0} får krukan inom 10 minuter.": "Mendesak! Koin ganda jika {0} menerima pot dalam 10 menit.",
-    "I tid! x2": "Tepat waktu! x2"
+    "I tid! x2": "Tepat waktu! x2",
+    "Lärlingen Pip": "Pip si murid",
+    "Drejar en kruka var {0}:e sekund": "Membuat satu pot tiap {0} detik",
+    "Kan dreja:": "Bisa membuat:",
+    "Snabbare": "Lebih cepat",
+    "Högsta farten": "Kecepatan maks.",
+    "Kvalitet {0} %": "Kualitas {0}%",
+    "Lär Pip en ny form:": "Ajari Pip bentuk baru:",
+    "Fler former när verkstaden byggs ut.": "Bentuk baru saat bengkel berkembang.",
+    "Du har {0} mynt": "Kamu punya {0} koin",
+    "Pip drejar snabbare!": "Pip makin cepat!",
+    "Pip kan nu dreja: {0}": "Pip kini bisa: {0}"
   }
 };

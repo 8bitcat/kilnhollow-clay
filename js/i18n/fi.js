@@ -302,6 +302,17 @@ export default {
     "Dagens gåva väntar": "Päivän lahja odottaa",
     "Hämta {0} mynt": "Nouda {0} kolikkoa",
     "Brådskande! Dubbla mynt om {0} får krukan inom 10 minuter.": "Kiire! Tuplakolikot, jos {0} saa ruukun 10 minuutissa.",
-    "I tid! x2": "Ajoissa! x2"
+    "I tid! x2": "Ajoissa! x2",
+    "Lärlingen Pip": "Oppipoika Pip",
+    "Drejar en kruka var {0}:e sekund": "Dreijaa ruukun {0} sekunnin välein",
+    "Kan dreja:": "Osaa dreijata:",
+    "Snabbare": "Nopeammin",
+    "Högsta farten": "Huippuvauhti",
+    "Kvalitet {0} %": "Laatu {0} %",
+    "Lär Pip en ny form:": "Opeta Pipille uusi muoto:",
+    "Fler former när verkstaden byggs ut.": "Lisää muotoja, kun paja kasvaa.",
+    "Du har {0} mynt": "Sinulla on {0} kolikkoa",
+    "Pip drejar snabbare!": "Pip dreijaa nopeammin!",
+    "Pip kan nu dreja: {0}": "Pip osaa nyt: {0}"
   }
 };

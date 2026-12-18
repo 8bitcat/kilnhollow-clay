@@ -302,6 +302,17 @@ export default {
     "Dagens gåva väntar": "Das Tagesgeschenk wartet",
     "Hämta {0} mynt": "{0} Münzen holen",
     "Brådskande! Dubbla mynt om {0} får krukan inom 10 minuter.": "Eilig! Doppelte Münzen, wenn {0} den Topf in 10 Minuten bekommt.",
-    "I tid! x2": "Rechtzeitig! x2"
+    "I tid! x2": "Rechtzeitig! x2",
+    "Lärlingen Pip": "Lehrling Pip",
+    "Drejar en kruka var {0}:e sekund": "Dreht alle {0} Sekunden einen Topf",
+    "Kan dreja:": "Kann drehen:",
+    "Snabbare": "Schneller",
+    "Högsta farten": "Höchstes Tempo",
+    "Kvalitet {0} %": "Qualität {0} %",
+    "Lär Pip en ny form:": "Bring Pip eine neue Form bei:",
+    "Fler former när verkstaden byggs ut.": "Mehr Formen, wenn die Werkstatt wächst.",
+    "Du har {0} mynt": "Du hast {0} Münzen",
+    "Pip drejar snabbare!": "Pip dreht schneller!",
+    "Pip kan nu dreja: {0}": "Pip kann jetzt drehen: {0}"
   }
 };

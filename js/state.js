@@ -1,7 +1,7 @@
 // Sparfilen och spelets regler: lera, mynt, stjärnor, beställningstavlan, ugnen (bränner i riktig tid, även när
 // appen är stängd), torkhyllan, hyllan, lärlingen Pip, galleriet och krukboken.
 // Sparas i localStorage under 'kilnclay.save' med versionsfält (v), så att äldre sparfiler kan uppgraderas.
-import { FORMS, FORM, GLAZES, GLAZE, STAGES, START, VILLAGERS, REASONS, FIRST_FIRE, PIP_EVERY, GALLERY_SPOTS, GALLERY_RATE, GALLERY_CAP_H, DRY_RACK, CLAY_PACK, CLAY_PRICE, CLAY_CREDIT, starsFor, SELL_FACTOR, SPECIAL_STARS, BOOK_MILESTONE, BOOK_BONUS } from './data.js';
+import { FORMS, FORM, GLAZES, GLAZE, STAGES, START, VILLAGERS, REASONS, FIRST_FIRE, PIP_EVERY, PIP_SPEED, PIP_SPEED_COST, PIP_FORM_COST, GALLERY_SPOTS, GALLERY_RATE, GALLERY_CAP_H, DRY_RACK, CLAY_PACK, CLAY_PRICE, CLAY_CREDIT, starsFor, SELL_FACTOR, SPECIAL_STARS, BOOK_MILESTONE, BOOK_BONUS } from './data.js';
 import { owns } from './kop.js';
 import { COLS, cellsValid, potStats, targetProf } from './pottery.js';
 
@@ -33,6 +33,7 @@ export function newGame(now = Date.now()) {
     gallery: Array(GALLERY_SPOTS).fill(null),
     galleryT: now,
     pipT: now,
+    pipLv: 0, pipForms: ['skal'],
     book: {},                       // 'form|glasyr' → bästa kvalitet
     bookPaid: 0,
     waits: 0,                       // gånger man velat bränna men ugnen var full (rakuerbjudandet)
@@ -174,27 +175,50 @@ export function tick(s, now = Date.now()) {
       addToBook(s, k.pot);
     }
   }
-  // lärlingen Pip (från steg 3): en skål var PIP_EVERY sekund, bara så länge hyllan har plats
+  // lärlingen Pip (från steg 3): en kruka var pipEvery(s):e sekund, bara så länge hyllan har plats
   if (stageN(s) >= 3) {
-    const n = Math.floor((now - s.pipT) / 1000 / PIP_EVERY);
+    const every = pipEvery(s);
+    const n = Math.floor((now - s.pipT) / 1000 / every);
     if (n > 0) {
       const room = shelfCap(s) - s.shelf.length;
       const make = Math.max(0, Math.min(n, room));
       const r = seedRng(s.seed + Math.floor(s.pipT / 1000));
-      for (let i = 0; i < make; i++) { s.shelf.push(pipBowl(s, r, s.pipT + (i + 1) * PIP_EVERY * 1000)); pip++; }
-      s.pipT = make < n ? now : s.pipT + n * PIP_EVERY * 1000;
+      for (let i = 0; i < make; i++) { s.shelf.push(pipBowl(s, r, s.pipT + (i + 1) * every * 1000)); pip++; }
+      s.pipT = make < n ? now : s.pipT + n * every * 1000;
     }
   } else s.pipT = now;
   return { fired, pip };
 }
+// s7: Pip drejar en av formerna Pip kan. Varannan gång väljer Pip en beställning på tavlan som Pip klarar (utan
+// andra färg), annars en slumpad form och vanlig glasyr. Kvaliteten stiger lite med varje fartsteg.
 function pipBowl(s, r, at) {
-  const gl = glazesOwned(s).filter((g) => !g.rare);
-  const g = pick(gl, r).id;
-  const f = FORM.skal;
+  const gl = glazesOwned(s).filter((g) => !g.rare), known = pipKnows(s);
+  const want = s.orders.filter((o) => !o.accent && known.includes(o.form) && hasGlaze(s, o.glaze) && !s.shelf.some((p) => potFits(p, o)));
+  let fid, g;
+  if (want.length && r() < 0.5) { const o = pick(want, r); fid = o.form; g = o.glaze; }
+  else { fid = pick(known, r); g = pick(gl, r).id; }
+  const f = FORM[fid];
   const prof = targetRadii(f).map((x) => Math.round(x * 100) / 100);
   const valid = cellsValid(prof, f.rows);
   const glaze = valid.map((v) => (v ? GLAZES.findIndex((q) => q.id === g).toString(36) : '.')).join('');
-  return { id: newId(), form: 'skal', prof, glaze, main: g, accent: null, q: 0.62, fired: true, firedAt: at, pip: true };
+  return { id: newId(), form: fid, prof, glaze, main: g, accent: null, q: 0.62 + 0.04 * (s.pipLv || 0), fired: true, firedAt: at, pip: true };
+}
+export const pipEvery = (s) => Math.round(PIP_EVERY * PIP_SPEED[Math.min(PIP_SPEED.length - 1, s.pipLv || 0)]);
+export const pipKnows = (s) => (s.pipForms || ['skal']).filter((id) => FORM[id] && formOpen(s, id));
+export const pipSpeedCost = (s) => PIP_SPEED_COST[s.pipLv || 0] ?? null;
+// former Pip kan lära sig nu (öppna i verkstaden, inte redan kända) → [{ id, cost }]
+export const pipLearnable = (s) => Object.entries(PIP_FORM_COST).filter(([id]) => formOpen(s, id) && !(s.pipForms || []).includes(id)).map(([id, cost]) => ({ id, cost }));
+export function pipFaster(s) {
+  const c = pipSpeedCost(s);
+  if (c == null || s.coins < c) return false;
+  tick(s); s.coins -= c; s.pipLv = (s.pipLv || 0) + 1;
+  return true;
+}
+export function pipLearn(s, id) {
+  const c = PIP_FORM_COST[id];
+  if (!c || s.coins < c || !formOpen(s, id) || (s.pipForms || []).includes(id)) return false;
+  s.coins -= c; s.pipForms = [...(s.pipForms || ['skal']), id];
+  return true;
 }
 export const kilnFree = (s) => s.kiln.findIndex((k) => !k);
 export function loadKiln(s, pot, fireMult, now = Date.now()) {

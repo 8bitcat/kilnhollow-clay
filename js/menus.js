@@ -3,7 +3,7 @@
 // paus och erbjudandena (startpaketet efter dag 3, rakuugnen när ugnen varit flaskhals). Allt på träbrickor
 // med lersigill och papperslappar, i Kilnhollows jordfärger.
 import { ui, btn, txt, tw, wrap, fit, note, dim, plank, panel, toggle, band, ICONS, GOLD, GOLD_INK, INK, INK_SOFT, PAPER, CLAY, TEAL, WOOD_TXT, BIG, SMALL } from './ui.js';
-import { stars, clemmieSprite, drawAt, drawStanding } from './art.js';
+import { stars, clemmieSprite, pipSprite, drawAt, drawStanding } from './art.js';
 import { formIcon, miniPot } from './pottery.js';
 import { play, isMuted, setMuted, isMusicOff, setMusicOff } from './sound.js';
 import { t, LANG, LANGS, setLang, langName } from './i18n.js';
@@ -13,7 +13,7 @@ import { restore, buy, priceText, canBuy } from './shop.js';
 import { PRODUCTS, owns } from './kop.js';
 import { APP_STORE_ID, VERSION, WEB, STATS_APP } from './config.js';
 import { CLAY_PACK, CLAY_PRICE, FORM } from './data.js';
-import { collectGallery } from './state.js';
+import { collectGallery, pipEvery, pipKnows, pipSpeedCost, pipLearnable, pipFaster, pipLearn } from './state.js';
 import { guideRestart } from './guide.js';
 import { hasEvent, eventInfo, kortDatum, ev, giftOpen, claimGift, EV_GOAL, EV_DAYS, EV_GIFT, EV_TASK, finalName } from './handelse.js';
 
@@ -125,6 +125,7 @@ export function makeMenus(G) {
       else if (kind === 'event') drawEvent(ctx);
       else if (kind === 'lera') drawLera(ctx);
       else if (kind === 'valkommen') drawValkommen(ctx);
+      else if (kind === 'pip') drawPip(ctx);
       if (flash && flashT > 0) { const w = tw(flash) + 14; band(ctx, 192 - (w >> 1), 200, w, 11); txt(ctx, flash, 192, 203, PAPER, { align: 'center', shadow: '#56321e' }); }
     },
     async click(r) {
@@ -182,6 +183,15 @@ export function makeMenus(G) {
           if (f && s.clay >= f.clay) { const go = data?.after; kind = null; go?.(); }
         } else if (id === 'm:lera:torg') { kind = null; play('click'); G.goto('torg'); }
         else if (id === 'm:later') M.hide();
+      } else if (kind === 'pip') {
+        // s7: lär upp Pip
+        const s = G.ensureSave();
+        if (id === 'm:pip:fart') {
+          if (pipFaster(s)) { G.persist(); play('mynt'); G.st8?.('pip_fart_' + s.pipLv); say(t('Pip drejar snabbare!')); } else play('fel');
+        } else if (id.startsWith('m:pip:f:')) {
+          const f = id.slice(8);
+          if (pipLearn(s, f)) { G.persist(); play('mynt'); G.st8?.('pip_form_' + f); say(t('Pip kan nu dreja: {0}', t(FORM[f].name))); } else play('fel');
+        }
       } else if (kind === 'valkommen') {
         // m6: galleriets mynt hämtas med «Fortsätt», dagens gåva öppnas direkt om den väntar
         if (id === 'm:ok' || id === 'm:gava') {
@@ -363,6 +373,25 @@ export function makeMenus(G) {
     lines.slice(0, 4).forEach((l, i) => txt(ctx, l, x + w / 2, y + 80 + i * 9, INK, { align: 'center' }));
     for (const c of confetti) { ctx.fillStyle = c.c; ctx.fillRect(Math.round(c.x), Math.round(c.y), 2, 2); }
     btn(ctx, 'm:ok', x + w / 2 - 40, y + h - 24, 80, 18, t('Härligt!'), { style: 'main', font: BIG });
+  }
+  // s7 (rapporten 18 dec): lärlingen Pip – snabbare och fler former mot mynt
+  function drawPip(ctx) {
+    const s = G.ensureSave(), w = 300, h = 150, [x, y] = panel(ctx, w, h, t('Lärlingen Pip'));
+    drawStanding(ctx, pipSprite(tm, false), x + 28, y + h - 12);
+    const lx = x + 56;
+    txt(ctx, fit(t('Drejar en kruka var {0}:e sekund', pipEvery(s)), w - 70), lx, y + 26, INK);
+    txt(ctx, t('Kan dreja:'), lx, y + 38, INK_SOFT);
+    let px = lx + tw(t('Kan dreja:')) + 6;
+    for (const f of pipKnows(s)) { const ic = miniPot(f, 'bla'); ctx.drawImage(ic, px, y + 46 - ic.height); px += ic.width + 3; }
+    const c = pipSpeedCost(s);
+    if (c == null) btn(ctx, 'm:pip:fart', lx, y + 52, 120, 24, t('Högsta farten'), { style: 'paper', font: SMALL, disabled: true });
+    else btn(ctx, 'm:pip:fart', lx, y + 52, 120, 24, t('Snabbare'), { style: 'main', font: SMALL, sub: t('{0} mynt', c), disabled: s.coins < c });
+    txt(ctx, fit(t('Kvalitet {0} %', Math.round((0.62 + 0.04 * (s.pipLv || 0)) * 100)), 100), lx + 128, y + 61, INK_SOFT);
+    txt(ctx, t('Lär Pip en ny form:'), lx, y + 84, INK);
+    const L = pipLearnable(s).slice(0, 4);
+    if (!L.length) wrap(t('Fler former när verkstaden byggs ut.'), w - 70).slice(0, 2).forEach((l, i) => txt(ctx, l, lx, y + 96 + i * 8, INK_SOFT));
+    L.forEach((f, i) => btn(ctx, 'm:pip:f:' + f.id, lx + i * 58, y + 94, 55, 26, fit(t(FORM[f.id].name), 51), { style: 'gold', font: SMALL, sub: t('{0} mynt', f.cost), disabled: s.coins < f.cost }));
+    txt(ctx, t('Du har {0} mynt', s.coins), lx, y + h - 18, INK_SOFT);
   }
   // m6 (rapporten 18 dec): «Välkommen tillbaka» – det som hände medan appen var stängd
   function drawValkommen(ctx) {

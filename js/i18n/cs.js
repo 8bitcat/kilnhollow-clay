@@ -302,6 +302,17 @@ export default {
     "Dagens gåva väntar": "Dárek dne čeká",
     "Hämta {0} mynt": "Vybrat mince: {0}",
     "Brådskande! Dubbla mynt om {0} får krukan inom 10 minuter.": "Spěchá! Dvojité mince, když {0} dostane nádobu do 10 minut.",
-    "I tid! x2": "Včas! x2"
+    "I tid! x2": "Včas! x2",
+    "Lärlingen Pip": "Učeň Pip",
+    "Drejar en kruka var {0}:e sekund": "Vytočí nádobu každých {0} s",
+    "Kan dreja:": "Umí vytočit:",
+    "Snabbare": "Rychleji",
+    "Högsta farten": "Plná rychlost",
+    "Kvalitet {0} %": "Kvalita {0} %",
+    "Lär Pip en ny form:": "Nauč Pipa nový tvar:",
+    "Fler former när verkstaden byggs ut.": "Další tvary, až dílna poroste.",
+    "Du har {0} mynt": "Máš mincí: {0}",
+    "Pip drejar snabbare!": "Pip točí rychleji!",
+    "Pip kan nu dreja: {0}": "Pip teď umí: {0}"
   }
 };

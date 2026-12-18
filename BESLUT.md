@@ -111,3 +111,7 @@
   gången, aldrig dagens special). Lappen blir orange med nedräkning och «x2», bybon på torget får en röd skylt
   «x2 9:39», och leverans i tid ger dubbla mynt («I tid! x2»). Efter 10 minuter blir den en vanlig beställning.
   Händelserna `bradskande_ny` och `bradskande_klar`.
+- 2026-12-18 s7 Lär upp Pip: ett tryck på Pip i verkstaden (röd prick första gången) öppnar «Lärlingen Pip». Fyra
+  fartsteg (400/900/1800/3200 mynt: 150 → 120 → 98 → 75 → 60 s per kruka, kvaliteten 62 % → 78 %) och fyra former att
+  lära (Blomkruka 300, Vas 600, Tekanna 1000, Lykta 1500, när formen är öppen). Varannan kruka väljer Pip en beställning
+  på tavlan som Pip klarar. Ger något att spara till efter steg 5. Händelserna `pip_oppnad`, `pip_fart_N`, `pip_form_X`.
