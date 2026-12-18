@@ -35,9 +35,11 @@ function jwt() {
   return `${h}.${p}.${crypto.sign('sha256', Buffer.from(`${h}.${p}`), { key, dsaEncoding: 'ieee-p1363' }).toString('base64url')}`;
 }
 const API = 'https://api.appstoreconnect.apple.com';
-async function call(method, p, body) {
+async function call(method, p, body, forsok = 0) {
   const r = await fetch(p.startsWith('http') ? p : API + p, { method, headers: { Authorization: `Bearer ${jwt()}`, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
   const txt = await r.text(); let j = null; try { j = JSON.parse(txt); } catch { /* tomt */ }
+  // delad nyckel: vid 429 vänta och försök igen (APPLE-FEL: pausa 60 s vid 429)
+  if (r.status === 429 && forsok < 6) { console.log(`  (Apple: för många anrop – väntar ${60 * (forsok + 1)} s)`); await new Promise((ok) => setTimeout(ok, 60_000 * (forsok + 1))); return call(method, p, body, forsok + 1); }
   if (!r.ok) { const e = new Error(`${method} ${p} → ${r.status}: ${txt.slice(0, 900)}`); e.status = r.status; throw e; }
   return j;
 }

@@ -134,3 +134,11 @@
   Kina, egen granskningsbild app/store/iap/granskning-lerpase.jpg) och skickas med 1.1. I spelet: en smal rad i butiken
   och en knapp i «För lite lera», båda bara när StoreKit har svarat med ett pris (shop.js hasPrice), så att 1.0-appen
   med självuppdatering aldrig erbjuder ett köp som inte är godkänt.
+- 2026-12-18 p3 Undertitel och nyckelord: «Run a cozy potter's workshop» / «Driv byns mysiga krukverkstad» och nyckelord
+  med det folk söker (pottery, ceramic, potter, wheel, glaze …) på alla 15 språk, plus två rader överst i Nytt i 1.1.
+  Uppladdat till ASC för 1.1 (asc-app.mjs info + version). Appen står inte i NAMNVAL, så namnet behålls.
+- 2026-12-18 p2 Nya butiksbilder: storebilder.mjs ritar spelet i heltalsskala på plankväggen med en kort rubrik per bild
+  på 15 språk, drejskivan först (det unika). 270 bilder (iPhone 6,9", 6,5", iPad 13"). Sida vid sida med
+  kilnhollow-pottery skiljer de sig tydligt (rubrikremsa, inramat spel, annan HUD). likhetskoll: 23 % (gräns 30).
+- 2026-12-18 1.1 (2): byggt hemma via BYGGKO (bygg:194), VALID, IN_BETA_TESTING, Carl INSTALLED. inskickskoll 0 fel.
+  Game Center: krukbok_54 sänkt från 150 till 100 poäng (Apples tak per prestation). asc-app.mjs väntar nu vid 429.
