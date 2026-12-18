@@ -41,7 +41,7 @@ export function gcMal(s, run = 0) {
     alla_glasyrer: p(glazes, 9),
     branningar_100: p(s?.fires, 100),
     svit_7: p(Math.max(Number(run) || 0, Number(s?.bestRun) || 0), 7),
-    vintermarknaden: p(s?.ev?.final || s?.evFinal ? 1 : 0, 1),
+    vintermarknaden: p((s?.ev?.final && String(s.ev.id).startsWith('vinter')) || s?.evFinal ? 1 : 0, 1),   // s1: bara vintermarknaden
   };
 }
 // topplistor där senaste värdet gäller i kön (veckans summa nollas vid veckoskiftet), övriga: högsta värdet
@@ -182,7 +182,7 @@ function synka(s, run) {
   // bästa svit sparas i sparfilen (gavor.js nollar sviten efter en missad dag)
   run = Number(run) || 0;
   if (run > (s.bestRun || 0)) s.bestRun = run;
-  if (s.ev?.final) s.evFinal = true;   // vintermarknadens slutbelöning finns kvar när nästa händelse nollar s.ev
+  if (s.ev?.final && String(s.ev.id).startsWith('vinter')) s.evFinal = true;   // vintermarknadens slutbelöning finns kvar när nästa händelse nollar s.ev
   // utloggad: allt läggs i kön (som skickas vid inloggningen) men räknas inte som skickat
   const forra = inne ? read().sync || {} : {};
   const mal = gcMal(s, run);

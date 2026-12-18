@@ -1,6 +1,7 @@
 // Sparfilen och spelets regler: lera, mynt, stjärnor, beställningstavlan, ugnen (bränner i riktig tid, även när
 // appen är stängd), torkhyllan, hyllan, lärlingen Pip, galleriet och krukboken.
 // Sparas i localStorage under 'kilnclay.save' med versionsfält (v), så att äldre sparfiler kan uppgraderas.
+import { evTyp } from './handelse.js';
 import { FORMS, FORM, GLAZES, GLAZE, STAGES, START, VILLAGERS, REASONS, FIRST_FIRE, PIP_EVERY, PIP_SPEED, PIP_SPEED_COST, PIP_FORM_COST, GALLERY_SPOTS, GALLERY_RATE, GALLERY_CAP_H, DRY_RACK, CLAY_PACK, CLAY_PRICE, CLAY_CREDIT, starsFor, SELL_FACTOR, SPECIAL_STARS, BOOK_MILESTONE, BOOK_BONUS } from './data.js';
 import { owns } from './kop.js';
 import { COLS, cellsValid, potStats, targetProf } from './pottery.js';
@@ -77,7 +78,7 @@ export const fireSecs = (s) => {
 };
 export const formOpen = (s, id) => ALL() || FORM[id].stage <= stageN(s);
 export const formsOpen = (s) => FORMS.filter((f) => formOpen(s, f.id));
-export const hasGlaze = (s, id) => ALL() || !!s.glazes[id] || (id === 'seladon' && owns('starter')) || (id === 'raku' && owns('raku'));
+export const hasGlaze = (s, id) => (ALL() && !GLAZE[id]?.ev) || !!s.glazes[id] || (id === 'seladon' && owns('starter')) || (id === 'raku' && owns('raku'));
 export const glazesOwned = (s) => GLAZES.filter((g) => hasGlaze(s, g.id));
 export const coinMult = () => (ALL() ? 2 : 1);
 
@@ -98,7 +99,7 @@ export function upgradeStage(s) {
 }
 export function buyGlaze(s, id) {
   const g = GLAZE[id];
-  if (!g || hasGlaze(s, id) || g.stage > stageN(s) || s.coins < g.cost) return false;
+  if (!g || g.ev || hasGlaze(s, id) || g.stage > stageN(s) || s.coins < g.cost) return false;
   s.coins -= g.cost; s.glazes[id] = true;
   return true;
 }
@@ -136,8 +137,12 @@ export function makeOrder(s, r, special = false) {
   const glaze = pick(gl, r).id;
   let accent = null;
   if (st >= 2 && gl.length > 2 && r() < 0.35) { const others = gl.filter((g) => g.id !== glaze); accent = pick(others, r).id; }
-  const people = VILLAGERS.filter((v) => !v.mayor && !s.orders.some((o) => o.who === v.id));
-  const who = mayor ? 'mayor' : pick(people.length ? people : VILLAGERS.filter((v) => !v.mayor), r).id;
+  // s1: under en händelse kommer dess gäster ofta (varannan beställning), annars bara byns egna
+  const evt = evTyp(), ok = (v) => !v.mayor && (!v.ev || v.ev === evt);
+  let people = VILLAGERS.filter((v) => ok(v) && !s.orders.some((o) => o.who === v.id));
+  const guests = people.filter((v) => v.ev);
+  if (guests.length && r() < 0.5) people = guests;
+  const who = mayor ? 'mayor' : pick(people.length ? people : VILLAGERS.filter(ok), r).id;
   return { id: newId(), who, form: form.id, glaze, accent, special, reason: pick(REASONS[form.id], r) };
 }
 // fyller tavlan upp till stegets antal; första beställningen varje kalenderdag är dagens specialbeställning
@@ -288,7 +293,7 @@ export function deliver(s, orderIx, shelfIx) {
   let unlocked = null;
   if (o.special) {
     // dagens specialbeställning: en sällsynt (eller nästa låsta) glasyr på köpet
-    const g = GLAZES.filter((q) => !hasGlaze(s, q.id) && q.stage <= stageN(s) + 1).sort((a, b) => a.cost - b.cost)[0];
+    const g = GLAZES.filter((q) => !q.ev && !hasGlaze(s, q.id) && q.stage <= stageN(s) + 1).sort((a, b) => a.cost - b.cost)[0];
     if (g) { s.glazes[g.id] = true; unlocked = g.id; } else { s.coins += 100; pr.coins += 100; }
   }
   return { ...pr, unlocked, who: o.who, special: o.special, form: o.form };

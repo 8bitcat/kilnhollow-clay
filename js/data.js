@@ -28,6 +28,9 @@ export const GLAZES = [
   { id: 'seladon', name: 'Seladon', c: 0x9cc8b0, cost: 420, stage: 3, fx: 'soft', rare: true },
   { id: 'raku', name: 'Raku', c: 0xb8b0a4, cost: 700, stage: 3, fx: 'crackle', rare: true },
   { id: 'guld', name: 'Guldkant', c: 0xe8c050, cost: 1200, stage: 5, fx: 'gold', rare: true },
+  // s1: händelsernas glasyrer – går inte att köpa, fås som slutbelöning (handelse.js). Läggs sist så att indexen består.
+  { id: 'korsbar', name: 'Körsbär', c: 0xe8a0b0, cost: 0, stage: 1, rare: true, ev: 'var' },
+  { id: 'honung', name: 'Honung', c: 0xd8962e, cost: 0, stage: 1, rare: true, ev: 'helg' },
 ];
 export const GLAZE = Object.fromEntries(GLAZES.map((g) => [g.id, g]));
 export const CLAY_COL = 0xa8673f;          // obränd lera
@@ -69,6 +72,11 @@ export const VILLAGERS = [
   { id: 'vilma', name: 'Vilma', kind: 'ekorre', col: 0x9a6ab0 },
   { id: 'olle', name: 'Olle', kind: 'mullvad', col: 0xd08a3a },
   { id: 'mayor', name: 'Borgmästaren', kind: 'mus', col: 0x2e2a2e, mayor: true },
+  // s1: gäster som bara kommer under sin händelse
+  { id: 'blom', name: 'Blom', kind: 'kanin', col: 0xe08aa0, ev: 'var' },
+  { id: 'ester', name: 'Ester', kind: 'ekorre', col: 0x7ab08a, ev: 'var' },
+  { id: 'frans', name: 'Frans', kind: 'ekorre', col: 0xc0463a, ev: 'helg' },
+  { id: 'greta', name: 'Greta', kind: 'igelkott', col: 0xe6b84a, ev: 'helg' },
 ];
 export const VILLAGER = Object.fromEntries(VILLAGERS.map((v) => [v.id, v]));
 

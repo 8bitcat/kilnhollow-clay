@@ -12,7 +12,7 @@
 //   POST /test/skicka {nyckel, token}      → skickar en push till en kod och svarar med Apples svar
 //   POST /test/stada {nyckel, tokens:[]}   → tar bort testkoder
 //   GET  /                                 → {ok, tjanst, koder}
-//   GET  /handelse                         → {ok, id, fran, till}  vintermarknadens datum (spelet läser dem, G4)
+//   GET  /handelse                         → {ok, id, typ, fran, till}  händelsen som pågår eller kommer härnäst (s1)
 // Hemligheter: APNS_KEY (Apples .p8), TEST_NYCKEL. Variabler: TEAM_ID, APNS_KEY_ID, TOPIC.
 import { DurableObject } from 'cloudflare:workers';
 
@@ -40,7 +40,22 @@ const TEXT = {
   cs: 'Vesničané postrádají tvé hrnce. Hrnčířský kruh v Kilnhollow čeká! 🏺',
 };
 // vintermarknaden (bonus 11): datumen kan flyttas här utan nytt bygge eller ny självuppdatering
-const HANDELSE = { id: 'vinter26', fran: '2026-12-19', till: '2027-01-06' };
+// s1 (rapporten 18 dec): samma schema som spelets js/handelse.js – vinter 19/12–6/1, vår 20/3–5/4 och helgmarknad
+// fredag–söndag i jämna veckor. Ändra här för att flytta en händelse (spelet tar serverns svar medan det pågår/kommer).
+const isoD = (d) => `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+const isoWeek = (d) => { const x = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())); const n = x.getUTCDay() || 7; x.setUTCDate(x.getUTCDate() + 4 - n); const y0 = new Date(Date.UTC(x.getUTCFullYear(), 0, 1)); return Math.ceil(((x - y0) / 864e5 + 1) / 7); };
+function schemaDag(t) {
+  const d = new Date(t), y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, dd = d.getUTCDate();
+  if (m === 12 && dd >= 19) return { id: 'vinter' + String(y).slice(2), typ: 'vinter', fran: `${y}-12-19`, till: `${y + 1}-01-06` };
+  if (m === 1 && dd <= 6) return { id: 'vinter' + String(y - 1).slice(2), typ: 'vinter', fran: `${y - 1}-12-19`, till: `${y}-01-06` };
+  const md = m * 100 + dd;
+  if (md >= 320 && md <= 405) return { id: 'var' + String(y).slice(2), typ: 'var', fran: `${y}-03-20`, till: `${y}-04-05` };
+  const wd = d.getUTCDay(), back = wd === 5 ? 0 : wd === 6 ? 1 : wd === 0 ? 2 : -1;
+  if (back >= 0) { const fri = new Date(Date.UTC(y, m - 1, dd - back)); if (isoWeek(fri) % 2 === 0) return { id: 'helg' + isoD(fri).replace(/-/g, ''), typ: 'helg', fran: isoD(fri), till: isoD(new Date(Date.UTC(y, m - 1, dd - back + 2))) }; }
+  return null;
+}
+// den som pågår i dag, annars nästa inom 60 dagar
+function handelse(now = Date.now()) { for (let i = 0; i < 60; i++) { const h = schemaDag(now + i * DAG); if (h) return h; } return null; }
 // telefonens lokala timme: tz = Date.getTimezoneOffset() (minuter, UTC − lokal)
 const TIMME = 3600 * 1000;
 const lokalTimme = (nu, tz) => new Date(nu - (tz || 0) * 60000).getUTCHours();
@@ -91,7 +106,7 @@ export default {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
     if (req.method === 'GET' && url.pathname === '/') return svar({ ok: true, tjanst: 'Kilnhollow', koder: await hubOf(env).antal() });
-    if (req.method === 'GET' && url.pathname === '/handelse') return svar({ ok: true, ...HANDELSE });
+    if (req.method === 'GET' && url.pathname === '/handelse') { const h = handelse(); return svar(h ? { ok: true, ...h } : { ok: false }); }
     if (req.method !== 'POST') return svar({ ok: false, fel: 'bara POST' }, 405);
     let d;
     try { d = await req.json(); } catch { return svar({ ok: false, fel: 'trasig JSON' }, 400); }

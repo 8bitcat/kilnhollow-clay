@@ -12,7 +12,7 @@ import { play, music } from '../sound.js';
 import { t } from '../i18n.js';
 import { VERSION } from '../config.js';
 import { gcState, gcShow } from '../gamecenter.js';
-import { hasEvent, eventInfo, kortDatum, ev, giftOpen, EV_GOAL, snow } from '../handelse.js';
+import { hasEvent, eventInfo, kortDatum, ev, giftOpen, EV_GOAL, EV_DAYS, TYP, snow } from '../handelse.js';
 
 export function makeStart(G) {
   let tm = 0;
@@ -36,14 +36,15 @@ export function makeStart(G) {
     const s = G.save, H = eventInfo();
     ui.add('event', x, y, 104, 56);
     const d = ui.pressed === 'event' ? 1 : 0;
-    note(ctx, x + d, y + d, 104, 56, { tint: 0xe8f0f8 });
-    ctx.drawImage(ICONS.snow, x + 6 + d, y + 6 + d);
-    txt(ctx, fit(t('Vintermarknaden'), 82), x + 17 + d, y + 6 + d, '#2e5a7a');
+    const T = TYP();   // s1: vinter, vår eller helg
+    note(ctx, x + d, y + d, 104, 56, { tint: T.tint });
+    ctx.drawImage(ICONS[T.ikon], x + 6 + d, y + 6 + d);
+    txt(ctx, fit(t(T.namn), 82), x + 17 + d, y + 6 + d, T.col);
     txt(ctx, `${kortDatum(H.fran)} - ${kortDatum(H.till)}`, x + 6 + d, y + 16 + d, INK_SOFT);
     const e = s ? ev(s) : { n: 0, done: false, days: 0 };
     txt(ctx, fit(e.done ? t('Klart i dag!') : t('Lämna {0} krukor', EV_GOAL), 92), x + 6 + d, y + 27 + d, INK);
-    meter(ctx, x + 6 + d, y + 37 + d, 92, 3, e.done ? 1 : e.n / EV_GOAL, { col: '#5a9ac0' });
-    txt(ctx, fit(t('Dag {0} av {1}', Math.min(e.days, 5), 5), 92), x + 6 + d, y + 44 + d, INK_SOFT);
+    meter(ctx, x + 6 + d, y + 37 + d, 92, 3, e.done ? 1 : e.n / EV_GOAL, { col: T.meter });
+    txt(ctx, fit(t('Dag {0} av {1}', Math.min(e.days, EV_DAYS), EV_DAYS), 92), x + 6 + d, y + 44 + d, INK_SOFT);
     if (!s || giftOpen(s)) dot(ctx, x + 99, y - 3, tm);
   }
   return {
@@ -76,7 +77,7 @@ export function makeStart(G) {
       // Game Center (1.1): bara i appen, när Game Center finns – topplistor och prestationer i Apples egen ruta
       if (gcState().available) btn(ctx, 'gamecenter', 340, 4, 18, 14, '', { style: 'paper', icon: ICONS.trophy });
       txt(ctx, VERSION, 380, 22, '#4e6e86', { align: 'right' });
-      if (hasEvent()) snow(ctx, tm, { y0: 0, y1: 180 });
+      if (hasEvent()) snow(ctx, tm, { y0: 0, y1: 180, flags: false });   // s1: flaggspelet bara på torget
     },
     click(r) {
       if (r.id === 'play') { play('click'); G.startGame(); }

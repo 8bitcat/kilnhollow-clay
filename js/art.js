@@ -270,6 +270,8 @@ const IC = {
   hand: [['..a.a..', '.aaaa.a', '.aaaaaa', '.aaaaab', '.aaaab.', '..abb..'], { a: 0xffe0c0, b: 0xd8986e }],
   music: [['..aaa', '..a.a', '..a.a', 'aaa.a', 'aaa..'], { a: TRA[3] }],
   snow: [['..a..', 'a.b.a', '.bab.', 'abcba', '.bab.', 'a.b.a', '..a..'], { a: VAT[1], b: 0xc8e0ec, c: VITT[0] }],
+  blom: [['.a.a.', 'aabaa', '.aaa.', '.ac..', '..c..', '.cc..'], { a: PINK[0], b: GUL[0], c: GRAS[1] }],            // s1: vårmarknaden
+  flagga: [['abbbb', 'abccb', 'abbbb', 'a....', 'a....', 'a....'], { a: TRA[3], b: ROD[1], c: GUL[0] }],          // s1: helgmarknaden
   trophy: [['a.....a', 'abbbbba', 'abbcbba', '.bbbbb.', '..bbb..', '...b...', '..ddd..'], { a: GUL[2], b: GUL[1], c: GUL[0], d: TRA[3] }],
   globe: [['.aaa.', 'abaab', 'aabba', 'baaba', '.bbb.'], { a: VAT[1], b: GRAS[2] }],
   speaker: [['...a...', '..aa.b.', 'aaaa..b', 'aaaa..b', '..aa.b.', '...a...'], { a: TRA[3], b: VAT[2] }],

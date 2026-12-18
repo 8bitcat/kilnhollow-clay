@@ -14,7 +14,7 @@ import { play, music } from '../sound.js';
 import { t } from '../i18n.js';
 import { guideActive, guideFinish } from '../guide.js';
 import { owns } from '../kop.js';
-import { hasEvent, onDeliver, snow, ev, EV_GOAL, finalName } from '../handelse.js';
+import { hasEvent, onDeliver, snow, ev, EV_GOAL, finalName, TYP, evTyp } from '../handelse.js';
 
 const THANKS = ['Tack! Precis som jag ville ha den.', 'Så fin! Den får stå i fönstret.', 'Underbart, tack ska du ha!', 'Vilken glans! Tack!', 'Perfekt till kalaset!'];
 const MEH = ['Tack, den duger fint.', 'Bra, tack!'];
@@ -70,15 +70,15 @@ export function makeTorg(G) {
     // vintermarknaden: dagens vinteruppdrag (tre krukor) och slutbelöningen efter fem dagar
     const evr = onDeliver(s);
     if (evr) {
-      G.st8('vinter_uppdrag');
+      G.st8(evTyp() === 'vinter' ? 'vinter_uppdrag' : evTyp() + '_uppdrag');
       const lines = [t('+{0} mynt  +{1} stjärnor', evr.kr, evr.stars)];
       if (evr.final) lines.push(t('Ny glasyr: {0}!', t(finalName())));
       else if (evr.finalKr) lines.push(t('+{0} mynt', evr.finalKr));
       if (last) {
-        extras.push({ text: t('Vinteruppdraget klart!') + ' ' + lines[0], glaze: null, snow: true });
+        extras.push({ text: t(TYP().klart) + ' ' + lines[0], glaze: null, snow: true });
         if (lines[1]) extras.push({ text: lines[1], glaze: evr.final || null, snow: !evr.final });
-      } else setTimeout(() => G.menus.show('reward', { title: t('Vinteruppdraget klart!'), lines, glaze: evr.final || null }), res.unlocked ? 2600 : 900);
-      if (evr.final || evr.finalKr) { G.st8('vinter_klar'); G.happy('vinter'); }
+      } else setTimeout(() => G.menus.show('reward', { title: t(TYP().klart), lines, glaze: evr.final || null }), res.unlocked ? 2600 : 900);
+      if (evr.final || evr.finalKr) { G.st8(evTyp() === 'vinter' ? 'vinter_klar' : evTyp() + '_klar'); G.happy('vinter'); }
     }
     // p5: startpaketet efter en lyckad leverans dag 3–4 (förut hoppade det upp när man gick in i verkstaden dag 4)
     if (!last && s.day >= 3 && pot.q >= 0.6 && !s.starterOffered && !owns('starter') && !owns('keys') && !res.unlocked && !evr) {
@@ -160,9 +160,9 @@ export function makeTorg(G) {
       drawAt(ctx, olle, 352, 168);
       if (hasEvent()) {
         snow(ctx, tm, { y0: 14 });
-        const e = ev(s), m = e.done ? t('Vinteruppdraget klart i dag!') : t('Vinteruppdrag: {0}/{1} krukor', e.n, EV_GOAL), w = tw(m) + 16;
-        note(ctx, 380 - w, 24, w, 12, { tint: e.done ? 0xd8f0c0 : 0xe8f0f8, pin: false });
-        ctx.drawImage(ICONS.snow, 383 - w, 26); txt(ctx, m, 380 - w + 11, 27, INK);
+        const T = TYP(), e = ev(s), m = e.done ? t(T.klartIdag) : t(T.status, e.n, EV_GOAL), w = tw(m) + 16;
+        note(ctx, 380 - w, 24, w, 12, { tint: e.done ? 0xd8f0c0 : T.tint, pin: false });
+        ctx.drawImage(ICONS[T.ikon], 383 - w, 26); txt(ctx, m, 380 - w + 11, 27, INK);
       }
       btn(ctx, 'lera', 320, 184, 60, 24, t('Lera +{0}', CLAY_PACK), { style: 'clay', font: SMALL, icon: ICONS.clay, sub: t('{0} mynt', CLAY_PRICE), disabled: s.coins < CLAY_PRICE });
       // knappar

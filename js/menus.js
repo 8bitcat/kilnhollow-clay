@@ -17,7 +17,7 @@ import { sharePot } from './dela.js';
 import { potSprite } from './pottery.js';
 import { collectGallery, pipEvery, pipKnows, pipSpeedCost, pipLearnable, pipFaster, pipLearn } from './state.js';
 import { guideRestart } from './guide.js';
-import { hasEvent, eventInfo, kortDatum, ev, giftOpen, claimGift, EV_GOAL, EV_DAYS, EV_GIFT, EV_TASK, finalName } from './handelse.js';
+import { hasEvent, eventInfo, kortDatum, ev, giftOpen, claimGift, EV_GOAL, EV_DAYS, EV_GIFT, EV_TASK, finalName, TYP, evTyp } from './handelse.js';
 
 // «Fler spel från 8bitcat»: listan läses från https://appar.8bitcat.io/flerspel med js/flerspel8.js (App Store direkt,
 // bara våra spel som är ute, uppdateras av sig själv, Apples ikoner). Listan nedan är bara reserven utan nät, med
@@ -176,7 +176,7 @@ export function makeMenus(G) {
       } else if (kind === 'event') {
         if (id === 'm:evgift') {
           const p = claimGift(G.ensureSave());
-          if (p) { G.persist(); play('gift'); G.st8?.('vinter_gava'); M.show('reward', { title: t('Vintergåvan'), lines: [t('+{0} mynt', p.kr), t('+{0} lera', p.lera)] }); }
+          if (p) { G.persist(); play('gift'); G.st8?.(evTyp() === 'vinter' ? 'vinter_gava' : evTyp() + '_gava'); M.show('reward', { title: t(TYP().gava), lines: [t('+{0} mynt', p.kr), t('+{0} lera', p.lera)] }); }
         } else if (id === 'm:evgo') { kind = null; play('click'); G.ensureSave(); G.goto('torg'); }
       } else if (kind === 'lera') {
         // m7: köp lera direkt och fortsätt till drejskivan om det räcker
@@ -233,21 +233,21 @@ export function makeMenus(G) {
 
   // vintermarknaden (handelse.js): datum, dagens gåva, dagens uppdrag och de fem dagarna till slutbelöningen
   function drawEvent(ctx) {
-    const H = eventInfo(), s = G.save;
-    const [x, y] = panel(ctx, 300, 176, t('Vintermarknaden'));
+    const H = eventInfo(), s = G.save, T = TYP();   // s1: vinter, vår eller helg
+    const [x, y] = panel(ctx, 300, 176, t(T.namn));
     txt(ctx, `${kortDatum(H.fran)} - ${kortDatum(H.till)}`, x + 286, y + 22, INK_SOFT, { align: 'right' });
-    if (!hasEvent()) { txt(ctx, t('Vintermarknaden är över för i år.'), x + 150, y + 80, INK, { align: 'center' }); return; }
+    if (!hasEvent()) { wrap(t(T.over), 260).forEach((l, i) => txt(ctx, l, x + 150, y + 76 + i * 9, INK, { align: 'center' })); return; }
     const e = s ? ev(s) : { n: 0, done: false, days: 0, final: false };
-    wrap(t('Det snöar i Kilnhollow! Byborna handlar julklappar på torget. Varje dag finns en vintergåva och ett vinteruppdrag.'), 270).forEach((l, i) => txt(ctx, l, x + 14, y + 32 + i * 8, INK));
+    wrap(t(T.text), 270).forEach((l, i) => txt(ctx, l, x + 14, y + 32 + i * 8, INK));
     // dagens gåva
-    note(ctx, x + 12, y + 62, 134, 60, { tint: 0xe8f0f8 });
-    txt(ctx, t('Vintergåvan'), x + 20, y + 68, '#2e5a7a');
+    note(ctx, x + 12, y + 62, 134, 60, { tint: T.tint });
+    txt(ctx, t(T.gava), x + 20, y + 68, T.col);
     txt(ctx, t('+{0} mynt, +{1} lera', EV_GIFT.kr, EV_GIFT.lera), x + 20, y + 78, INK);
     if (!s || giftOpen(s)) btn(ctx, 'm:evgift', x + 20, y + 94, 118, 20, t('Ta emot'), { style: 'main', font: SMALL, icon: ICONS.gift });
     else { ctx.drawImage(ICONS.check, x + 20, y + 98); txt(ctx, t('Kom tillbaka i morgon!'), x + 30, y + 99, INK_SOFT); }
     // dagens uppdrag
     note(ctx, x + 154, y + 62, 134, 60, { tint: 0xfff0c8 });
-    txt(ctx, t('Vinteruppdrag'), x + 162, y + 68, CLAY);
+    txt(ctx, t(T.uppdrag), x + 162, y + 68, CLAY);
     txt(ctx, fit(t('Lämna {0} krukor', EV_GOAL), 120), x + 162, y + 78, INK);
     txt(ctx, fit(t('+{0} mynt  +{1} stjärnor', EV_TASK.kr, EV_TASK.stars), 120), x + 162, y + 87, GOLD_INK);
     if (e.done) { ctx.drawImage(ICONS.check, x + 162, y + 99); txt(ctx, t('Klart i dag!'), x + 172, y + 100, INK_SOFT); }
@@ -256,12 +256,13 @@ export function makeMenus(G) {
     for (let i = 0; i < EV_DAYS; i++) {
       const cx = x + 14 + i * 22, on = i < e.days;
       ctx.fillStyle = '#56321e'; ctx.fillRect(cx, y + 130, 18, 18);
-      ctx.fillStyle = on ? '#c8e0ec' : '#e0c890'; ctx.fillRect(cx + 1, y + 131, 16, 16);
-      if (on) ctx.drawImage(ICONS.snow, cx + 5, y + 135); else txt(ctx, String(i + 1), cx + 9, y + 136, INK_SOFT, { align: 'center' });
+      ctx.fillStyle = on ? T.ruta : '#e0c890'; ctx.fillRect(cx + 1, y + 131, 16, 16);
+      if (on) ctx.drawImage(ICONS[T.ikon], cx + 5, y + 135); else txt(ctx, String(i + 1), cx + 9, y + 136, INK_SOFT, { align: 'center' });
     }
     const fin = e.final ? t('Slutbelöningen är din!') : t('{0} dagar ger glasyren {1}', EV_DAYS, t(finalName()));
-    wrap(fin, 130).slice(0, 2).forEach((l, i) => txt(ctx, l, x + 128, y + 132 + i * 8, INK));
-    drawStanding(ctx, formIcon('vas', 'seladon', true, null, 0.4), x + 272, y + 160);
+    const fx = x + 18 + EV_DAYS * 22;
+    wrap(fin, x + 290 - fx).slice(0, 2).forEach((l, i) => txt(ctx, l, fx, y + 132 + i * 8, INK));
+    drawStanding(ctx, formIcon('vas', T.glaze, true, null, 0.4), x + 272, y + 160);
   }
   function drawSettings(ctx) {
     const [x, y] = panel(ctx, 300, 186, t('Inställningar'));

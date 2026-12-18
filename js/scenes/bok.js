@@ -53,16 +53,18 @@ export function makeBok(G, opts = {}) {
     if (!owns('keys')) btn(ctx, 'nycklar', x + w - 104, y + 146, 94, 16, t('Allt direkt'), { style: 'paper', font: SMALL, icon: ICONS.bag });
   }
   function drawGlasyr(ctx, x, y, w) {
-    GLAZES.forEach((g, i) => {
-      const cx = x + 10 + (i % 3) * ((w - 20) / 3), cy = y + 4 + ((i / 3) | 0) * 44, cw = (w - 20) / 3 - 6;
+    // s1: händelsernas glasyrer syns först när de är ens egna; fler än nio → tätare rader
+    const list = GLAZES.filter((g) => !g.ev || hasGlaze(s, g.id)), rh = list.length > 9 ? 38 : 44;
+    list.forEach((g, i) => {
+      const cx = x + 10 + (i % 3) * ((w - 20) / 3), cy = y + 4 + ((i / 3) | 0) * rh, cw = (w - 20) / 3 - 6;
       const have = hasGlaze(s, g.id), open = g.stage <= stageN(s);
-      note(ctx, cx, cy, cw, 40, { tint: have ? 0xd8f0b8 : open ? 0xf2e0b8 : 0xc8bca8, pin: false });
-      ctx.drawImage(miniPot('vas', g.id), cx + 3, cy + 37 - miniPot('vas', g.id).height);
+      note(ctx, cx, cy, cw, rh - 4, { tint: have ? 0xd8f0b8 : open ? 0xf2e0b8 : 0xc8bca8, pin: false });
+      ctx.drawImage(miniPot('vas', g.id), cx + 3, cy + rh - 7 - miniPot('vas', g.id).height);
       txt(ctx, t(g.name), cx + 26, cy + 5, INK, { font: BIG });
       if (have) { ctx.drawImage(ICONS.check, cx + 25, cy + 17); txt(ctx, t('Din'), cx + 36, cy + 19, OK_INK); }
       else if (open) btn(ctx, 'gl:' + g.id, cx + 26, cy + 16, cw - 30, 16, String(g.cost), { style: s.coins >= g.cost ? 'gold' : 'paper', font: SMALL, icon: ICONS.coin, data: g.id, disabled: s.coins < g.cost });
       else { ctx.drawImage(ICONS.lock, cx + 25, cy + 16); txt(ctx, fit(t(STAGES[g.stage - 1].name), cw - 42), cx + 36, cy + 19, '#5a4a3a'); }
-      if (g.rare) txt(ctx, t('Sällsynt'), cx + cw - 4, cy + 32, GOLD_INK, { align: 'right' });
+      if (g.rare) txt(ctx, t('Sällsynt'), cx + cw - 4, cy + rh - 12, GOLD_INK, { align: 'right' });
     });
   }
   function drawBok(ctx, x, y, w) {

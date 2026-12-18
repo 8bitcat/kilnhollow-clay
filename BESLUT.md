@@ -121,3 +121,11 @@
   på varje kruka i galleriet och i en ny ruta «Perfekt kruka!» när en kruka på minst 90 % kommer ur ugnen (högst en gång
   per speldag). Händelserna `perfekt_kruka`, `dela_kruka`, `dela_kruka_klar`. Delning med fil i WKWebView bekräftas i
   TestFlight; fungerar den inte där delas länken.
+- 2026-12-18 s1 Fler händelser efter 6 januari (js/handelse.js): tre sorter med egna texter, dekor, gäster och glasyr.
+  Vintermarknaden 19/12–6/1 (snö, seladon, 5 dagar) som förut, Vårmarknaden 20/3–5/4 (körsbärsblad, ny glasyr Körsbär,
+  gästerna Blom och Ester, 5 dagar) och Helgmarknaden fredag–söndag varannan vecka (jämna veckor; flaggspel och konfetti
+  på torget, ny glasyr Honung, gästerna Frans och Greta, 2 dagar). Gästerna står för varannan beställning under sin
+  händelse. Händelseglasyrerna läggs sist i GLAZES (indexen består), går inte att köpa, ingår inte i «Allt direkt» och
+  visas i glasyrfliken först när de är ens egna. Schemat räknas i spelet (fungerar utan nät); servern
+  (kilnclay.8bitcat.io/handelse, nu med `typ`, driftsatt 18 dec) svarar med samma schema och kan flytta datum.
+  Game Center-prestationen «vintermarknaden» gäller bara vintern. Händelser: `var_gava`, `helg_uppdrag` osv.
