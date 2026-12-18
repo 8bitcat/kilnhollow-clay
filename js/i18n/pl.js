@@ -358,6 +358,14 @@ export default {
     "Blad": "Liście",
     "{0} med {1}": "{0} w {1}",
     "Saknar mönster": "Brak wzoru",
-    "Nytt: mönster! Välj Stämpel när du glaserar.": "Nowość: wzory! Wybierz Stempel podczas szkliwienia."
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "Nowość: wzory! Wybierz Stempel podczas szkliwienia.",
+    "Mugg": "Kubek",
+    "Tallrik": "Talerz",
+    "Kanna": "Dzbanek",
+    "Tehuset": "Herbaciarnia",
+    "Byborna dricker te ur dina koppar på torget och betalar även när du är borta. Muggar, tallrikar och kannor": "Mieszkańcy piją herbatę z twoich kubków na rynku i płacą, nawet gdy cię nie ma. Kubki, talerze i dzbanki",
+    "Sida {0}/{1}": "Strona {0}/{1}",
+    "+{0} mynt från Tehuset": "+{0} monet z herbaciarni",
+    "Alla former, glasyrer och alla verkstadens steg, snabb ugn, extra ugnsplats och dubbla mynt för alltid": "Wszystkie kształty, szkliwa i etapy pracowni, szybki piec, dodatkowe miejsce w piecu i podwójne monety na zawsze"
   }
 };

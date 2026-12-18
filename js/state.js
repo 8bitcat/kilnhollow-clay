@@ -2,7 +2,7 @@
 // appen är stängd), torkhyllan, hyllan, lärlingen Pip, galleriet och krukboken.
 // Sparas i localStorage under 'kilnclay.save' med versionsfält (v), så att äldre sparfiler kan uppgraderas.
 import { evTyp } from './handelse.js';
-import { FORMS, FORM, GLAZES, GLAZE, STAGES, START, VILLAGERS, REASONS, FIRST_FIRE, PIP_EVERY, PIP_SPEED, PIP_SPEED_COST, PIP_FORM_COST, GALLERY_SPOTS, GALLERY_RATE, GALLERY_CAP_H, DRY_RACK, CLAY_PACK, CLAY_PRICE, CLAY_CREDIT, starsFor, SELL_FACTOR, SPECIAL_STARS, BOOK_MILESTONE, BOOK_BONUS, LAB_COST } from './data.js';
+import { FORMS, FORM, GLAZES, GLAZE, STAGES, START, VILLAGERS, REASONS, FIRST_FIRE, PIP_EVERY, PIP_SPEED, PIP_SPEED_COST, PIP_FORM_COST, GALLERY_SPOTS, GALLERY_RATE, GALLERY_CAP_H, DRY_RACK, CLAY_PACK, CLAY_PRICE, CLAY_CREDIT, starsFor, SELL_FACTOR, SPECIAL_STARS, BOOK_MILESTONE, BOOK_BONUS, LAB_COST, TEHUS_RATE, TEHUS_PER, TEHUS_MAX_WARE, TEHUS_CAP_H, TEA_FORMS } from './data.js';
 import { owns } from './kop.js';
 import { COLS, cellsValid, potStats, targetProf, PATTERN_IDS } from './pottery.js';
 
@@ -33,6 +33,7 @@ export function newGame(now = Date.now()) {
     shelf: [],                      // färdigbrända krukor
     gallery: Array(GALLERY_SPOTS).fill(null),
     galleryT: now,
+    teaT: now, teaWare: 0,           // s8: Tehuset (senaste insamlingen, antal lämnade tesaker)
     pipT: now,
     pipLv: 0, pipForms: ['skal'],
     hearts: {},                     // s3: bybornas vänskap, hjärtan per bybo
@@ -95,6 +96,7 @@ export function upgradeStage(s) {
   s.coins -= r.stage.cost;
   s.stage = r.stage.n;
   s.pipT = Date.now(); s.galleryT = Date.now();
+  if (s.stage === 6) s.teaT = Date.now();   // s8: Tehuset börjar räkna när det är byggt
   while (s.kiln.length < kilnSlots(s)) s.kiln.push(null);
   topUpOrders(s);
   return true;
@@ -283,9 +285,11 @@ export const lastReady = (s) => { const ends = s.kiln.filter(Boolean).map((k) =>
 // ---------- krukboken ----------
 export const bookKey = (form, glaze) => `${form}|${glaze}`;
 export const bookCount = (s) => Object.keys(s.book).length;
+// s8: Tehusets former syns i krukboken först när Tehuset är byggt
+export const bookForms = (s) => FORMS.filter((f) => !f.late || (s && stageN(s) >= f.stage));
 // s6: labbets glasyrer blir egna kolumner i krukboken först när de är upptäckta
 export const bookGlazes = (s) => GLAZES.filter((g) => !g.lab || (s && hasGlaze(s, g.id)));
-export const bookTotal = (s) => FORMS.length * bookGlazes(s).length;
+export const bookTotal = (s) => bookForms(s).length * bookGlazes(s).length;
 function addToBook(s, pot) {
   if (!pot.main) return false;
   const k = bookKey(pot.form, pot.main), had = k in s.book;
@@ -336,6 +340,7 @@ export function deliver(s, orderIx, shelfIx) {
   s.coins += pr.coins; s.stars += pr.stars; s.earned += pr.coins;
   s.dayEarn += pr.coins; s.dayStars += pr.stars;
   s.delivered += 1;
+  if (TEA_FORMS.includes(o.form)) s.teaWare = (s.teaWare || 0) + 1;   // s8
   s.shelf.splice(shelfIx, 1);
   s.orders.splice(orderIx, 1);
   let unlocked = null;
@@ -372,6 +377,19 @@ export function galleryPending(s, now = Date.now()) {
   const q = s.gallery.reduce((a, p) => a + (p ? p.q : 0), 0);
   const mins = Math.min(GALLERY_CAP_H * 60, Math.max(0, (now - s.galleryT) / 60000));
   return Math.floor(q * GALLERY_RATE * mins * coinMult());
+}
+// s8: Tehuset – byborna dricker te på torget och betalar per timme, mer ju fler tesaker man har lämnat
+export const tehusOpen = (s) => stageN(s) >= 6;
+export const tehusRate = (s) => (TEHUS_RATE + TEHUS_PER * Math.min(TEHUS_MAX_WARE, s.teaWare || 0)) * coinMult();
+export function tehusPending(s, now = Date.now()) {
+  if (!tehusOpen(s)) return 0;
+  const h = Math.min(TEHUS_CAP_H, Math.max(0, (now - (s.teaT || now)) / 3600000));
+  return Math.floor(tehusRate(s) * h);
+}
+export function collectTehus(s, now = Date.now()) {
+  const n = tehusPending(s, now);
+  s.coins += n; s.earned += n; s.teaT = now;
+  return n;
 }
 export const galleryFull = (s, now = Date.now()) => galleryOpen(s) && now - s.galleryT >= GALLERY_CAP_H * 3600000 && s.gallery.some(Boolean);
 export function collectGallery(s, now = Date.now()) {

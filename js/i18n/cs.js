@@ -371,6 +371,14 @@ export default {
     "Blad": "Lístky",
     "{0} med {1}": "{0} se vzorem {1}",
     "Saknar mönster": "Chybí vzor",
-    "Nytt: mönster! Välj Stämpel när du glaserar.": "Novinka: vzory! Při glazování vyber Razítko."
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "Novinka: vzory! Při glazování vyber Razítko.",
+    "Mugg": "Hrnek",
+    "Tallrik": "Talíř",
+    "Kanna": "Džbán",
+    "Tehuset": "Čajovna",
+    "Byborna dricker te ur dina koppar på torget och betalar även när du är borta. Muggar, tallrikar och kannor": "Vesničané pijí čaj z tvých hrnků na náměstí a platí, i když tu nejsi. Hrnky, talíře a džbány",
+    "Sida {0}/{1}": "Strana {0}/{1}",
+    "+{0} mynt från Tehuset": "+{0} mincí z čajovny",
+    "Alla former, glasyrer och alla verkstadens steg, snabb ugn, extra ugnsplats och dubbla mynt för alltid": "Všechny tvary, glazury a fáze dílny, rychlá pec, místo navíc v peci a dvojnásobné mince navždy"
   }
 };

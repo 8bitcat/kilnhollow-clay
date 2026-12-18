@@ -27,7 +27,7 @@ export function makeVerkstad(G, opts = {}) {
   let inAnim = [], outAnim = [];
   const appear = {};   // a5: när varje ny lapp börjar falla
   // a7: det nya steget dyker upp ur ett dammoln med konfetti
-  const BUILT_RECT = { 2: [KX, KY, KW, KH], 3: [206, 108, 56, 54], 4: [KX, 112, KW, 40], 5: [4, 150, 114, 22] };
+  const BUILT_RECT = { 2: [KX, KY, KW, KH], 3: [206, 108, 56, 54], 4: [KX, 112, KW, 40], 5: [4, 150, 114, 22], 6: [266, 172, 112, 24] };   // s8: Tehuset ligger på torget
   let built = opts.built ? { ...opts.built, t: 0, rect: BUILT_RECT[opts.built.n] || [KX, KY, KW, KH], bits: [] } : null;
   if (built) { const [bx, by, bw] = built.rect; built.bits = Array.from({ length: 34 }, (_, i) => ({ x: bx + Math.random() * bw, y: by - 4, vx: (Math.random() - 0.5) * 60, vy: -40 - Math.random() * 50, c: ['#3f8f9a', '#e6b84a', '#a8673f', '#fff8ec', '#c0463a'][i % 5] })); play('ugn'); }
   const doorPos = (i) => { const n = kilnSlots(s), dw = n > 3 ? 18 : 22, gap = 5, tot = n * dw + (n - 1) * gap, x0 = Math.round(KX + KW / 2 - tot / 2); return { x: x0 + i * (dw + gap) + (dw >> 1), y: KY + 46 + 25 }; };
@@ -208,22 +208,23 @@ export function makeVerkstad(G, opts = {}) {
   }
   function drawPicker(ctx) {
     dim(ctx, 0.6);
-    const w = 330, h = 150, x = 27, y = 36;
+    // s8: nio former → tre rader med lägre kort
+    const rows = Math.ceil(FORMS.length / 3), ch = rows > 2 ? 42 : 56, w = 330, h = 24 + rows * (ch + 4) + 2, x = 27, y = Math.max(20, (216 - h) >> 1);
     ctx.drawImage(plank(w, h), x, y);
     txt(ctx, t('Vad ska du dreja?'), x + 18, y + 6, GOLD, { font: BIG, shadow: '#56321e' });
     btn(ctx, 'pick:close', x + w - 20, y + 3, 15, 13, '', { style: 'paper', icon: ICONS.cross });
     FORMS.forEach((f, i) => {
-      const cx = x + 10 + (i % 3) * 104, cy = y + 24 + ((i / 3) | 0) * 60, open = formOpen(s, f.id), id = 'pick:' + f.id;
-      if (open) ui.add(id, cx, cy, 100, 56, f.id); else ui.add('pick:locked', cx, cy, 100, 56, f.id);
+      const cx = x + 10 + (i % 3) * 104, cy = y + 24 + ((i / 3) | 0) * (ch + 4), open = formOpen(s, f.id), id = 'pick:' + f.id;
+      if (open) ui.add(id, cx, cy, 100, ch, f.id); else ui.add('pick:locked', cx, cy, 100, ch, f.id);
       const d = ui.pressed === id ? 1 : 0;
-      note(ctx, cx + d, cy + d, 100, 56, { tint: open ? 0xf2e0b8 : 0xc8bca8, pin: false });
+      note(ctx, cx + d, cy + d, 100, ch, { tint: open ? 0xf2e0b8 : 0xc8bca8, pin: false });
       const ic = miniPot(f.id, null, null, false);
-      ctx.drawImage(ic, cx + 15 - (ic.width >> 1) + d, cy + 50 - ic.height + d);
+      ctx.drawImage(ic, cx + 15 - (ic.width >> 1) + d, cy + ch - 6 - ic.height + d);
       txt(ctx, t(f.name), cx + 30 + d, cy + 6 + d, open ? INK : '#7a6a58', { font: BIG });
       if (open) {
         ctx.drawImage(ICONS.clay, cx + 30 + d, cy + 20 + d); txt(ctx, t('{0} lera', f.clay), cx + 42 + d, cy + 22 + d, s.clay >= f.clay ? INK : BAD_INK);
         ctx.drawImage(ICONS.coin, cx + 30 + d, cy + 32 + d); txt(ctx, t('ca {0}', f.base), cx + 42 + d, cy + 34 + d, INK);
-      } else { ctx.drawImage(ICONS.lock, cx + 30 + d, cy + 18 + d); wrap(t('Låses upp i {0}', t(STAGES[f.stage - 1].name)), 64).forEach((l, j) => txt(ctx, l, cx + 30 + d, cy + 30 + j * 7 + d, '#5a4a3a')); }
+      } else { ctx.drawImage(ICONS.lock, cx + 30 + d, cy + 18 + d); wrap(t('Låses upp i {0}', t(STAGES[f.stage - 1].name)), 64).slice(0, ch > 50 ? 3 : 2).forEach((l, j) => txt(ctx, l, cx + 30 + d, cy + (ch > 50 ? 30 : 27) + j * 7 + d, '#5a4a3a')); }
     });
   }
 

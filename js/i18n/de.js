@@ -371,6 +371,14 @@ export default {
     "Blad": "Blätter",
     "{0} med {1}": "{0} mit {1}",
     "Saknar mönster": "Muster fehlt",
-    "Nytt: mönster! Välj Stämpel när du glaserar.": "Neu: Muster! Wähle beim Glasieren den Stempel."
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "Neu: Muster! Wähle beim Glasieren den Stempel.",
+    "Mugg": "Becher",
+    "Tallrik": "Teller",
+    "Kanna": "Krug",
+    "Tehuset": "Teehaus",
+    "Byborna dricker te ur dina koppar på torget och betalar även när du är borta. Muggar, tallrikar och kannor": "Die Dorfbewohner trinken Tee aus deinen Tassen und zahlen auch, wenn du weg bist. Becher, Teller und Krüge",
+    "Sida {0}/{1}": "Seite {0}/{1}",
+    "+{0} mynt från Tehuset": "+{0} Münzen vom Teehaus",
+    "Alla former, glasyrer och alla verkstadens steg, snabb ugn, extra ugnsplats och dubbla mynt för alltid": "Alle Formen, Glasuren und alle Werkstattstufen, schneller Ofen, ein Extraplatz im Ofen und doppelte Münzen für immer"
   }
 };

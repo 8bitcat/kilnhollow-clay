@@ -371,6 +371,14 @@ export default {
     "Blad": "Blaadjes",
     "{0} med {1}": "{0} met {1}",
     "Saknar mönster": "Patroon ontbreekt",
-    "Nytt: mönster! Välj Stämpel när du glaserar.": "Nieuw: patronen! Kies Stempel bij het glazuren."
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "Nieuw: patronen! Kies Stempel bij het glazuren.",
+    "Mugg": "Mok",
+    "Tallrik": "Bord",
+    "Kanna": "Kan",
+    "Tehuset": "Theehuis",
+    "Byborna dricker te ur dina koppar på torget och betalar även när du är borta. Muggar, tallrikar och kannor": "De dorpelingen drinken thee uit jouw kopjes en betalen ook als je weg bent. Mokken, borden en kannen",
+    "Sida {0}/{1}": "Pagina {0}/{1}",
+    "+{0} mynt från Tehuset": "+{0} munten van het theehuis",
+    "Alla former, glasyrer och alla verkstadens steg, snabb ugn, extra ugnsplats och dubbla mynt för alltid": "Alle vormen, glazuren en fases van de werkplaats, een snelle oven, een extra ovenplek en dubbele munten voor altijd"
   }
 };

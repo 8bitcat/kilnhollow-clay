@@ -371,6 +371,14 @@ export default {
     "Blad": "Feuilles",
     "{0} med {1}": "{0} à {1}",
     "Saknar mönster": "Motif manquant",
-    "Nytt: mönster! Välj Stämpel när du glaserar.": "Nouveau : les motifs ! Choisis Tampon quand tu émailles."
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "Nouveau : les motifs ! Choisis Tampon quand tu émailles.",
+    "Mugg": "Tasse",
+    "Tallrik": "Assiette",
+    "Kanna": "Pichet",
+    "Tehuset": "Salon de thé",
+    "Byborna dricker te ur dina koppar på torget och betalar även när du är borta. Muggar, tallrikar och kannor": "Les villageois boivent le thé dans tes tasses et paient même en ton absence. Tasses, assiettes et pichets",
+    "Sida {0}/{1}": "Page {0}/{1}",
+    "+{0} mynt från Tehuset": "+{0} pièces du salon de thé",
+    "Alla former, glasyrer och alla verkstadens steg, snabb ugn, extra ugnsplats och dubbla mynt för alltid": "Toutes les formes, tous les émaux et toutes les étapes de l'atelier, four rapide, une place de four en plus et pièces doublées pour toujours"
   }
 };

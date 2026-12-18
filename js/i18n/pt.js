@@ -371,6 +371,14 @@ export default {
     "Blad": "Folhas",
     "{0} med {1}": "{0} com {1}",
     "Saknar mönster": "Falta o padrão",
-    "Nytt: mönster! Välj Stämpel när du glaserar.": "Novo: padrões! Escolha Carimbo ao esmaltar."
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "Novo: padrões! Escolha Carimbo ao esmaltar.",
+    "Mugg": "Caneca",
+    "Tallrik": "Prato",
+    "Kanna": "Jarra",
+    "Tehuset": "Casa de chá",
+    "Byborna dricker te ur dina koppar på torget och betalar även när du är borta. Muggar, tallrikar och kannor": "Os moradores tomam chá nas suas canecas e pagam mesmo quando você não está. Canecas, pratos e jarras",
+    "Sida {0}/{1}": "Página {0}/{1}",
+    "+{0} mynt från Tehuset": "+{0} moedas da casa de chá",
+    "Alla former, glasyrer och alla verkstadens steg, snabb ugn, extra ugnsplats och dubbla mynt för alltid": "Todas as formas, esmaltes e etapas da oficina, forno rápido, uma vaga extra no forno e moedas em dobro para sempre"
   }
 };

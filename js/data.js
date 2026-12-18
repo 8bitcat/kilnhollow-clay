@@ -1,4 +1,4 @@
-// Spelets data: formerna man drejar, glasyrerna, verkstadens fem steg, byborna och ekonomin.
+// Spelets data: formerna man drejar, glasyrerna, verkstadens sex steg, byborna och ekonomin.
 // Allt som balanseras står här, så att en justering bara görs på ett ställe.
 
 // ---------- formerna ----------
@@ -11,6 +11,10 @@ export const FORMS = [
   { id: 'tekanna', name: 'Tekanna', rows: 11, clay: 3, base: 48, stage: 2, prof: [[0, 0.55], [0.35, 0.86], [0.72, 0.72], [0.88, 0.42], [1, 0.36]] },
   { id: 'lykta', name: 'Lykta', rows: 13, clay: 3, base: 56, stage: 3, prof: [[0, 0.6], [0.78, 0.6], [0.84, 0.48], [1, 0.22]] },
   { id: 'urna', name: 'Urna', rows: 16, clay: 4, base: 90, stage: 4, prof: [[0, 0.4], [0.14, 0.52], [0.5, 0.92], [0.8, 0.52], [0.9, 0.44], [1, 0.66]] },
+  // s8: Tehusets former (steg 6). late = visas i krukboken först när Tehuset är byggt.
+  { id: 'mugg', name: 'Mugg', rows: 8, clay: 1, base: 28, stage: 6, late: true, prof: [[0, 0.5], [0.12, 0.54], [1, 0.58]] },
+  { id: 'tallrik', name: 'Tallrik', rows: 4, clay: 2, base: 36, stage: 6, late: true, prof: [[0, 0.55], [0.5, 0.84], [1, 0.98]] },
+  { id: 'kanna', name: 'Kanna', rows: 13, clay: 3, base: 66, stage: 6, late: true, prof: [[0, 0.52], [0.4, 0.74], [0.8, 0.48], [1, 0.58]] },
 ];
 export const FORM = Object.fromEntries(FORMS.map((f) => [f.id, f]));
 export const MAX_ROWS = 16;
@@ -42,7 +46,7 @@ export const GLAZE = Object.fromEntries(GLAZES.map((g) => [g.id, g]));
 export const CLAY_COL = 0xa8673f;          // obränd lera
 export const CLAY_FIRED = 0xb8704a;        // bränd lera utan glasyr (terrakotta)
 
-// ---------- verkstadens fem steg ----------
+// ---------- verkstadens sex steg ----------
 // slots = platser i ugnen, fire = sekunder per bränning, zone = bredden på den gröna zonen i ugnen,
 // shelf = hyllans tak, orders = beställningar på tavlan, cost/stars = priset för att bygga steget.
 export const STAGES = [
@@ -51,7 +55,11 @@ export const STAGES = [
   { n: 3, id: 'drejskivor', name: 'Två drejskivor', cost: 750, stars: 45, slots: 2, fire: 30, zone: 0.24, shelf: 5, orders: 3, desc: 'Lärlingen Pip drejar skålar åt dig, även när du är borta. Lyktor' },
   { n: 4, id: 'fonsterhylla', name: 'Fönsterhyllan', cost: 1500, stars: 85, slots: 3, fire: 28, zone: 0.26, shelf: 8, orders: 4, desc: 'Större hylla, tre platser i ugnen och borgmästarens urnor' },
   { n: 5, id: 'galleri', name: 'Galleriet', cost: 2800, stars: 140, slots: 3, fire: 25, zone: 0.28, shelf: 8, orders: 4, desc: 'Ställ ut dina finaste krukor – besökarna betalar även när du är borta. Guldkant' },
+  { n: 6, id: 'tehus', name: 'Tehuset', cost: 4500, stars: 220, slots: 3, fire: 22, zone: 0.3, shelf: 8, orders: 4, desc: 'Byborna dricker te ur dina koppar på torget och betalar även när du är borta. Muggar, tallrikar och kannor' },
 ];
+// s8: Tehuset – mynt per timme (mer ju fler muggar, tallrikar, kannor och tekannor man har lämnat), högst 8 timmar
+export const TEHUS_RATE = 30, TEHUS_PER = 2, TEHUS_MAX_WARE = 40, TEHUS_CAP_H = 8;
+export const TEA_FORMS = ['mugg', 'tallrik', 'kanna', 'tekanna'];
 export const FIRST_FIRE = 12;              // första bränningen går fort (ugnen är förvärmd)
 export const PIP_EVERY = 150;              // sekunder per skål som lärlingen drejar
 // s7 (rapporten 18 dec): lär upp Pip – fyra steg snabbare (och lite bättre krukor) och fler former, mot mynt
@@ -94,6 +102,9 @@ export const REASONS = {
   tekanna: ['till igelkottarnas kalas', 'till söndagsteet', 'till farmor'],
   lykta: ['till höstmarknaden', 'till trappan', 'till kvällspromenaden'],
   urna: ['till rådhuset', 'till torgets fontän', 'till byns jubileum'],
+  mugg: ['till morgonkaffet', 'till Tehuset', 'till varm choklad'],
+  tallrik: ['till söndagsmiddagen', 'till Tehusets bullar', 'till kakfatet'],
+  kanna: ['till saften', 'till Tehusets mjölk', 'till trädgårdsfesten'],
 };
 
 // ---------- belöningarna ----------

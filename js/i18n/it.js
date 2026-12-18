@@ -371,6 +371,14 @@ export default {
     "Blad": "Foglie",
     "{0} med {1}": "{0} a {1}",
     "Saknar mönster": "Manca il motivo",
-    "Nytt: mönster! Välj Stämpel när du glaserar.": "Novità: motivi! Scegli Timbro quando smalti."
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "Novità: motivi! Scegli Timbro quando smalti.",
+    "Mugg": "Tazza",
+    "Tallrik": "Piatto",
+    "Kanna": "Brocca",
+    "Tehuset": "Casa del tè",
+    "Byborna dricker te ur dina koppar på torget och betalar även när du är borta. Muggar, tallrikar och kannor": "Gli abitanti bevono il tè nelle tue tazze e pagano anche quando non ci sei. Tazze, piatti e brocche",
+    "Sida {0}/{1}": "Pagina {0}/{1}",
+    "+{0} mynt från Tehuset": "+{0} monete dalla casa del tè",
+    "Alla former, glasyrer och alla verkstadens steg, snabb ugn, extra ugnsplats och dubbla mynt för alltid": "Tutte le forme, gli smalti e le fasi della bottega, forno veloce, un posto in più nel forno e monete doppie per sempre"
   }
 };

@@ -358,6 +358,14 @@ export default {
     "Blad": "Daun",
     "{0} med {1}": "{0} motif {1}",
     "Saknar mönster": "Motif belum ada",
-    "Nytt: mönster! Välj Stämpel när du glaserar.": "Baru: motif! Pilih Stempel saat memberi glasir."
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "Baru: motif! Pilih Stempel saat memberi glasir.",
+    "Mugg": "Cangkir",
+    "Tallrik": "Piring",
+    "Kanna": "Kendi",
+    "Tehuset": "Rumah teh",
+    "Byborna dricker te ur dina koppar på torget och betalar även när du är borta. Muggar, tallrikar och kannor": "Warga minum teh dari cangkirmu di pasar dan tetap membayar saat kamu pergi. Cangkir, piring, dan kendi",
+    "Sida {0}/{1}": "Hal. {0}/{1}",
+    "+{0} mynt från Tehuset": "+{0} koin dari rumah teh",
+    "Alla former, glasyrer och alla verkstadens steg, snabb ugn, extra ugnsplats och dubbla mynt för alltid": "Semua bentuk, glasir, dan tahap studio, tungku cepat, slot tungku ekstra, dan koin ganda selamanya"
   }
 };

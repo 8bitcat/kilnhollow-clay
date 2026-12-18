@@ -371,6 +371,14 @@ export default {
     "Blad": "Hojas",
     "{0} med {1}": "{0} con {1}",
     "Saknar mönster": "Falta el dibujo",
-    "Nytt: mönster! Välj Stämpel när du glaserar.": "¡Nuevo: dibujos! Elige Sello al esmaltar."
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "¡Nuevo: dibujos! Elige Sello al esmaltar.",
+    "Mugg": "Taza",
+    "Tallrik": "Plato",
+    "Kanna": "Jarra",
+    "Tehuset": "Casa de té",
+    "Byborna dricker te ur dina koppar på torget och betalar även när du är borta. Muggar, tallrikar och kannor": "Los vecinos toman té en tus tazas en la plaza y pagan aunque no estés. Tazas, platos y jarras",
+    "Sida {0}/{1}": "Página {0}/{1}",
+    "+{0} mynt från Tehuset": "+{0} monedas de la casa de té",
+    "Alla former, glasyrer och alla verkstadens steg, snabb ugn, extra ugnsplats och dubbla mynt för alltid": "Todas las formas, esmaltes y etapas del taller, horno rápido, un hueco extra en el horno y monedas dobles para siempre"
   }
 };

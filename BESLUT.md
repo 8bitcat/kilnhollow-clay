@@ -160,3 +160,10 @@
   ha ett mönster («Blå vas med prickar»), som betalar 1,5 gånger. Mönstret känns igen ur rutorna (pottery.js patternOf),
   och «Färgen stämmer» kräver det. Första mönsterbeställningen förklaras med en rad på tavlan. Krukbokens
   mönstersidor ingår inte (boken har ingen plats kvar på höjden); mönstren syns på krukorna, i galleriet och i delningsbilden.
+- 2026-12-18 s8 Steg 6 Tehuset: 4 500 mynt och 220 stjärnor. Ger muggen (handtag), tallriken och kannan (handtag och
+  pip), som syns i drejvalet (nu 3×3) och på en andra sida i krukboken (sex former per sida, «Sida 1/2»). Tehuset står
+  på torget med skylt och ett bord med ångande muggar; knappen «Tehuset +N» samlar 30 mynt i timmen plus 2 för varje
+  lämnad mugg, tallrik, kanna eller tekanna (högst 40), i högst 8 timmar, även när appen är stängd. Byggstigen har
+  sex stenar. «Allt direkt» ger steg 6 som alla andra steg; texten i spelet säger nu «alla verkstadens steg» i stället
+  för «fem steg» (köpets texter i App Store Connect nämner inget antal). Butikstexten för 1.1 säger fem steg, vilket
+  stämmer med bygget 1.1 (2); steg 6 kommer som självuppdatering.

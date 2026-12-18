@@ -110,12 +110,14 @@ const TILT = 0.2;
 const LIGHT = (() => { const v = [-0.55, 0.5, 0.67], l = Math.hypot(...v); return v.map((a) => a / l); })();
 const HALF = (() => { const v = [LIGHT[0], LIGHT[1], LIGHT[2] + 1], l = Math.hypot(...v); return v.map((a) => a / l); })();
 
+// handtag och pipar sticker ut till vänster/höger (s8: muggen och kannan har handtag till höger, kannan en pip till vänster)
+const EXTRA = { tekanna: [7, 8], urna: [4, 4], mugg: [0, 6], kanna: [3, 6] };
 function geo(form, prof) {
   const f = FORM[form], rows = f.rows, H = rows * RH;
   const closed = form === 'tekanna' || form === 'lykta';
   const rb = radiusAt(prof, 0.5), rt = radiusAt(prof, H - 0.5);
   const d = TILT * rb, e = TILT * rt;
-  const extraL = form === 'tekanna' ? 7 : form === 'urna' ? 4 : 0, extraR = form === 'tekanna' ? 8 : form === 'urna' ? 4 : 0;
+  const [extraL, extraR] = EXTRA[form] || [0, 0];   // plats för handtag och pip utanför krukan
   const pad = closed ? 4 : 0;
   const HT = Math.ceil(H + d + e) + pad + 1;
   return { f, rows, H, closed, rt, d, e, extraL, extraR, W: 2 * HW + extraL + extraR, HT, ox: HW + extraL };
@@ -193,6 +195,12 @@ function decos(form, prof, g) {
     cap(0, H + g.e + 1.2, 0, H + g.e + 2.2, 1.8);
   } else if (form === 'lykta') {
     cap(-2.2, H + g.e + 1, 2.2, H + g.e + 1, 1); cap(0, H + g.e + 1, 0, H + g.e + 3, 1);
+  } else if (form === 'mugg' || form === 'kanna') {
+    // s8: ett C-format handtag till höger; kannan har också en pip i kanten till vänster
+    const top = H * (form === 'mugg' ? 0.82 : 0.7), bot = H * (form === 'mugg' ? 0.22 : 0.3), out = form === 'mugg' ? 3.6 : 4.2;
+    const rT = radiusAt(prof, top), rB = radiusAt(prof, bot), rr = Math.max(rT, rB) + out;
+    cap(rT - 0.6, top, rr, top - 0.8, 1.1); cap(rr, top - 0.8, rr, bot + 0.8, 1.1); cap(rr, bot + 0.8, rB - 0.6, bot, 1.1);
+    if (form === 'kanna') { const rt = radiusAt(prof, H - 0.5); cap(-rt + 0.4, H - 1.2, -rt - 2.2, H + 0.6, 1.2, 0.8); }
   } else if (form === 'urna') {
     for (const s of [-1, 1]) {
       const hy = H * 0.78, r = radiusAt(prof, hy);

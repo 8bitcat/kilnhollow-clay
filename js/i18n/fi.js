@@ -371,6 +371,14 @@ export default {
     "Blad": "Lehdet",
     "{0} med {1}": "{0}, {1}",
     "Saknar mönster": "Kuvio puuttuu",
-    "Nytt: mönster! Välj Stämpel när du glaserar.": "Uutta: kuviot! Valitse Leimasin lasittaessa."
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "Uutta: kuviot! Valitse Leimasin lasittaessa.",
+    "Mugg": "Muki",
+    "Tallrik": "Lautanen",
+    "Kanna": "Kannu",
+    "Tehuset": "Teetupa",
+    "Byborna dricker te ur dina koppar på torget och betalar även när du är borta. Muggar, tallrikar och kannor": "Kyläläiset juovat teetä kupeistasi torilla ja maksavat silloinkin, kun olet poissa. Mukit, lautaset ja kannut",
+    "Sida {0}/{1}": "Sivu {0}/{1}",
+    "+{0} mynt från Tehuset": "+{0} kolikkoa teetuvasta",
+    "Alla former, glasyrer och alla verkstadens steg, snabb ugn, extra ugnsplats och dubbla mynt för alltid": "Kaikki muodot, lasitteet ja verstaan vaiheet, nopea uuni, lisäpaikka uunissa ja tuplakolikot ikuisesti"
   }
 };

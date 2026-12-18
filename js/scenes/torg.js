@@ -6,7 +6,7 @@ import { ui, btn, txt, tw, wrap, fit, toast, plank, note, dim, ICONS, INK, INK_S
 import { marketBg, drawStall, drawAt, drawStanding, villagerSprite, animalSprite, bubble, selout, PAL, stars as drawStars } from '../art.js';
 import { potSprite, miniPot } from '../pottery.js';
 import { VILLAGER, GLAZE, FORM, CLAY_PACK, CLAY_PRICE } from '../data.js';
-import { bestFor, deliver, sellRest, potFits, endDay, priceOf, buyClay, shelfCap, rushLeft, clock, LETTER_GIFT } from '../state.js';
+import { bestFor, deliver, sellRest, potFits, endDay, priceOf, buyClay, shelfCap, rushLeft, clock, LETTER_GIFT, tehusOpen, tehusPending, collectTehus } from '../state.js';
 import { drawHud, hudClick } from '../hud.js';
 import { hint, drawClemmie } from '../clemmie.js';
 import { orderText } from './verkstad.js';
@@ -126,6 +126,19 @@ export function makeTorg(G) {
     draw(ctx) {
       ctx.drawImage(marketBg(), 0, 0);
       drawHud(ctx, s, G);
+      // s8: Tehuset – en skylt på första huset och ett bord med koppar som ångar
+      if (tehusOpen(s)) {
+        const T = PAL.tra, c6 = (c) => '#' + c.toString(16).padStart(6, '0'), R = (x, y, w, h, c) => { ctx.fillStyle = c6(c); ctx.fillRect(x, y, w, h); };
+        const sw = tw(t('Tehuset')) + 8;
+        R(31 - (sw >> 1), 74, sw, 11, selout(T[1])); R(32 - (sw >> 1), 75, sw - 2, 9, T[1]); R(32 - (sw >> 1), 75, sw - 2, 1, T[0]);
+        txt(ctx, t('Tehuset'), 31, 77, PAPER, { align: 'center', shadow: '#56321e' });
+        ctx.fillStyle = 'rgba(30,26,20,.26)'; ctx.fillRect(14, 113, 36, 2);
+        R(15, 104, 34, 3, selout(T[2])); R(16, 104, 32, 2, T[1]); R(18, 107, 2, 6, T[3]); R(44, 107, 2, 6, T[3]);
+        for (const [cx, g] of [[22, 'bla'], [31, 'ockra'], [40, 'rod']]) {
+          const cup = miniPot('mugg', g); ctx.drawImage(cup, cx - (cup.width >> 1), 104 - cup.height);
+          const k = (tm * 0.8 + cx * 0.13) % 1; ctx.fillStyle = `rgba(255,248,236,${(0.7 * (1 - k)).toFixed(2)})`; ctx.fillRect(cx + Math.round(Math.sin((tm + cx) * 3)), 96 - Math.round(k * 8), 1, 2);
+        }
+      }
       // ståndet med hyllans krukor
       drawStall(ctx, 96, 104, 180);
       txt(ctx, fit(t('Kilnhollows krukor'), 116), 186, 117, PAPER, { align: 'center', shadow: '#56321e' });
@@ -187,6 +200,7 @@ export function makeTorg(G) {
       btn(ctx, 'lera', 320, 184, 60, 24, t('Lera +{0}', CLAY_PACK), { style: 'clay', font: SMALL, icon: ICONS.clay, sub: t('{0} mynt', CLAY_PRICE), disabled: s.coins < CLAY_PRICE });
       // knappar
       btn(ctx, 'hem', 4, 186, 74, 24, t('Verkstan'), { style: 'wood', font: SMALL, icon: ICONS.back });
+      if (tehusOpen(s)) { const n = tehusPending(s); btn(ctx, 'tehus', 4, 130, 74, 24, t('Tehuset'), { style: n > 0 ? 'gold' : 'wood', font: SMALL, icon: ICONS.coin, sub: '+' + n, disabled: n < 1 }); }   // s8
       const rest = s.shelf.filter((p) => !s.orders.some((o) => potFits(p, o)));
       if (rest.length) btn(ctx, 'salj', 4, 158, 74, 24, t('Sälj {0}', rest.length), { style: 'gold', font: SMALL, icon: ICONS.coin, sub: '+' + rest.reduce((a, p) => a + Math.max(2, Math.round(priceOf(p).coins * 0.5)), 0) });
       // effekter
@@ -239,6 +253,7 @@ export function makeTorg(G) {
       if (hudClick(G, r)) return;
       if (id.startsWith('v:')) tapVillager(r.data);
       else if (id === 'hem') { play('click'); G.goto('verkstad'); }
+      else if (id === 'tehus') { const n = collectTehus(s); if (n) { play('kassa'); G.st8('tehus_samla'); G.hudLag.coins += n; for (let k = 0; k < 5; k++) coinsFx.push({ kind: 'coins', amt: n / 5, x0: 41 - k * 2, y0: 130, x1: 71, y1: 7, t: -k * 0.07 }); say(t('+{0} mynt från Tehuset', n)); G.persist(); } }   // s8
       else if (id === 'salj') { const res = sellRest(s); if (res.n) { play('kassa'); say(t('{0} krukor sålda för {1} mynt', res.n, res.coins)); G.persist(); } }
       else if (id === 'lera') { if (buyClay(s)) { play('mynt'); say(t('+{0} lera', CLAY_PACK)); G.persist(); } }
       else if (id === '__disabled' && r.data?.id === 'lera') { play('fel'); say(t('Lera kostar {0} mynt', CLAY_PRICE)); }

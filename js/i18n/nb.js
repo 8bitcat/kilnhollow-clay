@@ -371,6 +371,14 @@ export default {
     "Blad": "Blader",
     "{0} med {1}": "{0} med {1}",
     "Saknar mönster": "Mangler mønster",
-    "Nytt: mönster! Välj Stämpel när du glaserar.": "Nytt: mønster! Velg Stempel når du glaserer."
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "Nytt: mønster! Velg Stempel når du glaserer.",
+    "Mugg": "Krus",
+    "Tallrik": "Tallerken",
+    "Kanna": "Mugge",
+    "Tehuset": "Tehuset",
+    "Byborna dricker te ur dina koppar på torget och betalar även när du är borta. Muggar, tallrikar och kannor": "Bygdefolket drikker te av koppene dine på torget og betaler selv når du er borte. Krus, tallerkener og mugger",
+    "Sida {0}/{1}": "Side {0}/{1}",
+    "+{0} mynt från Tehuset": "+{0} mynter fra Tehuset",
+    "Alla former, glasyrer och alla verkstadens steg, snabb ugn, extra ugnsplats och dubbla mynt för alltid": "Alle former, glasurer og alle verkstedets trinn, rask ovn, ekstra ovnsplass og doble mynter for alltid"
   }
 };

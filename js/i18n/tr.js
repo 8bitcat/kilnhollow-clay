@@ -358,6 +358,14 @@ export default {
     "Blad": "Yapraklar",
     "{0} med {1}": "{0}, {1} desenli",
     "Saknar mönster": "Desen eksik",
-    "Nytt: mönster! Välj Stämpel när du glaserar.": "Yeni: desenler! Sırlarken Damga'yı seç."
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "Yeni: desenler! Sırlarken Damga'yı seç.",
+    "Mugg": "Kupa",
+    "Tallrik": "Tabak",
+    "Kanna": "Sürahi",
+    "Tehuset": "Çay evi",
+    "Byborna dricker te ur dina koppar på torget och betalar även när du är borta. Muggar, tallrikar och kannor": "Köylüler meydanda senin fincanlarından çay içer ve sen yokken bile öder. Kupalar, tabaklar ve sürahiler",
+    "Sida {0}/{1}": "Sayfa {0}/{1}",
+    "+{0} mynt från Tehuset": "Çay evinden +{0} para",
+    "Alla former, glasyrer och alla verkstadens steg, snabb ugn, extra ugnsplats och dubbla mynt för alltid": "Tüm biçimler, sırlar ve atölyenin tüm aşamaları, hızlı fırın, ekstra fırın yeri ve sonsuza dek çift altın"
   }
 };
