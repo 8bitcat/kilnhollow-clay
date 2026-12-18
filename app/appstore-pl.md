@@ -7,7 +7,7 @@ Kilnhollow: Clay & Kiln
 
 **Subtitle**
 ```
-Przytulna pracownia ceramiki
+Prowadź wiejską pracownię
 ```
 
 **Promotional Text**
@@ -47,11 +47,13 @@ Stworzone przez 8bitcat.
 
 **Keywords**
 ```
-ceramika,garncarstwo,glina,garncarz,piec,szkliwo,rękodzieło,wioska,zwierzęta,relaks,pixel,offline
+ceramika,garncarz,koło,szkliwo,pracownia,wioska,zwierzęta,relaks,targ,zamówienia,rękodzieło,glina
 ```
 
 **What's New**
 ```
+Nowe jarmarki po zimowym: jarmark wiosenny i jarmark weekendowy co dwa tygodnie, z gośćmi i nowym szkliwem. Worek gliny: 60 gliny, gdy jej zabraknie.
+Naucz Pipa nowych kształtów, pilne zamówienia za podwójne monety, udostępniaj najpiękniejsze naczynia jako obraz, podsumowanie po powrocie, nowy przewodnik i wiele nowych animacji.
 Zimowy jarmark: śnieg w Kilnhollow, codziennie zimowy prezent i zimowe zadanie, a po pięciu dniach szkliwo seledyn.
 Game Center z rankingami i 16 osiągnięciami.
 Gra jest teraz dostępna w 15 językach.

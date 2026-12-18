@@ -7,7 +7,7 @@ Kilnhollow: Clay & Kiln
 
 **Subtitle**
 ```
-Tourne, émaille et cuis
+Ta poterie dans un village
 ```
 
 **Promotional Text**
@@ -47,11 +47,13 @@ Créé par 8bitcat.
 
 **Keywords**
 ```
-poterie,céramique,argile,tour,émail,four,artisanat,village,animaux,relaxant,cosy,pixel,hors ligne
+poterie,céramique,potier,tour,émail,atelier,village,animaux,cosy,marché,commandes,artisanat
 ```
 
 **What's New**
 ```
+Nouveaux marchés après le marché d'hiver : un marché de printemps et un marché du week-end toutes les deux semaines, avec des visiteurs et un nouvel émail. Sac d'argile : 60 argile quand tu en manques.
+Apprends de nouvelles formes à Pip, commandes urgentes à pièces doublées, partage tes plus beaux pots en image, un résumé à ton retour, un nouveau guide et plein de nouvelles animations.
 Marché d'hiver : de la neige à Kilnhollow, un cadeau d'hiver et une mission d'hiver chaque jour, et l'émail céladon après cinq jours.
 Game Center avec des classements et 16 succès.
 Le jeu est désormais disponible en 15 langues.

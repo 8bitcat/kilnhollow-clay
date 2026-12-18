@@ -7,7 +7,7 @@ Kilnhollow: Clay & Kiln
 
 **Subtitle**
 ```
-Draai, glazuur en bak potten
+Runt je eigen pottenbakkerij
 ```
 
 **Promotional Text**
@@ -47,11 +47,13 @@ Gemaakt door 8bitcat.
 
 **Keywords**
 ```
-pottenbakken,keramiek,klei,oven,draaischijf,glazuur,aardewerk,ambacht,dorp,dieren,ontspannend,pixel
+pottenbakken,keramiek,draaischijf,glazuur,werkplaats,dorp,dieren,gezellig,markt,bestellingen,klei
 ```
 
 **What's New**
 ```
+Nieuwe markten na de wintermarkt: een lentemarkt en om de week een weekendmarkt, met gasten en een nieuw glazuur. Zak klei: 60 klei als je zonder zit.
+Leer Pip nieuwe vormen, spoedbestellingen met dubbele munten, deel je mooiste potten als afbeelding, een welkom-terug-overzicht, een nieuwe uitleg en veel nieuwe animaties.
 Wintermarkt: sneeuw in Kilnhollow, elke dag een wintercadeau en een winteropdracht, en het seladon-glazuur na vijf dagen.
 Game Center met ranglijsten en 16 prestaties.
 De game is nu beschikbaar in 15 talen.

@@ -7,7 +7,7 @@ Kilnhollow: Clay & Kiln
 
 **Subtitle**
 ```
-Drei, glaser og brenn potter
+Ditt koselige keramikkverksted
 ```
 
 **Promotional Text**
@@ -47,11 +47,13 @@ Laget av 8bitcat.
 
 **Keywords**
 ```
-keramikk,pottemaker,leire,dreie,glasur,ovn,koselig,landsby,dyr,avslappende,piksel,håndverk,offline
+keramikk,pottemaker,dreieskive,glasur,verksted,landsby,dyr,koselig,marked,bestillinger,håndverk
 ```
 
 **What's New**
 ```
+Nye markeder etter vintermarkedet: et vårmarked og et helgemarked annenhver uke, med gjester og en ny glasur. Leirsekk: 60 leire når leiren tar slutt.
+Lær Pip nye former, hasteordrer med doble mynter, del de fineste krukkene som bilde, en velkommen tilbake-oversikt, en ny guide og mange nye animasjoner.
 Vintermarked: snø i Kilnhollow, en vintergave og et vinteroppdrag hver dag, og seladonglasuren etter fem dager.
 Game Center med ledertavler og 16 prestasjoner.
 Spillet finnes nå på 15 språk.

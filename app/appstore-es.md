@@ -7,7 +7,7 @@ Kilnhollow: Clay & Kiln
 
 **Subtitle**
 ```
-Tornea, esmalta y cuece
+Tu taller de alfarería
 ```
 
 **Promotional Text**
@@ -47,11 +47,13 @@ Hecho por 8bitcat.
 
 **Keywords**
 ```
-alfarería,cerámica,arcilla,barro,torno,esmalte,horno,manualidades,pueblo,animales,relajante,pixel
+alfarería,cerámica,alfarero,torno,esmalte,taller,pueblo,animales,relajante,mercado,pedidos,arcilla
 ```
 
 **What's New**
 ```
+Nuevos mercados tras el de invierno: un mercado de primavera y un mercado del finde cada dos semanas, con visitas y un esmalte nuevo. Saco de arcilla: 60 de arcilla cuando se acaba.
+Enseña formas nuevas a Pip, pedidos urgentes con monedas dobles, comparte tus mejores piezas como imagen, un resumen al volver, una guía nueva y muchas animaciones nuevas.
 Mercado de invierno: nieve en Kilnhollow, cada día un regalo invernal y una misión invernal, y el esmalte celadón tras cinco días.
 Game Center con clasificaciones y 16 logros.
 El juego ya está disponible en 15 idiomas.

@@ -7,7 +7,7 @@ Kilnhollow: Clay & Kiln
 
 **Subtitle**
 ```
-Çömlek yap, sırla ve pişir
+Köyün şirin çömlek atölyesi
 ```
 
 **Promotional Text**
@@ -47,11 +47,13 @@ Hesap yok, reklam yok. Çevrimdışı oynanır. İsteğe bağlı tek seferlik al
 
 **Keywords**
 ```
-çömlek,seramik,kil,çömlekçi,fırın,sır,el sanatları,köy,hayvanlar,rahatlatıcı,piksel,çevrimdışı
+çömlek,seramik,çömlekçi,çark,sır,atölye,köy,hayvanlar,rahatlatıcı,pazar,sipariş,el sanatı,kil
 ```
 
 **What's New**
 ```
+Kış Pazarı'ndan sonra yeni pazarlar: Bahar Pazarı ve iki haftada bir Hafta Sonu Pazarı, misafirler ve yeni bir sır. Kil torbası: kil bitince 60 kil.
+Pip'e yeni şekiller öğret, çift paralı acil siparişler, en güzel çömleklerini resim olarak paylaş, dönüş özeti, yeni bir rehber ve birçok yeni animasyon.
 Kış Pazarı: Kilnhollow'a kar yağıyor, her gün bir kış hediyesi ve bir kış görevi, beş günün sonunda seladon sırrı.
 Sıralamalar ve 16 başarımla Game Center.
 Oyun artık 15 dilde.

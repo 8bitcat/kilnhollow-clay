@@ -7,7 +7,7 @@ Kilnhollow: Clay & Kiln
 
 **Subtitle**
 ```
-Modella, smalta e cuoci vasi
+La tua bottega di ceramica
 ```
 
 **Promotional Text**
@@ -47,11 +47,13 @@ Creato da 8bitcat.
 
 **Keywords**
 ```
-ceramica,argilla,vasi,tornio,forno,smalto,vasaio,artigianato,villaggio,animali,rilassante,pixel
+ceramica,vasaio,tornio,smalto,bottega,laboratorio,villaggio,animali,rilassante,mercato,ordini
 ```
 
 **What's New**
 ```
+Nuovi mercati dopo quello d'inverno: un mercato di primavera e un mercato del weekend ogni due settimane, con ospiti e un nuovo smalto. Sacco d'argilla: 60 argilla quando finisce.
+Insegna nuove forme a Pip, ordini urgenti con monete doppie, condividi i tuoi vasi più belli come immagine, un riepilogo al ritorno, una nuova guida e tante nuove animazioni.
 Mercatino d'inverno: neve a Kilnhollow, un regalo d'inverno e una sfida d'inverno ogni giorno, e lo smalto celadon dopo cinque giorni.
 Game Center con classifiche e 16 obiettivi.
 Il gioco ora è disponibile in 15 lingue.

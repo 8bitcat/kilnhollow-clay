@@ -9,7 +9,7 @@ Kilnhollow: Clay & Kiln
 
 **Subtitle**
 ```
-Throw, glaze & fire cozy pots
+Run a cozy potter's workshop
 ```
 
 **Promotional Text**
@@ -49,7 +49,7 @@ Made by 8bitcat.
 
 **Keywords**
 ```
-pottery,ceramics,clay,kiln,wheel,glaze,craft,village,animals,relaxing,pixel,shop,offline,simulator
+pottery,ceramic,potter,wheel,glaze,workshop,tycoon,village,animal,cozy,market,orders,gallery,craft
 ```
 
 **Support URL**
@@ -64,6 +64,8 @@ https://8bitcat.github.io/kilnhollow-clay/
 
 **What's New**
 ```
+New markets after the Winter Market: a Spring Market and a Weekend Market every other week, with guests and a new glaze. Clay Bag: 60 clay whenever you run out.
+Teach Pip new shapes, rush orders for double coins, share your best pots as a picture, a welcome-back summary, a new guide that follows your first pot and lots of new animations.
 Winter Market: snow in Kilnhollow, a winter gift and a winter task every day, and the celadon glaze after five days.
 Game Center with leaderboards and 16 achievements.
 The game is now available in 15 languages.

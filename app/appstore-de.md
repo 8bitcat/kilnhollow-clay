@@ -7,7 +7,7 @@ Kilnhollow: Clay & Kiln
 
 **Subtitle**
 ```
-Gemütlich töpfern & brennen
+Führe eine Töpferwerkstatt
 ```
 
 **Promotional Text**
@@ -47,11 +47,13 @@ Gemacht von 8bitcat.
 
 **Keywords**
 ```
-töpfern,töpferei,keramik,ton,glasur,töpferscheibe,ofen,handwerk,dorf,tiere,entspannend,pixel,offline
+töpfern,töpferei,keramik,glasur,töpferscheibe,werkstatt,dorf,tiere,gemütlich,markt,laden,handwerk
 ```
 
 **What's New**
 ```
+Neue Märkte nach dem Wintermarkt: ein Frühlingsmarkt und alle zwei Wochen ein Wochenendmarkt, mit Gästen und einer neuen Glasur. Tonsack: 60 Ton, wenn er ausgeht.
+Bring Pip neue Formen bei, eilige Bestellungen mit doppelten Münzen, teile deine schönsten Töpfe als Bild, ein Willkommen-zurück-Überblick, eine neue Anleitung und viele neue Animationen.
 Wintermarkt: Schnee in Kilnhollow, jeden Tag ein Wintergeschenk und ein Winterauftrag, und nach fünf Tagen die Glasur Seladon.
 Game Center mit Bestenlisten und 16 Erfolgen.
 Das Spiel gibt es jetzt in 15 Sprachen.

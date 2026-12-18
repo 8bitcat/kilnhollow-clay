@@ -7,7 +7,7 @@ Kilnhollow: Clay & Kiln
 
 **Subtitle**
 ```
-Bentuk, glasir & bakar gerabah
+Kelola bengkel gerabah desa
 ```
 
 **Promotional Text**
@@ -47,11 +47,13 @@ Dibuat oleh 8bitcat.
 
 **Keywords**
 ```
-gerabah,keramik,tanah liat,tembikar,tungku,glasir,kerajinan,desa,hewan,santai,piksel,offline,cozy
+gerabah,keramik,tembikar,roda,glasir,bengkel,desa,hewan,santai,pasar,pesanan,kerajinan,tanah liat
 ```
 
 **What's New**
 ```
+Pasar baru setelah Pasar Musim Dingin: Pasar Musim Semi dan Pasar Akhir Pekan tiap dua minggu, dengan tamu dan glasir baru. Karung tanah liat: 60 tanah liat saat habis.
+Ajari Pip bentuk baru, pesanan mendesak dengan koin ganda, bagikan pot terbaikmu sebagai gambar, ringkasan saat kembali, panduan baru, dan banyak animasi baru.
 Pasar Musim Dingin: salju di Kilnhollow, kado musim dingin dan misi musim dingin setiap hari, serta glasir seladon setelah lima hari.
 Game Center dengan papan peringkat dan 16 pencapaian.
 Game kini tersedia dalam 15 bahasa.

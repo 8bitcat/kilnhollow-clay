@@ -7,7 +7,7 @@ Kilnhollow: Clay & Kiln
 
 **Subtitle**
 ```
-Modele, esmalte e queime vasos
+Sua oficina de cerâmica
 ```
 
 **Promotional Text**
@@ -47,11 +47,13 @@ Feito pela 8bitcat.
 
 **Keywords**
 ```
-cerâmica,argila,olaria,oleiro,torno,forno,esmalte,vaso,artesanato,vila,animais,relaxante,pixel
+cerâmica,oleiro,torno,esmalte,oficina,vila,animais,relaxante,mercado,pedidos,artesanato,argila
 ```
 
 **What's New**
 ```
+Novas feiras depois da de inverno: uma feira da primavera e uma feira de fim de semana a cada duas semanas, com visitas e um esmalte novo. Saco de argila: 60 de argila quando acabar.
+Ensine formas novas a Pip, pedidos urgentes com moedas em dobro, compartilhe suas melhores peças como imagem, um resumo ao voltar, um guia novo e muitas animações novas.
 Feira de inverno: neve em Kilnhollow, um mimo de inverno e uma missão de inverno todo dia, e o esmalte celadon depois de cinco dias.
 Game Center com rankings e 16 conquistas.
 O jogo agora está disponível em 15 idiomas.

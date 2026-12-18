@@ -10,7 +10,7 @@ Kilnhollow: Clay & Kiln
 
 **Subtitle**
 ```
-Dreja, glasera, bränn krukor
+Driv byns mysiga krukverkstad
 ```
 
 **Promotional Text**
@@ -50,11 +50,13 @@ Gjort av 8bitcat.
 
 **Keywords**
 ```
-krukmakare,keramik,lera,ugn,drejskiva,glasyr,hantverk,by,djur,avkopplande,pixel,mysigt,offline
+krukmakare,keramik,drejskiva,glasyr,verkstad,by,djur,mysigt,marknad,beställningar,galleri,hantverk
 ```
 
 **What's New**
 ```
+Nya marknader efter vintermarknaden: Vårmarknaden och en Helgmarknad varannan vecka, med gäster och en ny glasyr. Lerpåse: 60 lera när leran tar slut.
+Lär upp Pip, brådskande beställningar med dubbla mynt, dela dina finaste krukor som bild, en välkommen tillbaka-ruta, en ny guide som följer första krukan och många nya animationer.
 Vintermarknaden: snö i Kilnhollow, en vintergåva och ett vinteruppdrag varje dag och seladonglasyren efter fem dagar.
 Game Center med topplistor och 16 prestationer.
 Spelet finns nu på 15 språk.

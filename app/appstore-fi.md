@@ -7,7 +7,7 @@ Kilnhollow: Clay & Kiln
 
 **Subtitle**
 ```
-Dreijaa, lasita ja polta
+Pyöritä kylän savipajaa
 ```
 
 **Promotional Text**
@@ -47,11 +47,13 @@ Tekijä: 8bitcat.
 
 **Keywords**
 ```
-keramiikka,savi,savenvalaja,dreija,lasite,uuni,kodikas,kylä,eläimet,rentouttava,pikseli,käsityö
+keramiikka,savenvalaja,dreija,lasite,paja,kylä,eläimet,rentouttava,tori,tilaukset,käsityö,savi
 ```
 
 **What's New**
 ```
+Uusia markkinoita talvimarkkinoiden jälkeen: kevätmarkkinat ja viikonloppumarkkinat joka toinen viikko, vieraita ja uusi lasite. Savisäkki: 60 savea, kun savi loppuu.
+Opeta Pipille uusia muotoja, kiiretilauksia tuplakolikoilla, jaa hienoimmat ruukkusi kuvana, tervetuloa takaisin -yhteenveto, uusi opas ja paljon uusia animaatioita.
 Talvimarkkinat: lunta Kilnhollowissa, talvilahja ja talvitehtävä joka päivä sekä seladon-lasite viiden päivän jälkeen.
 Game Center, jossa on tulostaulukot ja 16 saavutusta.
 Peli on nyt saatavilla 15 kielellä.

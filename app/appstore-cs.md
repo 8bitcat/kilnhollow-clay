@@ -7,7 +7,7 @@ Kilnhollow: Clay & Kiln
 
 **Subtitle**
 ```
-Toč, glazuj a vypaluj keramiku
+Veď vesnickou dílnu na hrnce
 ```
 
 **Promotional Text**
@@ -47,11 +47,13 @@ Vytvořilo 8bitcat.
 
 **Keywords**
 ```
-keramika,hrnčíř,hlína,hrnčířský kruh,glazura,pec,útulná,vesnice,zvířata,relax,pixel,řemeslo,offline
+keramika,hrnčíř,kruh,glazura,dílna,vesnice,zvířata,relax,trh,objednávky,řemeslo,hlína
 ```
 
 **What's New**
 ```
+Nové trhy po zimním: jarní trh a víkendový trh každé dva týdny, s hosty a novou glazurou. Pytel hlíny: 60 hlíny, když dojde.
+Nauč Pipa nové tvary, spěšné objednávky za dvojité mince, sdílej své nejhezčí nádoby jako obrázek, shrnutí po návratu, nový průvodce a spousta nových animací.
 Zimní trh: v Kilnhollow sněží, každý den zimní dárek a zimní úkol a po pěti dnech glazura seladon.
 Game Center s žebříčky a 16 úspěchy.
 Hra je nyní k dispozici v 15 jazycích.
