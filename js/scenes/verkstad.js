@@ -23,6 +23,7 @@ export function makeVerkstad(G) {
   let tm = 0, fire = null, picker = false, msg = '', msgT = 0;
   // a1 (rapporten 18 dec): krukor som åker in i ugnen efter elden och krukor som kommer ut (lucka → blank → hyllan)
   let inAnim = [], outAnim = [];
+  const appear = {};   // a5: när varje ny lapp börjar falla
   const doorPos = (i) => { const n = kilnSlots(s), dw = n > 3 ? 18 : 22, gap = 5, tot = n * dw + (n - 1) * gap, x0 = Math.round(KX + KW / 2 - tot / 2); return { x: x0 + i * (dw + gap) + (dw >> 1), y: KY + 46 + 25 }; };
   const shelfPos = (j) => { const cap = shelfCap(s); return { x: Math.round(KX + (KW / cap) * (j + 0.5)), y: 146 }; };
   const say = (m) => { msg = m; msgT = 2.6; };
@@ -72,20 +73,25 @@ export function makeVerkstad(G) {
   function drawBoard(ctx) {
     ctx.drawImage(board(112, 124), 4, 24);
     txt(ctx, t('Beställningar'), 60, 27, GOLD, { align: 'center', shadow: '#56321e' });
+    // a5 (rapporten 18 dec): nya lappar fästs en i taget – de faller ned på tavlan och nålen sätts när de landat
+    G.seenOrders = G.seenOrders || new Set();
+    let queue = 0;
     s.orders.forEach((o, i) => {
+      if (!G.seenOrders.has(o.id)) { G.seenOrders.add(o.id); appear[o.id] = tm + 0.15 + queue++ * 0.22; }
+      const k = appear[o.id] == null ? 1 : Math.max(0, Math.min(1, (tm - appear[o.id]) / 0.3));
+      if (appear[o.id] != null && k >= 1) { delete appear[o.id]; play('tick'); }
       const x = 10, y = 39 + i * 26, w = 100, h = 24, id = 'order:' + i;
       ui.add(id, x, y, w, h, o);
-      const d = ui.pressed === id ? 1 : 0, ready = bestFor(s, o) >= 0;
-      note(ctx, x + d, y + d, w, h, { tint: o.special ? 0xfff0a0 : ready ? 0xd8f0b8 : 0xf2e0b8, pinCol: o.special ? '#f6d050' : '#c23e3a' });
+      if (tm < (appear[o.id] ?? 0)) return;
+      const d = (ui.pressed === id ? 1 : 0) - Math.round((1 - k) * (1 - k) * 18), ready = bestFor(s, o) >= 0;
+      const dx = ui.pressed === id ? 1 : 0;
+      note(ctx, x + dx, y + d, w, h, { tint: o.special ? 0xfff0a0 : ready ? 0xd8f0b8 : 0xf2e0b8, pinCol: o.special ? '#f6d050' : '#c23e3a', pin: k >= 1 });
       const v = VILLAGER[o.who];
-      ctx.drawImage(miniPot(o.form, o.glaze, o.accent), x + 2 + d, y + h - miniPot(o.form, o.glaze, o.accent).height - 1 + d);
-      txt(ctx, fit(t(v.name), 58), x + 22 + d, y + 3 + d, o.special ? GOLD_INK : CLAY);
-      wrap(orderText(o), 74).slice(0, 2).forEach((l, j) => txt(ctx, l, x + 22 + d, y + 10 + j * 6 + d, INK));
-      if (o.special) { ctx.drawImage(ICONS.star, x + w - 11 + d, y + 2 + d); }
-      if (ready) ctx.drawImage(ICONS.check, x + w - 11 + d, y + h - 9 + d);
-      else if (s.tut < 99 && i === 0 && !G.work && !s.rack.length && !s.kiln.some(Boolean) && !s.shelf.length) {
-        const on = ((tm * 3) | 0) % 2; if (on) { ctx.fillStyle = GOLD; ctx.fillRect(x - 2, y - 2, w + 4, 1); ctx.fillRect(x - 2, y + h + 1, w + 4, 1); ctx.fillRect(x - 2, y - 2, 1, h + 4); ctx.fillRect(x + w + 1, y - 2, 1, h + 4); }
-      }
+      ctx.drawImage(miniPot(o.form, o.glaze, o.accent), x + 2 + dx, y + h - miniPot(o.form, o.glaze, o.accent).height - 1 + d);
+      txt(ctx, fit(t(v.name), 58), x + 22 + dx, y + 3 + d, o.special ? GOLD_INK : CLAY);
+      wrap(orderText(o), 74).slice(0, 2).forEach((l, j) => txt(ctx, l, x + 22 + dx, y + 10 + j * 6 + d, INK));
+      if (o.special) { ctx.drawImage(ICONS.star, x + w - 11 + dx, y + 2 + d); }
+      if (ready) ctx.drawImage(ICONS.check, x + w - 11 + dx, y + h - 9 + d);   // (guiden lyser på första lappen, js/guide.js)
     });
   }
   function drawKiln(ctx) {

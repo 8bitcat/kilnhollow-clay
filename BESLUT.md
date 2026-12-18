@@ -98,3 +98,6 @@
 - 2026-12-18 a3 Figurerna: animalSprite fick poser (andas = överkroppen 1 bildpunkt högre, vinka = höger arm uppe,
   arbeta1/2 = händerna framför kroppen). Byborna och Clemmie andas var 2,4 s och vinkar en kort stund ibland (osynkat),
   Pip drejar med händerna vid skivan, och bybon hoppar till när krukan kommer (a2). Den som går hem med krukan vinkar inte.
+- 2026-12-18 a5 Nya lappar faller ned på tavlan en i taget (0,22 s mellan) och nålen sätts med ett klick när de landat
+  (G.seenOrders minns vilka som visats). På torget kommer nya bybor gående från höger (a2). Den gamla blinkande ramen
+  runt första lappen är borta, eftersom guiden lyser på den.
