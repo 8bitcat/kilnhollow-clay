@@ -291,6 +291,15 @@ export default {
     "Ugnen bränner. Dreja nästa beställning under tiden.": "Uuni polttaa. Dreijaa sillä välin seuraava tilaus.",
     "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Napauta seuraavaa lappua. Kun taulu on tyhjä, päivä on ohi.",
     "Krukor som ingen beställt kan du sälja i ståndet.": "Ruukut, joita kukaan ei tilannut, voit myydä kojussa.",
-    "Tryck på en bybo som har en bock för att lämna krukan.": "Napauta kyläläistä, jolla on rasti, niin luovutat ruukun."
+    "Tryck på en bybo som har en bock för att lämna krukan.": "Napauta kyläläistä, jolla on rasti, niin luovutat ruukun.",
+    "Välkommen tillbaka!": "Tervetuloa takaisin!",
+    "1 kruka blev klar i ugnen": "1 ruukku valmistui uunissa",
+    "{0} krukor blev klara i ugnen": "{0} ruukkua valmistui uunissa",
+    "{0} till väntar i ugnen. Hyllan är full.": "{0} odottaa uunissa. Hylly on täynnä.",
+    "Pip drejade en skål": "Pip dreijasi kulhon",
+    "Pip drejade {0} skålar": "Pip dreijasi {0} kulhoa",
+    "Galleriet gav {0} mynt": "Galleria tuotti {0} kolikkoa",
+    "Dagens gåva väntar": "Päivän lahja odottaa",
+    "Hämta {0} mynt": "Nouda {0} kolikkoa"
   }
 };

@@ -291,6 +291,15 @@ export default {
     "Ugnen bränner. Dreja nästa beställning under tiden.": "De oven bakt. Draai intussen de volgende bestelling.",
     "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Tik op het volgende briefje. Als het bord leeg is, is de dag voorbij.",
     "Krukor som ingen beställt kan du sälja i ståndet.": "Potten die niemand bestelde, verkoop je bij het kraampje.",
-    "Tryck på en bybo som har en bock för att lämna krukan.": "Tik op een dorpeling met een vinkje om de pot te geven."
+    "Tryck på en bybo som har en bock för att lämna krukan.": "Tik op een dorpeling met een vinkje om de pot te geven.",
+    "Välkommen tillbaka!": "Welkom terug!",
+    "1 kruka blev klar i ugnen": "1 pot is klaar in de oven",
+    "{0} krukor blev klara i ugnen": "{0} potten zijn klaar in de oven",
+    "{0} till väntar i ugnen. Hyllan är full.": "{0} wachten in de oven. De plank is vol.",
+    "Pip drejade en skål": "Pip draaide een kom",
+    "Pip drejade {0} skålar": "Pip draaide {0} kommen",
+    "Galleriet gav {0} mynt": "De galerie bracht {0} munten op",
+    "Dagens gåva väntar": "Het cadeau van vandaag wacht",
+    "Hämta {0} mynt": "{0} munten ophalen"
   }
 };

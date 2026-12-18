@@ -278,6 +278,15 @@ export default {
     "Ugnen bränner. Dreja nästa beställning under tiden.": "Fırın pişiriyor. Bu arada sıradaki siparişi yap.",
     "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Sonraki nota dokun. Pano boşalınca gün biter.",
     "Krukor som ingen beställt kan du sälja i ståndet.": "Kimsenin sipariş etmediği çömlekleri tezgâhta satabilirsin.",
-    "Tryck på en bybo som har en bock för att lämna krukan.": "Çömleği vermek için tikli bir köylüye dokun."
+    "Tryck på en bybo som har en bock för att lämna krukan.": "Çömleği vermek için tikli bir köylüye dokun.",
+    "Välkommen tillbaka!": "Tekrar hoş geldin!",
+    "1 kruka blev klar i ugnen": "Fırında 1 çömlek hazır",
+    "{0} krukor blev klara i ugnen": "Fırında {0} çömlek hazır",
+    "{0} till väntar i ugnen. Hyllan är full.": "Fırında {0} tane bekliyor. Raf dolu.",
+    "Pip drejade en skål": "Pip bir kase yaptı",
+    "Pip drejade {0} skålar": "Pip {0} kase yaptı",
+    "Galleriet gav {0} mynt": "Galeri {0} para kazandı",
+    "Dagens gåva väntar": "Günün hediyesi bekliyor",
+    "Hämta {0} mynt": "{0} para al"
   }
 };

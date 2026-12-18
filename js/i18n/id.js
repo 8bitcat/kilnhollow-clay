@@ -278,6 +278,15 @@ export default {
     "Ugnen bränner. Dreja nästa beställning under tiden.": "Tungku sedang membakar. Sementara itu, buat pesanan berikutnya.",
     "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Ketuk catatan berikutnya. Saat papan kosong, hari selesai.",
     "Krukor som ingen beställt kan du sälja i ståndet.": "Pot yang tak dipesan bisa dijual di kios.",
-    "Tryck på en bybo som har en bock för att lämna krukan.": "Ketuk warga bertanda centang untuk menyerahkan pot."
+    "Tryck på en bybo som har en bock för att lämna krukan.": "Ketuk warga bertanda centang untuk menyerahkan pot.",
+    "Välkommen tillbaka!": "Selamat datang kembali!",
+    "1 kruka blev klar i ugnen": "1 pot selesai di tungku",
+    "{0} krukor blev klara i ugnen": "{0} pot selesai di tungku",
+    "{0} till väntar i ugnen. Hyllan är full.": "{0} lagi menunggu di tungku. Rak penuh.",
+    "Pip drejade en skål": "Pip membuat satu mangkuk",
+    "Pip drejade {0} skålar": "Pip membuat {0} mangkuk",
+    "Galleriet gav {0} mynt": "Galeri menghasilkan {0} koin",
+    "Dagens gåva väntar": "Hadiah hari ini menunggu",
+    "Hämta {0} mynt": "Ambil {0} koin"
   }
 };

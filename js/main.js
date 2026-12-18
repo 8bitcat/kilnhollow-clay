@@ -2,7 +2,7 @@
 // (aldrig bråkskala, aldrig suddigt). Det som blir över runt bilden får en mörk pixelram.
 // Scenerna: start → verkstaden ⇄ drejskivan → glaseringen → (ugnen i verkstaden) → torget, och progressionen (bok).
 // Ovanpå dem ligger butiken och rutorna i menus.js (inställningar, dagens gåva, Fler spel, notisfrågan, belöningar).
-import { load, save, newGame, wipe, buyClay, tick } from './state.js';
+import { load, save, newGame, wipe, buyClay, tick, galleryPending } from './state.js';
 import { ui, toast } from './ui.js';
 import { unlockAudio, play } from './sound.js';
 import { makeStart } from './scenes/start.js';
@@ -17,14 +17,14 @@ import { startaAppuppdatering } from './appupdate.js';
 import { happyMoment } from './rate.js';
 import { makeButik } from './butik.js';
 import { makeMenus } from './menus.js';
-import { drawGuide, guideClick } from './guide.js';
+import { drawGuide, guideClick, guideActive } from './guide.js';
 import { bindSave, claimPendingClay, PRODUCTS } from './kop.js';
 import { startShop } from './shop.js';
 import { startNotify } from './notify.js';
 import { t } from './i18n.js';
 import { hamtaHandelse } from './handelse.js';
 import { gcLogin, gcSync } from './gamecenter.js';
-import { gv } from './gavor.js';
+import { gv, giftReady } from './gavor.js';
 
 startaAppuppdatering();   // tidigt: Capgo vill ha notifyAppReady inom 15 s (på webben gör den ingenting)
 
@@ -65,7 +65,7 @@ const G = {
   keys: { up: false, down: false, left: false, right: false },
   speed: 1,                                    // testerna kan snabba upp tiden (__pp.speed)
   hasSave() { return !!G.save && (G.save.day > 1 || G.save.fires > 0 || G.save.delivered > 0); },
-  persist() { if (G.save) { save(G.save); try { gcSync(G.save, gv.streak); } catch { /* Game Center får aldrig stoppa spelet */ } } },
+  persist() { if (G.save) { G.save.seenAt = Date.now(); save(G.save); try { gcSync(G.save, gv.streak); } catch { /* Game Center får aldrig stoppa spelet */ } } },
   ensureSave() { if (!G.save) { G.save = newGame(); claimPendingClay(G.save); G.persist(); } return G.save; },
   newGame() { wipe(); G.save = newGame(); claimPendingClay(G.save); G.persist(); G.goto('verkstad'); },
   // pågående kruka (drejad men inte glaserad) ligger i sparfilen, så att den finns kvar efter omstart
@@ -117,6 +117,22 @@ hamtaHandelse();   // vintermarknadens datum från servern (G4); utan nät gäll
 // Game Center (1.1): tyst inloggning utan await; när spelaren är inloggad skickas det som finns i sparfilen
 gcLogin().then((r) => { if (r?.authenticated && G.save) gcSync(G.save, gv.streak); }).catch(() => {});
 const overlay = () => (G.menus.open ? G.menus : G.butik.open ? G.butik : null);
+// m6 (rapporten 18 dec): «Välkommen tillbaka». Efter minst 5 minuter borta räknas det som hänt medan appen var
+// stängd (krukor klara i ugnen, Pips skålar, galleriets mynt, dagens gåva) innan ugnen töms till hyllan, och rutan
+// visas nästa gång verkstaden eller torget syns.
+const AWAY_MS = 5 * 60000;
+function awayNews(s, now = Date.now()) {
+  if (!s) return null;
+  const away = s.seenAt && now - s.seenAt >= AWAY_MS && s.tut >= 99 && !guideActive(s);
+  const r = tick(s, now);
+  if (!away) return null;
+  const pots = s.shelf.slice(s.shelf.length - r.fired - r.pip, s.shelf.length - r.pip);
+  const w = { fired: r.fired, pip: r.pip, pots, gal: galleryPending(s, now), gift: giftReady(now), wait: s.kiln.filter((k) => k && now >= k.end).length };
+  return w.fired || w.pip || w.gal || w.gift || w.wait ? w : null;
+}
+G.welcome = awayNews(G.save);
+window.__pp.away = (ms) => { G.save.seenAt = Date.now() - ms; G.welcome = awayNews(G.save); return G.welcome; };   // testerna
+if (G.welcome) G.persist();
 
 // spelpixel → CSS-pixel i fönstret (testerna klickar med den)
 function toClient(x, y) { return [(offX + (x + 0.5) * scale) / dpr, (offY + (y + 0.5) * scale) / dpr]; }
@@ -154,7 +170,7 @@ window.addEventListener('keydown', (e) => {
 });
 window.addEventListener('keyup', (e) => { if (KEYMAP[e.code]) G.keys[KEYMAP[e.code]] = false; });
 window.addEventListener('blur', () => { for (const k in G.keys) G.keys[k] = false; });
-document.addEventListener('visibilitychange', () => { last = performance.now(); if (!document.hidden && G.save) { tick(G.save); G.persist(); } else G.persist(); });
+document.addEventListener('visibilitychange', () => { last = performance.now(); if (!document.hidden && G.save) { const w = awayNews(G.save); if (w) G.welcome = w; G.persist(); } else G.persist(); });
 
 // ---------- ritning ----------
 const view = document.createElement('canvas');
@@ -194,6 +210,7 @@ function loop(now) {
     vctx.fillStyle = '#2a1a12'; vctx.fillRect(0, 0, W, H);
     G.scene?.draw?.(vctx);
     if (!overlay()) drawGuide(vctx, G, dt);   // u1: guiden lyser på den riktiga knappen
+    if (G.welcome && !overlay() && transT <= 0 && (G.scene?.name === 'verkstad' || G.scene?.name === 'torg')) { const w = G.welcome; G.welcome = null; G.st8('valkommen'); G.menus.show('valkommen', w); }
     if (G.flash && G.flashT > 0) drawFlash(vctx, G.flash);
     G.butik.draw(vctx, performance.now() / 1000);
     G.menus.draw(vctx);

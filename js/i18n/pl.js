@@ -278,6 +278,15 @@ export default {
     "Ugnen bränner. Dreja nästa beställning under tiden.": "Piec wypala. W tym czasie utocz kolejne zamówienie.",
     "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Dotknij następnej karteczki. Gdy tablica opustoszeje, dzień się kończy.",
     "Krukor som ingen beställt kan du sälja i ståndet.": "Garnki, których nikt nie zamówił, sprzedasz na straganie.",
-    "Tryck på en bybo som har en bock för att lämna krukan.": "Dotknij mieszkańca z ptaszkiem, by oddać garnek."
+    "Tryck på en bybo som har en bock för att lämna krukan.": "Dotknij mieszkańca z ptaszkiem, by oddać garnek.",
+    "Välkommen tillbaka!": "Witaj z powrotem!",
+    "1 kruka blev klar i ugnen": "1 naczynie wyszło z pieca",
+    "{0} krukor blev klara i ugnen": "Z pieca wyszło naczyń: {0}",
+    "{0} till väntar i ugnen. Hyllan är full.": "W piecu czeka: {0}. Półka jest pełna.",
+    "Pip drejade en skål": "Pip utoczył misę",
+    "Pip drejade {0} skålar": "Pip utoczył misy: {0}",
+    "Galleriet gav {0} mynt": "Galeria zarobiła monet: {0}",
+    "Dagens gåva väntar": "Prezent dnia czeka",
+    "Hämta {0} mynt": "Odbierz monety: {0}"
   }
 };

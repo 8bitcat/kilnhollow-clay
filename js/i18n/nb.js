@@ -291,6 +291,15 @@ export default {
     "Ugnen bränner. Dreja nästa beställning under tiden.": "Ovnen brenner. Drei neste bestilling i mellomtiden.",
     "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Trykk på neste lapp. Når tavlen er tom, er dagen over.",
     "Krukor som ingen beställt kan du sälja i ståndet.": "Krukker ingen har bestilt, kan du selge i boden.",
-    "Tryck på en bybo som har en bock för att lämna krukan.": "Trykk på en med hake for å levere krukken."
+    "Tryck på en bybo som har en bock för att lämna krukan.": "Trykk på en med hake for å levere krukken.",
+    "Välkommen tillbaka!": "Velkommen tilbake!",
+    "1 kruka blev klar i ugnen": "1 krukke ble ferdig i ovnen",
+    "{0} krukor blev klara i ugnen": "{0} krukker ble ferdige i ovnen",
+    "{0} till väntar i ugnen. Hyllan är full.": "{0} venter i ovnen. Hyllen er full.",
+    "Pip drejade en skål": "Pip dreide en skål",
+    "Pip drejade {0} skålar": "Pip dreide {0} skåler",
+    "Galleriet gav {0} mynt": "Galleriet ga {0} mynter",
+    "Dagens gåva väntar": "Dagens gave venter",
+    "Hämta {0} mynt": "Hent {0} mynter"
   }
 };

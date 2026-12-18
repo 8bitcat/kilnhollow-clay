@@ -13,6 +13,7 @@ import { restore, buy, priceText, canBuy } from './shop.js';
 import { PRODUCTS, owns } from './kop.js';
 import { APP_STORE_ID, VERSION, WEB, STATS_APP } from './config.js';
 import { CLAY_PACK, CLAY_PRICE, FORM } from './data.js';
+import { collectGallery } from './state.js';
 import { guideRestart } from './guide.js';
 import { hasEvent, eventInfo, kortDatum, ev, giftOpen, claimGift, EV_GOAL, EV_DAYS, EV_GIFT, EV_TASK, finalName } from './handelse.js';
 
@@ -123,6 +124,7 @@ export function makeMenus(G) {
       else if (kind === 'offer') drawOffer(ctx);
       else if (kind === 'event') drawEvent(ctx);
       else if (kind === 'lera') drawLera(ctx);
+      else if (kind === 'valkommen') drawValkommen(ctx);
       if (flash && flashT > 0) { const w = tw(flash) + 14; band(ctx, 192 - (w >> 1), 200, w, 11); txt(ctx, flash, 192, 203, PAPER, { align: 'center', shadow: '#56321e' }); }
     },
     async click(r) {
@@ -180,6 +182,14 @@ export function makeMenus(G) {
           if (f && s.clay >= f.clay) { const go = data?.after; kind = null; go?.(); }
         } else if (id === 'm:lera:torg') { kind = null; play('click'); G.goto('torg'); }
         else if (id === 'm:later') M.hide();
+      } else if (kind === 'valkommen') {
+        // m6: galleriets mynt hämtas med «Fortsätt», dagens gåva öppnas direkt om den väntar
+        if (id === 'm:ok' || id === 'm:gava') {
+          const s = G.ensureSave(), n = collectGallery(s);
+          if (n) { play('mynt'); G.hudBump = { ...(G.hudBump || {}), coins: performance.now() + 200 }; }
+          G.persist(); kind = null;
+          if (id === 'm:gava') M.show('gift'); else play('click');
+        }
       } else if (kind === 'reward') { if (id === 'm:ok' || id === 'm:block') M.hide(); }
       else if (kind === 'pause') {
         if (id === 'm:resume') M.hide();
@@ -353,6 +363,38 @@ export function makeMenus(G) {
     lines.slice(0, 4).forEach((l, i) => txt(ctx, l, x + w / 2, y + 80 + i * 9, INK, { align: 'center' }));
     for (const c of confetti) { ctx.fillStyle = c.c; ctx.fillRect(Math.round(c.x), Math.round(c.y), 2, 2); }
     btn(ctx, 'm:ok', x + w / 2 - 40, y + h - 24, 80, 18, t('Härligt!'), { style: 'main', font: BIG });
+  }
+  // m6 (rapporten 18 dec): «Välkommen tillbaka» – det som hände medan appen var stängd
+  function drawValkommen(ctx) {
+    const d = data || {}, rows = [];
+    if (d.fired) rows.push({ ic: ICONS.flame, text: d.fired === 1 ? t('1 kruka blev klar i ugnen') : t('{0} krukor blev klara i ugnen', d.fired) });
+    if (d.wait) rows.push({ ic: ICONS.flame, text: t('{0} till väntar i ugnen. Hyllan är full.', d.wait), col: CLAY });
+    if (d.pip) rows.push({ ic: miniPot('skal', 'bla'), text: d.pip === 1 ? t('Pip drejade en skål') : t('Pip drejade {0} skålar', d.pip) });
+    if (d.gal) rows.push({ ic: ICONS.coin, text: t('Galleriet gav {0} mynt', d.gal) });
+    if (d.gift) rows.push({ ic: ICONS.gift, text: t('Dagens gåva väntar') });
+    const pots = (d.pots || []).slice(0, 6), potH = pots.length ? Math.max(...pots.map((p) => miniPot(p.form, p.main, p.accent).height)) + 4 : 0;
+    const h = 62 + rows.length * 14 + potH;
+    const w = 260, [x, y] = panel(ctx, w, h, t('Välkommen tillbaka!'));
+    drawStanding(ctx, clemmieSprite(tm), x + 24, y + h - 10);
+    let yy = y + 26;
+    if (pots.length) {
+      // krukorna som kom ut ur ugnen, i rad på en hylla
+      const ics = pots.map((p) => miniPot(p.form, p.main, p.accent)), tot = ics.reduce((a, c) => a + c.width + 4, -4);
+      let px = x + 48 + ((w - 56 - tot) >> 1);
+      ctx.fillStyle = '#8a5a34'; ctx.fillRect(x + 50, yy + potH - 3, w - 60, 2);
+      for (const c of ics) { ctx.drawImage(c, px, yy + potH - 3 - c.height); px += c.width + 4; }
+      yy += potH + 2;
+    }
+    for (const r of rows) {
+      ctx.drawImage(r.ic, x + 50 + ((12 - r.ic.width) >> 1), yy + ((10 - r.ic.height) >> 1));
+      txt(ctx, fit(r.text, w - 76), x + 66, yy + 2, r.col || INK);
+      yy += 14;
+    }
+    const by = y + h - 28;
+    if (d.gift) {
+      btn(ctx, 'm:ok', x + 48, by, 84, 20, t('Fortsätt'), { style: 'paper', font: SMALL });
+      btn(ctx, 'm:gava', x + 138, by, w - 148, 20, t('Dagens gåva'), { style: 'gold', font: SMALL, icon: ICONS.gift });
+    } else btn(ctx, 'm:ok', x + 48, by, w - 58, 20, d.gal ? t('Hämta {0} mynt', d.gal) : t('Fortsätt'), { style: 'main', font: SMALL, icon: d.gal ? ICONS.coin : null });
   }
   // m7 (rapporten 18 dec): för lite lera → köp direkt, i stället för att peka på det lilla + uppe i remsan
   function drawLera(ctx) {

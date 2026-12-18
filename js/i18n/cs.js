@@ -291,6 +291,15 @@ export default {
     "Ugnen bränner. Dreja nästa beställning under tiden.": "Pec pálí. Mezitím vytoč další objednávku.",
     "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Klepni na další lístek. Až bude tabule prázdná, den končí.",
     "Krukor som ingen beställt kan du sälja i ståndet.": "Hrnce, které nikdo neobjednal, prodáš ve stánku.",
-    "Tryck på en bybo som har en bock för att lämna krukan.": "Klepni na vesničana s fajfkou a předej hrnec."
+    "Tryck på en bybo som har en bock för att lämna krukan.": "Klepni na vesničana s fajfkou a předej hrnec.",
+    "Välkommen tillbaka!": "Vítej zpátky!",
+    "1 kruka blev klar i ugnen": "1 nádoba je z pece hotová",
+    "{0} krukor blev klara i ugnen": "Z pece je hotovo nádob: {0}",
+    "{0} till väntar i ugnen. Hyllan är full.": "V peci čeká: {0}. Police je plná.",
+    "Pip drejade en skål": "Pip vytočil misku",
+    "Pip drejade {0} skålar": "Pip vytočil misek: {0}",
+    "Galleriet gav {0} mynt": "Galerie vydělala mincí: {0}",
+    "Dagens gåva väntar": "Dárek dne čeká",
+    "Hämta {0} mynt": "Vybrat mince: {0}"
   }
 };

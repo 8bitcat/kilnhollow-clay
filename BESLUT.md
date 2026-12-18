@@ -103,3 +103,7 @@
   runt första lappen är borta, eftersom guiden lyser på den.
 - 2026-12-18 a7 Bygget syns i verkstaden: efter «Bygg» går spelet tillbaka till verkstaden, där det nya steget
   (ugnen, hyllan, Pips skiva eller galleriet) tonar fram ur dammoln med konfetti. Belöningsrutan kommer efter 1,5 s.
+- 2026-12-18 m6 Välkommen tillbaka: efter minst 5 minuter borta (s.seenAt sätts vid varje sparning) visar verkstaden
+  eller torget en ruta med krukorna som blev klara i ugnen (på en liten hylla), krukor som väntar för att hyllan är full,
+  Pips skålar, galleriets mynt och dagens gåva. «Hämta N mynt»/«Fortsätt» hämtar galleriet, «Dagens gåva» öppnar gåvan.
+  Visas inte under guiden. Händelsen `valkommen` i statistiken.
