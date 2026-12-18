@@ -29,6 +29,32 @@ export function cellsValid(prof, rows) {
 export const cellIx = (r, c) => r * COLS + c;
 export const glazeAt = (str, i) => { const ch = str[i]; return ch && ch !== '.' ? parseInt(ch, 36) : -1; };
 
+// s2 (rapporten 18 dec): mönster som Stämpeln målar i en glasyr över hela krukan. Var och en täcker högst var fjärde
+// ruta, så att grundfärgen förblir krukans huvudglasyr.
+export const PATTERNS = {
+  prickar: (r, c) => r % 3 === 1 && (c + ((r / 3) | 0)) % 3 === 1,
+  vagor: (r, c) => (r + [0, 1, 1, 0][c % 4]) % 4 === 0,
+  rutor: (r, c) => ((r >> 1) & 1) === 0 && ((c >> 1) & 1) === 0,
+  blad: (r, c) => { const a = r % 4, b = c % 4; return (a === 1 && b === 1) || (a === 2 && (b === 0 || b === 2)); },
+};
+export const PATTERN_IDS = Object.keys(PATTERNS);
+export const PATTERN_NAME = { prickar: 'Prickar', vagor: 'Vågor', rutor: 'Rutor', blad: 'Blad' };
+// vilket mönster krukan har: minst 80 % av mönstrets rutor i samma glasyr och högst 20 % av övriga rutor i den
+export function patternOf(prof, rows, str) {
+  const valid = cellsValid(prof, rows);
+  for (const id of PATTERN_IDS) {
+    const P = PATTERNS[id], hit = {};
+    let on = 0;
+    valid.forEach((v, i) => { if (v && P((i / COLS) | 0, i % COLS)) { on++; const g = glazeAt(str, i); if (g >= 0) hit[g] = (hit[g] || 0) + 1; } });
+    const best = Object.entries(hit).sort((a, b) => b[1] - a[1])[0];
+    if (!best || on < 4 || best[1] < on * 0.8) continue;
+    const gx = +best[0];
+    let off = 0, same = 0;
+    valid.forEach((v, i) => { if (v && !P((i / COLS) | 0, i % COLS)) { off++; if (glazeAt(str, i) === gx) same++; } });
+    if (same <= off * 0.2) return { id, g: GLAZES[gx].id };
+  }
+  return null;
+}
 // huvudglasyr (vanligast), accent (näst vanligast, minst en rads bredd) och täckning 0..1
 export function potStats(prof, rows, str) {
   const valid = cellsValid(prof, rows), count = {};
@@ -39,7 +65,9 @@ export function potStats(prof, rows, str) {
   const rowCells = Math.max(3, Math.round(n / rows * 0.8));
   const accent = ranked[1] && ranked[1][1] >= rowCells ? GLAZES[+ranked[1][0]].id : null;
   const mainShare = ranked[0] ? ranked[0][1] / Math.max(1, n) : 0;
-  return { main, accent, covered: n ? covered / n : 0, mainShare, n };
+  // s2: ett mönster i en annan färg än huvudglasyren räknas som mönster, inte som rand
+  const pat = patternOf(prof, rows, str), pattern = pat && pat.g !== main ? pat.id : null;
+  return { main, accent: pattern ? null : accent, pattern, covered: n ? covered / n : 0, mainShare, n };
 }
 // glaseringens kvalitet: täckt kruka, och en tydlig huvudfärg
 export function glazeQuality(st) {

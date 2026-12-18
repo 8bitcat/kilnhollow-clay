@@ -363,6 +363,14 @@ export default {
     "Havsgrön": "Verde mar",
     "Plommon": "Ciruela",
     "Terrakotta": "Terracota",
-    "Skiffer": "Pizarra"
+    "Skiffer": "Pizarra",
+    "Stämpel": "Sello",
+    "Prickar": "Lunares",
+    "Vågor": "Olas",
+    "Rutor": "Cuadros",
+    "Blad": "Hojas",
+    "{0} med {1}": "{0} con {1}",
+    "Saknar mönster": "Falta el dibujo",
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "¡Nuevo: dibujos! Elige Sello al esmaltar."
   }
 };

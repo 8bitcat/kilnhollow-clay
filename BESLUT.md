@@ -154,3 +154,9 @@
   köpa och ges inte som specialbelöning; de blir nya burkar, kan komma i beställningar och blir nya kolumner i
   krukboken först när de är upptäckta (66 → upp till 90 sidor). «Allt direkt» ger dem som alla andra glasyrer.
   Burkarna i glaseringen går fyra i bredd när de är fler än nio (förut nådde den fjärde raden ner i täckningen).
+- 2026-12-18 s2 Mönster och stämplar: femte verktyget vid glaseringen, Stämpel. Ett tryck på krukan stämplar mönstret
+  i vald glasyr över hela krukan; ett tryck till på knappen byter mönster (prickar, vågor, rutor, blad). Varje mönster
+  täcker högst var fjärde ruta, så grundfärgen förblir huvudglasyren. Från steg 3 vill var fjärde beställning utan rand
+  ha ett mönster («Blå vas med prickar»), som betalar 1,5 gånger. Mönstret känns igen ur rutorna (pottery.js patternOf),
+  och «Färgen stämmer» kräver det. Första mönsterbeställningen förklaras med en rad på tavlan. Krukbokens
+  mönstersidor ingår inte (boken har ingen plats kvar på höjden); mönstren syns på krukorna, i galleriet och i delningsbilden.

@@ -363,6 +363,14 @@ export default {
     "Havsgrön": "Havgrøn",
     "Plommon": "Blomme",
     "Terrakotta": "Terrakotta",
-    "Skiffer": "Skifer"
+    "Skiffer": "Skifer",
+    "Stämpel": "Stempel",
+    "Prickar": "Prikker",
+    "Vågor": "Bølger",
+    "Rutor": "Tern",
+    "Blad": "Blade",
+    "{0} med {1}": "{0} med {1}",
+    "Saknar mönster": "Mangler mønster",
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "Nyt: mønstre! Vælg Stempel, når du glaserer."
   }
 };

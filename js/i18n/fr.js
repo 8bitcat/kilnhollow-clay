@@ -363,6 +363,14 @@ export default {
     "Havsgrön": "Vert marin",
     "Plommon": "Prune",
     "Terrakotta": "Terre cuite",
-    "Skiffer": "Ardoise"
+    "Skiffer": "Ardoise",
+    "Stämpel": "Tampon",
+    "Prickar": "Pois",
+    "Vågor": "Vagues",
+    "Rutor": "Carreaux",
+    "Blad": "Feuilles",
+    "{0} med {1}": "{0} à {1}",
+    "Saknar mönster": "Motif manquant",
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "Nouveau : les motifs ! Choisis Tampon quand tu émailles."
   }
 };

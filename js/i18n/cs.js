@@ -363,6 +363,14 @@ export default {
     "Havsgrön": "Mořská zeleň",
     "Plommon": "Švestka",
     "Terrakotta": "Terakota",
-    "Skiffer": "Břidlice"
+    "Skiffer": "Břidlice",
+    "Stämpel": "Razítko",
+    "Prickar": "Puntíky",
+    "Vågor": "Vlnky",
+    "Rutor": "Kostky",
+    "Blad": "Lístky",
+    "{0} med {1}": "{0} se vzorem {1}",
+    "Saknar mönster": "Chybí vzor",
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "Novinka: vzory! Při glazování vyber Razítko."
   }
 };

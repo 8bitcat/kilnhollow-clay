@@ -4,7 +4,7 @@
 // ljus – den riktiga färgen kommer i ugnen (en liten förhandsvisning visar hur den blir).
 import { ui, btn, txt, wrap, fit, toast, plank, note, meter, ICONS, INK, INK_SOFT, GOLD, GOLD_INK, OK_LIGHT, BAD_LIGHT, PAPER, TEAL, WOOD_TXT, CLAY, BIG, SMALL } from '../ui.js';
 import { workshopBg, drawAt, drawStanding, shadow, selout, PAL, stars as drawStars } from '../art.js';
-import { potCanvasLive, RH, COLS, cellsValid, cellIx, potStats, glazeQuality, potCellAt, potSize } from '../pottery.js';
+import { potCanvasLive, RH, COLS, cellsValid, cellIx, potStats, glazeQuality, potCellAt, potSize, PATTERNS, PATTERN_IDS, PATTERN_NAME } from '../pottery.js';
 import { FORM, GLAZES, GLAZE, VILLAGER, starsFor } from '../data.js';
 import { glazesOwned, rackFree, finishGlaze } from '../state.js';
 import { drawHud, hudClick } from '../hud.js';
@@ -70,6 +70,7 @@ export function makeGlasyr(G) {
   let cells = (pot.glaze || '').padEnd(f.rows * COLS, '.').split('');
   // m2 (rapporten 18 dec): en omålad kruka börjar med Hinken vald, så ett tryck målar hela krukan som Clemmie säger
   let pour = null;
+  let pat = PATTERN_IDS.includes(order?.pattern) ? order.pattern : 'prickar';   // s2: stämpelns mönster
   let tool = cells.some((c) => c !== '.') ? 'pensel' : 'hink', tm = 0, msg = '', msgT = 0, painting = false, lastCell = -1;
   let gsel = own.findIndex((g) => g.id === order?.glaze); if (gsel < 0) gsel = 0;
   const say = (m) => { msg = m; msgT = 2.4; };
@@ -96,6 +97,7 @@ export function makeGlasyr(G) {
     if (tool === 'pensel' || tool === 'sudd') set(i);
     else if (tool === 'rand') for (let c = 0; c < COLS; c++) set(cellIx(row, c));
     else if (tool === 'hink') for (let k = 0; k < cells.length; k++) set(k);
+    else if (tool === 'stampel') { const P = PATTERNS[pat]; for (let k = 0; k < cells.length; k++) if (P((k / COLS) | 0, k % COLS)) set(k); }   // s2
     if (changed) play(tool === 'sudd' ? 'tick' : 'pensel');
     if (changed && tool === 'hink') pour = { t: 0, prev: before };   // a8: glasyren stiger nerifrån och upp
   }
@@ -138,16 +140,17 @@ export function makeGlasyr(G) {
       txt(ctx, t('Bränd'), 219, 152, INK_SOFT, { align: 'center' });
       drawStanding(ctx, prev, 219, 194);
       // verktygen (vänster)
-      const tools = [['pensel', ICONS.brush, t('Pensel')], ['rand', ICONS.row, t('Rand')], ['hink', ICONS.bucket, t('Hink')], ['sudd', ICONS.eraser, t('Sudd')]];
-      tools.forEach(([id, ic, lab], i) => btn(ctx, 'tool:' + id, 6, 64 + i * 24, 54, 20, lab, { style: tool === id ? 'gold' : 'wood', font: SMALL, icon: ic, sel: tool === id }));
+      // s2: Stämpeln är femte verktyget; ett tryck till när den är vald byter mönster
+      const tools = [['pensel', ICONS.brush, t('Pensel')], ['rand', ICONS.row, t('Rand')], ['hink', ICONS.bucket, t('Hink')], ['stampel', ICONS.stamp, tool === 'stampel' ? t(PATTERN_NAME[pat]) : t('Stämpel')], ['sudd', ICONS.eraser, t('Sudd')]];
+      tools.forEach(([id, ic, lab], i) => btn(ctx, 'tool:' + id, 6, 58 + i * 23, 54, 20, fit(lab, 40), { style: tool === id ? 'gold' : 'wood', font: SMALL, icon: ic, sel: tool === id }));
       // beställningen (uppe till vänster)
       const st = stats();
       if (order) {
-        const v = VILLAGER[order.who], okMain = st.main === order.glaze, okAcc = !order.accent || st.accent === order.accent;
+        const v = VILLAGER[order.who], okMain = st.main === order.glaze, okAcc = (!order.accent || st.accent === order.accent) && (!order.pattern || st.pattern === order.pattern);
         txt(ctx, t('Till {0}:', t(v.name)), 6, 24, WOOD_TXT, { shadow: '#56321e' });
         wrap(orderText(order), 120).slice(0, 2).forEach((l, j) => txt(ctx, l, 6, 32 + j * 7, PAPER, { shadow: '#56321e' }));
         if (okMain && okAcc) ctx.drawImage(ICONS.check, 5, 47); else ctx.drawImage(ICONS.cross, 5, 47);
-        txt(ctx, okMain && okAcc ? t('Färgen stämmer') : t('Fel färg än'), 16, 49, okMain && okAcc ? OK_LIGHT : BAD_LIGHT, { shadow: '#56321e' });
+        txt(ctx, okMain && okAcc ? t('Färgen stämmer') : okMain && order.pattern && st.pattern !== order.pattern ? t('Saknar mönster') : t('Fel färg än'), 16, 49, okMain && okAcc ? OK_LIGHT : BAD_LIGHT, { shadow: '#56321e' });
       } else txt(ctx, t('Fri glasering'), 6, 24, WOOD_TXT, { shadow: '#56321e' });
       // glasyrburkarna (höger)
       const px = 262, py = 24;
@@ -175,17 +178,17 @@ export function makeGlasyr(G) {
       if (msg && msgT > 0) toast(ctx, msg, 150, 30);
     },
     down(x, y) { const i = cellAt(x, y); if (i >= 0) { painting = true; lastCell = i; paint(i); } },
-    move(x, y) { if (!painting || tool === 'hink') return; const i = cellAt(x, y); if (i >= 0 && i !== lastCell) { lastCell = i; paint(i); } },
+    move(x, y) { if (!painting || tool === 'hink' || tool === 'stampel') return; const i = cellAt(x, y); if (i >= 0 && i !== lastCell) { lastCell = i; paint(i); } },
     up() { painting = false; lastCell = -1; },
     click(r) {
       if (r.id === 'hud:pause') { G.menus.show('pause'); return; }
       if (hudClick(G, r)) return;
-      if (r.id.startsWith('tool:')) { tool = r.id.slice(5); play('tick'); }
+      if (r.id.startsWith('tool:')) { const nt = r.id.slice(5); if (nt === 'stampel' && tool === 'stampel') pat = PATTERN_IDS[(PATTERN_IDS.indexOf(pat) + 1) % PATTERN_IDS.length]; tool = nt; play('tick'); }
       else if (r.id.startsWith('gl:')) { gsel = r.data; play('tick'); }
       else if (r.id === 'klar') done();
     },
     key(code) { if (code === 'Enter') done(); if (code === 'Escape') G.menus.show('pause'); },
     get _guide() { return { rect: [CX - 62, BASE - f.rows * RH * SC - 2, 124, f.rows * RH * SC + 4], painted: cells.some((c) => c !== '.') }; },   // guiden
-    _debug: { get cells() { return cells; }, fill(gId) { gsel = own.findIndex((g) => g.id === gId); tool = 'hink'; paint(valid.findIndex(Boolean)); }, done, stats, cellAt },
+    _debug: { get cells() { return cells; }, fill(gId) { gsel = own.findIndex((g) => g.id === gId); tool = 'hink'; paint(valid.findIndex(Boolean)); }, stamp(gId, p) { gsel = own.findIndex((g) => g.id === gId); tool = 'stampel'; if (p) pat = p; paint(valid.findIndex(Boolean)); }, done, stats, cellAt },
   };
 }

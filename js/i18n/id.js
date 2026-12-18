@@ -350,6 +350,14 @@ export default {
     "Havsgrön": "Hijau laut",
     "Plommon": "Plum",
     "Terrakotta": "Terakota",
-    "Skiffer": "Batu tulis"
+    "Skiffer": "Batu tulis",
+    "Stämpel": "Stempel",
+    "Prickar": "Bintik",
+    "Vågor": "Ombak",
+    "Rutor": "Kotak",
+    "Blad": "Daun",
+    "{0} med {1}": "{0} motif {1}",
+    "Saknar mönster": "Motif belum ada",
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "Baru: motif! Pilih Stempel saat memberi glasir."
   }
 };

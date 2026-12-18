@@ -4,7 +4,7 @@
 import { evTyp } from './handelse.js';
 import { FORMS, FORM, GLAZES, GLAZE, STAGES, START, VILLAGERS, REASONS, FIRST_FIRE, PIP_EVERY, PIP_SPEED, PIP_SPEED_COST, PIP_FORM_COST, GALLERY_SPOTS, GALLERY_RATE, GALLERY_CAP_H, DRY_RACK, CLAY_PACK, CLAY_PRICE, CLAY_CREDIT, starsFor, SELL_FACTOR, SPECIAL_STARS, BOOK_MILESTONE, BOOK_BONUS, LAB_COST } from './data.js';
 import { owns } from './kop.js';
-import { COLS, cellsValid, potStats, targetProf } from './pottery.js';
+import { COLS, cellsValid, potStats, targetProf, PATTERN_IDS } from './pottery.js';
 
 export const SAVE_KEY = 'kilnclay.save';
 export const SAVE_V = 1;
@@ -144,6 +144,7 @@ function firstOrders(s) {
 // s3 (rapporten 18 dec): bybornas vänskap. Varje leverans ger bybon ett hjärta. Fem hjärtan ger ett brev med en gåva,
 // tio en önskekruka: en egen beställning på tavlan (den finaste formen man kan göra) som betalar tre gånger och ger
 // tre stjärnor extra.
+export const PATTERN_CHANCE = 0.25, PATTERN_MULT = 1.5;   // s2: mönsterbeställningar
 export const HEART_LETTER = 5, HEART_WISH = 10, LETTER_GIFT = { coins: 60, clay: 8 }, WISH_MULT = 3, WISH_STARS = 3;
 function wishOrder(s, who, r) {
   const v = VILLAGERS.find((x) => x.id === who);
@@ -168,13 +169,16 @@ export function makeOrder(s, r, special = false) {
   const glaze = pick(gl, r).id;
   let accent = null;
   if (st >= 2 && gl.length > 2 && r() < 0.35) { const others = gl.filter((g) => g.id !== glaze); accent = pick(others, r).id; }
+  // s2: från steg 3 vill var fjärde bybo (utan rand) ha ett mönster – betalar en och en halv gång
+  let pattern = null;
+  if (!special && !accent && st >= 3 && r() < PATTERN_CHANCE) pattern = pick(PATTERN_IDS, r);
   // s1: under en händelse kommer dess gäster ofta (varannan beställning), annars bara byns egna
   const evt = evTyp(), ok = (v) => !v.mayor && (!v.ev || v.ev === evt);
   let people = VILLAGERS.filter((v) => ok(v) && !s.orders.some((o) => o.who === v.id));
   const guests = people.filter((v) => v.ev);
   if (guests.length && r() < 0.5) people = guests;
   const who = mayor ? 'mayor' : pick(people.length ? people : VILLAGERS.filter(ok), r).id;
-  return { id: newId(), who, form: form.id, glaze, accent, special, reason: pick(REASONS[form.id], r) };
+  return { id: newId(), who, form: form.id, glaze, accent, special, ...(pattern ? { pattern } : {}), reason: pick(REASONS[form.id], r) };
 }
 // fyller tavlan upp till stegets antal; första beställningen varje kalenderdag är dagens specialbeställning
 export function topUpOrders(s, now = Date.now()) {
@@ -230,7 +234,7 @@ export function tick(s, now = Date.now()) {
 // andra färg), annars en slumpad form och vanlig glasyr. Kvaliteten stiger lite med varje fartsteg.
 function pipBowl(s, r, at) {
   const gl = glazesOwned(s).filter((g) => !g.rare), known = pipKnows(s);
-  const want = s.orders.filter((o) => !o.accent && known.includes(o.form) && hasGlaze(s, o.glaze) && !s.shelf.some((p) => potFits(p, o)));
+  const want = s.orders.filter((o) => !o.accent && !o.pattern && known.includes(o.form) && hasGlaze(s, o.glaze) && !s.shelf.some((p) => potFits(p, o)));
   let fid, g;
   if (want.length && r() < 0.5) { const o = pick(want, r); fid = o.form; g = o.glaze; }
   else { fid = pick(known, r); g = pick(gl, r).id; }
@@ -299,7 +303,7 @@ export function bookBonus(s) {
 }
 
 // ---------- torget ----------
-export const potFits = (pot, o) => pot.form === o.form && pot.main === o.glaze && (!o.accent || pot.accent === o.accent);
+export const potFits = (pot, o) => pot.form === o.form && pot.main === o.glaze && (!o.accent || pot.accent === o.accent) && (!o.pattern || pot.pattern === o.pattern);
 // bästa krukan på hyllan för en beställning (högst kvalitet), eller -1
 export function bestFor(s, o) {
   let best = -1;
@@ -319,6 +323,7 @@ export function deliver(s, orderIx, shelfIx) {
   const pr = priceOf(pot, o.special);
   pr.rush = rushLeft(o) > 0;
   if (pr.rush) { pr.coins *= 2; pr.tip *= 2; }
+  if (o.pattern) { pr.coins = Math.round(pr.coins * PATTERN_MULT); pr.pattern = true; }   // s2
   if (o.wish) { pr.coins *= WISH_MULT; pr.tip *= WISH_MULT; pr.stars += WISH_STARS; pr.wish = true; }   // s3
   // s3: vänskapen – ett hjärta per leverans, brevet vid fem och önskekrukan vid tio
   if (!s.hearts) s.hearts = {};
@@ -395,7 +400,7 @@ export const rackFree = (s) => s.rack.length < DRY_RACK;
 // glaserad kruka: huvudglasyr och accent räknas ur cellerna
 export function finishGlaze(pot) {
   const st = potStats(pot.prof, FORM[pot.form].rows, pot.glaze);
-  pot.main = st.main; pot.accent = st.accent;
+  pot.main = st.main; pot.accent = st.accent; pot.pattern = st.pattern || null;   // s2
   return st;
 }
 // målvärdet för profilen (radier per lerrad)

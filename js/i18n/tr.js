@@ -350,6 +350,14 @@ export default {
     "Havsgrön": "Deniz yeşili",
     "Plommon": "Erik",
     "Terrakotta": "Terakota",
-    "Skiffer": "Arduvaz"
+    "Skiffer": "Arduvaz",
+    "Stämpel": "Damga",
+    "Prickar": "Puantiye",
+    "Vågor": "Dalgalar",
+    "Rutor": "Kareler",
+    "Blad": "Yapraklar",
+    "{0} med {1}": "{0}, {1} desenli",
+    "Saknar mönster": "Desen eksik",
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "Yeni: desenler! Sırlarken Damga'yı seç."
   }
 };

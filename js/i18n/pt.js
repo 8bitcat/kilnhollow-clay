@@ -363,6 +363,14 @@ export default {
     "Havsgrön": "Verde-mar",
     "Plommon": "Ameixa",
     "Terrakotta": "Terracota",
-    "Skiffer": "Ardósia"
+    "Skiffer": "Ardósia",
+    "Stämpel": "Carimbo",
+    "Prickar": "Bolinhas",
+    "Vågor": "Ondas",
+    "Rutor": "Xadrez",
+    "Blad": "Folhas",
+    "{0} med {1}": "{0} com {1}",
+    "Saknar mönster": "Falta o padrão",
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "Novo: padrões! Escolha Carimbo ao esmaltar."
   }
 };

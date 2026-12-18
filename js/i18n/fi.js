@@ -363,6 +363,14 @@ export default {
     "Havsgrön": "Merenvihreä",
     "Plommon": "Luumu",
     "Terrakotta": "Terrakotta",
-    "Skiffer": "Liuske"
+    "Skiffer": "Liuske",
+    "Stämpel": "Leimasin",
+    "Prickar": "Pilkut",
+    "Vågor": "Aallot",
+    "Rutor": "Ruudut",
+    "Blad": "Lehdet",
+    "{0} med {1}": "{0}, {1}",
+    "Saknar mönster": "Kuvio puuttuu",
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "Uutta: kuviot! Valitse Leimasin lasittaessa."
   }
 };

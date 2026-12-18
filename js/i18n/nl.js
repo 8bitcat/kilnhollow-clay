@@ -363,6 +363,14 @@ export default {
     "Havsgrön": "Zeegroen",
     "Plommon": "Pruim",
     "Terrakotta": "Terracotta",
-    "Skiffer": "Leisteen"
+    "Skiffer": "Leisteen",
+    "Stämpel": "Stempel",
+    "Prickar": "Stippen",
+    "Vågor": "Golven",
+    "Rutor": "Ruitjes",
+    "Blad": "Blaadjes",
+    "{0} med {1}": "{0} met {1}",
+    "Saknar mönster": "Patroon ontbreekt",
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "Nieuw: patronen! Kies Stempel bij het glazuren."
   }
 };

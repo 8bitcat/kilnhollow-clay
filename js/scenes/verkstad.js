@@ -4,7 +4,7 @@
 // gröna. Allt viktigt nås med ett tryck: en lapp på tavlan startar drejningen av just den krukan.
 import { ui, btn, txt, tw, wrap, fit, note, meter, plank, board, band, dim, dot, toast, ICONS, INK, INK_SOFT, GOLD, GOLD_INK, OK_INK, BAD_INK, PAPER, TEAL, CLAY, CREAM, WOOD_TXT, BIG, SMALL } from '../ui.js';
 import { workshopBg, drawWheel, kilnBg, kilnDoor, shelfBoard, drawAt, drawStanding, shadow, villagerSprite, pipSprite, stars as drawStars, PAL } from '../art.js';
-import { potSprite, miniPot } from '../pottery.js';
+import { potSprite, miniPot, PATTERN_NAME } from '../pottery.js';
 import { FORMS, FORM, GLAZE, VILLAGER, STAGES } from '../data.js';
 import { stageOf, stageN, kilnSlots, shelfCap, fireSecs, formOpen, startPot, kilnFree, loadKiln, tick, bestFor, stageReady, needsCredit, takeCredit, bookBonus, galleryOpen, galleryPending, galleryFull, nextReady, rushLeft, clock } from '../state.js';
 import { owns } from '../kop.js';
@@ -16,7 +16,9 @@ import { t } from '../i18n.js';
 
 const KX = 264, KY = 26, KW = 116, KH = 88;
 const fmt = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${(s / 60) | 0}:${String(s % 60).padStart(2, '0')}`; };
-export const orderText = (o) => o.accent ? t('{0} {1} med {2} rand', t(GLAZE[o.glaze].name), t(FORM[o.form].name).toLowerCase(), t(GLAZE[o.accent].name).toLowerCase()) : t('{0} {1}', t(GLAZE[o.glaze].name), t(FORM[o.form].name).toLowerCase());
+export const orderText = (o) => o.accent ? t('{0} {1} med {2} rand', t(GLAZE[o.glaze].name), t(FORM[o.form].name).toLowerCase(), t(GLAZE[o.accent].name).toLowerCase())
+  : o.pattern ? t('{0} med {1}', t('{0} {1}', t(GLAZE[o.glaze].name), t(FORM[o.form].name).toLowerCase()), t(PATTERN_NAME[o.pattern]).toLowerCase())   // s2
+  : t('{0} {1}', t(GLAZE[o.glaze].name), t(FORM[o.form].name).toLowerCase());
 
 export function makeVerkstad(G, opts = {}) {
   const s = G.ensureSave();
@@ -92,7 +94,7 @@ export function makeVerkstad(G, opts = {}) {
     G.seenOrders = G.seenOrders || new Set();
     let queue = 0;
     s.orders.forEach((o, i) => {
-      if (!G.seenOrders.has(o.id)) { G.seenOrders.add(o.id); appear[o.id] = tm + 0.15 + queue++ * 0.22; if (rushLeft(o) > 0) { say(t('Brådskande! Dubbla mynt om {0} får krukan inom 10 minuter.', t(VILLAGER[o.who].name))); G.st8('bradskande_ny'); } }
+      if (!G.seenOrders.has(o.id)) { G.seenOrders.add(o.id); appear[o.id] = tm + 0.15 + queue++ * 0.22; if (rushLeft(o) > 0) { say(t('Brådskande! Dubbla mynt om {0} får krukan inom 10 minuter.', t(VILLAGER[o.who].name))); G.st8('bradskande_ny'); } else if (o.pattern && !s.patternSeen) { s.patternSeen = true; G.persist(); say(t('Nytt: mönster! Välj Stämpel när du glaserar.')); G.st8('monster_ny'); } }
       const k = appear[o.id] == null ? 1 : Math.max(0, Math.min(1, (tm - appear[o.id]) / 0.3));
       if (appear[o.id] != null && k >= 1) { delete appear[o.id]; play('tick'); }
       const x = 10, y = 39 + i * 26, w = 100, h = 24, id = 'order:' + i;

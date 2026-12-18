@@ -272,6 +272,7 @@ const IC = {
   snow: [['..a..', 'a.b.a', '.bab.', 'abcba', '.bab.', 'a.b.a', '..a..'], { a: VAT[1], b: 0xc8e0ec, c: VITT[0] }],
   blom: [['.a.a.', 'aabaa', '.aaa.', '.ac..', '..c..', '.cc..'], { a: PINK[0], b: GUL[0], c: GRAS[1] }],            // s1: vårmarknaden
   flagga: [['abbbb', 'abccb', 'abbbb', 'a....', 'a....', 'a....'], { a: TRA[3], b: ROD[1], c: GUL[0] }],          // s1: helgmarknaden
+  stamp: [['.aaa.', '.aba.', '..b..', 'ccccc', 'cdcdc', '.ccc.'], { a: TRA[1], b: TRA[2], c: ROD[1], d: ROD[2] }],     // s2: stämpeln
   hjarta: [['.ab.ab.', 'abbbbbc', 'abbbbbc', '.bbbbc.', '..bbc..', '...c...'], { a: PINK[0], b: ROD[1], c: ROD[2] }],      // s3: vänskapen
   hjartaS: [['ab.ab', 'bbbbc', '.bbc.', '..c..'], { a: PINK[0], b: ROD[1], c: ROD[2] }],
   trophy: [['a.....a', 'abbbbba', 'abbcbba', '.bbbbb.', '..bbb..', '...b...', '..ddd..'], { a: GUL[2], b: GUL[1], c: GUL[0], d: TRA[3] }],

@@ -363,6 +363,14 @@ export default {
     "Havsgrön": "Meergrün",
     "Plommon": "Pflaume",
     "Terrakotta": "Terrakotta",
-    "Skiffer": "Schiefer"
+    "Skiffer": "Schiefer",
+    "Stämpel": "Stempel",
+    "Prickar": "Punkte",
+    "Vågor": "Wellen",
+    "Rutor": "Karos",
+    "Blad": "Blätter",
+    "{0} med {1}": "{0} mit {1}",
+    "Saknar mönster": "Muster fehlt",
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "Neu: Muster! Wähle beim Glasieren den Stempel."
   }
 };

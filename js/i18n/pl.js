@@ -350,6 +350,14 @@ export default {
     "Havsgrön": "Morska zieleń",
     "Plommon": "Śliwka",
     "Terrakotta": "Terakota",
-    "Skiffer": "Łupek"
+    "Skiffer": "Łupek",
+    "Stämpel": "Stempel",
+    "Prickar": "Kropki",
+    "Vågor": "Fale",
+    "Rutor": "Kratka",
+    "Blad": "Liście",
+    "{0} med {1}": "{0} w {1}",
+    "Saknar mönster": "Brak wzoru",
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "Nowość: wzory! Wybierz Stempel podczas szkliwienia."
   }
 };

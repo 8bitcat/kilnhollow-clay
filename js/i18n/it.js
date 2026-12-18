@@ -363,6 +363,14 @@ export default {
     "Havsgrön": "Verde mare",
     "Plommon": "Prugna",
     "Terrakotta": "Terracotta",
-    "Skiffer": "Ardesia"
+    "Skiffer": "Ardesia",
+    "Stämpel": "Timbro",
+    "Prickar": "Pois",
+    "Vågor": "Onde",
+    "Rutor": "Quadri",
+    "Blad": "Foglie",
+    "{0} med {1}": "{0} a {1}",
+    "Saknar mönster": "Manca il motivo",
+    "Nytt: mönster! Välj Stämpel när du glaserar.": "Novità: motivi! Scegli Timbro quando smalti."
   }
 };
