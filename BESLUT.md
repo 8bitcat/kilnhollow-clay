@@ -93,3 +93,5 @@
   Påsen i remsan har en röd prick de 72 timmar erbjudandet gäller. Priset är oförändrat ($2.99).
 - 2026-12-18 a6 Scenbyten: förra bilden tonas bort på 0,25 s ovanpå den nya (main.js goto/loop) i stället för hårda klipp.
 - 2026-12-18 a8 Hinken: glasyren stiger rad för rad nerifrån och upp på 0,3 s (bara visningen, sparad glasyr sätts direkt).
+- 2026-12-18 a1 Ugnen: efter elden flyger krukan från fönstret in i luckan (0,4 s). När den är klar glider den ut ur luckan,
+  går från matt till blank med blinkande glitter och glider i en båge till sin plats på hyllan (1,6 s); platsen står tom tills dess.

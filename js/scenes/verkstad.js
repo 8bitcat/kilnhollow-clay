@@ -21,6 +21,10 @@ export const orderText = (o) => o.accent ? t('{0} {1} med {2} rand', t(GLAZE[o.g
 export function makeVerkstad(G) {
   const s = G.ensureSave();
   let tm = 0, fire = null, picker = false, msg = '', msgT = 0;
+  // a1 (rapporten 18 dec): krukor som åker in i ugnen efter elden och krukor som kommer ut (lucka → blank → hyllan)
+  let inAnim = [], outAnim = [];
+  const doorPos = (i) => { const n = kilnSlots(s), dw = n > 3 ? 18 : 22, gap = 5, tot = n * dw + (n - 1) * gap, x0 = Math.round(KX + KW / 2 - tot / 2); return { x: x0 + i * (dw + gap) + (dw >> 1), y: KY + 46 + 25 }; };
+  const shelfPos = (j) => { const cap = shelfCap(s); return { x: Math.round(KX + (KW / cap) * (j + 0.5)), y: 146 }; };
   const say = (m) => { msg = m; msgT = 2.6; };
   music('verkstad');
   loop('eld', 0);
@@ -110,6 +114,27 @@ export function makeVerkstad(G) {
       const on = Math.sin(tm * 5) > 0;
       btn(ctx, 'kiln', KX + KW / 2 - 32, KY + 80, 64, 20, t('Bränn'), { style: 'red', font: BIG, icon: ICONS.flame, sel: on });
     }
+    // a1: in i ugnen (från fönstret till luckan) och ut (luckan → matt till blank med glitter → hyllan)
+    for (const a of inAnim) {
+      const k = Math.min(1, a.t / 0.4), d = doorPos(a.slot), sp = potSprite(a.pot, false, 0.5);
+      drawAt(ctx, sp, Math.round(166 + (d.x - 166) * k), Math.round(82 + (d.y - 82) * k - Math.sin(k * Math.PI) * 18));
+    }
+    for (const a of outAnim) {
+      const d = doorPos(a.slot), j = Math.max(0, s.shelf.indexOf(a.pot)), sh = shelfPos(j);
+      let x = d.x, y = d.y;
+      if (a.t < 0.35) y = d.y - 2 + Math.round((a.t / 0.35) * 6);                       // glider ut ur luckan
+      else if (a.t < 0.95) y = d.y + 4;                                                 // står framför ugnen och blir blank
+      else { const k = Math.min(1, (a.t - 0.95) / 0.6); x = d.x + (sh.x - d.x) * k; y = d.y + 4 + (sh.y - d.y - 4) * k - Math.sin(k * Math.PI) * 14; }
+      const shine = Math.max(0, Math.min(1, (a.t - 0.35) / 0.45));
+      shadow(ctx, Math.round(x), Math.round(y), 4, 2);
+      ctx.globalAlpha = 1 - shine; drawAt(ctx, potSprite(a.pot, false, 0.5), Math.round(x), Math.round(y));
+      ctx.globalAlpha = shine; drawAt(ctx, potSprite(a.pot, true, 0.5), Math.round(x), Math.round(y)); ctx.globalAlpha = 1;
+      if (a.t > 0.45 && a.t < 1.1) for (let g = 0; g < 4; g++) {                       // glitter: små kors som blinkar
+        const ph = (a.t * 6 + g * 0.37) % 1; if (ph > 0.5) continue;
+        const gx = Math.round(x - 6 + ((g * 7 + Math.floor(a.t * 3) * 5) % 13)), gy = Math.round(y - 4 - ((g * 5 + Math.floor(a.t * 3) * 3) % 12));
+        ctx.fillStyle = '#fff8ec'; ctx.fillRect(gx, gy - 1, 1, 3); ctx.fillRect(gx - 1, gy, 3, 1);
+      }
+    }
     // rök ur skorstenen när något bränns
     if (s.kiln.some((k) => k && now < k.end)) for (let i = 0; i < 4; i++) { const py = KY - ((tm * 12 + i * 7) % 26); const sz = (KY - py) > 12 ? 4 : 3; ctx.fillStyle = (KY - py) > 18 ? 'rgba(240,228,204,.45)' : 'rgba(240,228,204,.8)'; ctx.fillRect(KX + KW / 2 - 2 + Math.round(Math.sin(tm * 2 + i) * 3), Math.round(py), sz, sz - 1); }
   }
@@ -120,7 +145,7 @@ export function makeVerkstad(G) {
     const step = w / cap;
     for (let i = 0; i < cap; i++) {
       const p = s.shelf[i], cx = Math.round(KX + step * (i + 0.5));
-      if (!p) { ctx.fillStyle = 'rgba(30,26,20,.26)'; ctx.fillRect(cx - 4, y - 1, 8, 1); continue; }
+      if (!p || outAnim.some((a) => a.pot === p)) { ctx.fillStyle = 'rgba(30,26,20,.26)'; ctx.fillRect(cx - 4, y - 1, 8, 1); continue; }
       drawStanding(ctx, potSprite(p, true, 0.5), cx, y);
     }
     const full = s.shelf.length >= cap;
@@ -180,7 +205,11 @@ export function makeVerkstad(G) {
     name: 'verkstad',
     update(dt) {
       tm += dt; if (msgT > 0) msgT -= dt;
+      const before = s.kiln.map((k) => k?.pot || null);
       const r = tick(s);
+      before.forEach((p, i) => { if (p && !s.kiln[i] && s.shelf.includes(p)) outAnim.push({ pot: p, slot: i, t: 0 }); });
+      for (const a of inAnim) a.t += dt; inAnim = inAnim.filter((a) => a.t < 0.45);
+      for (const a of outAnim) a.t += dt; outAnim = outAnim.filter((a) => a.t < 1.6);
       if (r.fired || r.pip) {
         play('klar'); G.persist();
         if (s.newPage) { const k = s.newPage; s.newPage = null; say(t('Ny sida i krukboken!')); const b = bookBonus(s); if (b) setTimeout(() => G.menus.show('reward', { title: t('Krukboken'), lines: [t('{0} sidor fyllda!', Object.keys(s.book).length), t('+{0} mynt', b)] }), 600); G.persist(); void k; }
@@ -188,8 +217,9 @@ export function makeVerkstad(G) {
       if (fire) {
         if (!fire.res) fire.t += dt;
         else if ((fire.resT -= dt) <= 0) {
-          const pot = s.rack.shift();
+          const pot = s.rack.shift(), slot = kilnFree(s);
           loadKiln(s, pot, fire.res.mult);
+          if (slot >= 0) inAnim.push({ pot, slot, t: 0 });
           G.st8('ugn_' + Math.min(s.fires, 3));
           fire = null; loop('eld', 0); G.persist(); play('ugn');
         }
