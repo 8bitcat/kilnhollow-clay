@@ -95,3 +95,6 @@
 - 2026-12-18 a8 Hinken: glasyren stiger rad för rad nerifrån och upp på 0,3 s (bara visningen, sparad glasyr sätts direkt).
 - 2026-12-18 a1 Ugnen: efter elden flyger krukan från fönstret in i luckan (0,4 s). När den är klar glider den ut ur luckan,
   går från matt till blank med blinkande glitter och glider i en båge till sin plats på hyllan (1,6 s); platsen står tom tills dess.
+- 2026-12-18 a3 Figurerna: animalSprite fick poser (andas = överkroppen 1 bildpunkt högre, vinka = höger arm uppe,
+  arbeta1/2 = händerna framför kroppen). Byborna och Clemmie andas var 2,4 s och vinkar en kort stund ibland (osynkat),
+  Pip drejar med händerna vid skivan, och bybon hoppar till när krukan kommer (a2). Den som går hem med krukan vinkar inte.

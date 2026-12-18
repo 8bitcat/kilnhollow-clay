@@ -125,7 +125,7 @@ export function makeTorg(G) {
       if (!s.shelf.length && !talk) { const m = t('Ståndet är tomt - bränn krukor i ugnen'), w = tw(m) + 10; note(ctx, 186 - (w >> 1), 132, w, 11, { pin: false }); txt(ctx, m, 186, 135, INK, { align: 'center' }); }
       // de som lämnat: står kvar med krukan, hoppar till när den landar och går sedan hem (a2, a3)
       for (const l of leavers) {
-        const v = VILLAGER[l.who], img = villagerSprite(v, tm, l.i), walk = Math.max(0, l.t - 1.5);
+        const v = VILLAGER[l.who], img = villagerSprite(v, tm, l.i, true), walk = Math.max(0, l.t - 1.5);
         const x = Math.round(l.x + l.dir * walk * 70), hop = l.t > 0.5 && l.t < 0.8 ? Math.round(Math.sin((l.t - 0.5) / 0.3 * Math.PI) * 4) : 0;
         const step = walk > 0 ? (((walk * 8) | 0) % 2) : 0;
         drawStanding(ctx, img, x, l.y - hop - step);

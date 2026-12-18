@@ -189,8 +189,10 @@ function head(G, kind, blink, C) {
   else { gset(G, 11, 18, NOSE); gset(G, 12, 18, NOSE); }
 }
 // en bybo som bild. blink = ögonen stängda, kind = djuret, col = kläderna, apron = förkläde (Clemmie)
-export function animalSprite(kind, col, blink = false, apron = false) {
-  return cached(`dj2|${kind}|${col}|${blink}|${apron}`, () => {
+// a3 (rapporten 18 dec): pose = null | 'andas' (överkroppen 1 bildpunkt högre) | 'vinka' (höger arm uppe) |
+// 'arbeta1'/'arbeta2' (båda händerna framför kroppen, upp och ned – Pip vid drejskivan)
+export function animalSprite(kind, col, blink = false, apron = false, pose = null) {
+  return cached(`dj2|${kind}|${col}|${blink}|${apron}|${pose}`, () => {
     const G = grid(24, 34), F = FUR[kind] || FUR.igelkott, C = ramp(col);
     if (kind === 'ekorre') { ell(G, 19.6, 22, 4, 8.4, [0xf0a868, F.fur[1], F.fur[2]]); for (let y = 16; y < 28; y++) gset(G, 21, y, F.fur[0]); }
     // ben och skor
@@ -198,9 +200,17 @@ export function animalSprite(kind, col, blink = false, apron = false) {
     // kroppen (kläderna) och armarna
     box(G, 6, 20, 12, 10, C, { round: false });
     for (let y = 26; y < 30; y++) { gset(G, 5, y, C[0]); gset(G, 18, y, C[2]); }
-    box(G, 4, 21, 2, 5, [C[0], C[0], C[1]], { round: false }); box(G, 18, 21, 2, 5, [C[1], C[2], C[2]], { round: false });
-    const hand = kind === 'mullvad' ? PINK : F.leg;
-    ell(G, 5, 27, 1.5, 1.4, hand); ell(G, 19, 27, 1.5, 1.4, hand);
+    const hand = kind === 'mullvad' ? PINK : F.leg, work = pose === 'arbeta1' || pose === 'arbeta2';
+    if (work) {
+      const hy = pose === 'arbeta1' ? 25 : 27;
+      box(G, 4, 21, 2, 3, [C[0], C[0], C[1]], { round: false }); box(G, 18, 21, 2, 3, [C[1], C[2], C[2]], { round: false });
+      ell(G, 7, hy, 1.5, 1.4, hand); ell(G, 16, hy, 1.5, 1.4, hand);
+    } else {
+      box(G, 4, 21, 2, 5, [C[0], C[0], C[1]], { round: false });
+      if (pose === 'vinka') { box(G, 19, 15, 2, 7, [C[1], C[2], C[2]], { round: false }); ell(G, 20, 14, 1.5, 1.4, hand); }
+      else { box(G, 18, 21, 2, 5, [C[1], C[2], C[2]], { round: false }); ell(G, 19, 27, 1.5, 1.4, hand); }
+      ell(G, 5, 27, 1.5, 1.4, hand);
+    }
     if (apron) {
       for (let y = 22; y < 30; y++) for (let x = 8; x < 16; x++) gset(G, x, y, x === 8 ? PAP[0] : x >= 14 ? PAP[2] : PAP[1]);
       for (let x = 10; x < 14; x++) gset(G, x, 26, PAP[3]); gset(G, 10, 27, PAP[3]); gset(G, 13, 27, PAP[3]);
@@ -211,6 +221,7 @@ export function animalSprite(kind, col, blink = false, apron = false) {
     }
     if (kind === 'mus') { for (const [x, y] of [[7, 21], [8, 22], [9, 23], [10, 24], [13, 24], [14, 23], [15, 22], [16, 21]]) gset(G, x, y, GUL[1]); gset(G, 11, 25, GUL[0]); gset(G, 12, 25, GUL[1]); gset(G, 11, 26, GUL[2]); gset(G, 12, 26, GUL[2]); }
     head(G, kind, blink, C);
+    if (pose === 'andas') for (let y = 0; y < 28; y++) for (let x = 0; x < G.w; x++) G.d[y * G.w + x] = G.d[(y + 1) * G.w + x];
     const O = outlined(G);
     // beskär uppifrån (bubblorna placeras över huvudet)
     let top = 0; while (top < O.h - 1 && O.d.slice(top * O.w, top * O.w + O.w).every((v) => v === -1)) top++;
@@ -218,12 +229,15 @@ export function animalSprite(kind, col, blink = false, apron = false) {
     return gCanvas(T);
   });
 }
-export function villagerSprite(v, t = 0, seed = 0) {
+// andas var 2,4 s och vinkar en kort stund ibland; seed sprider byborna så att de inte rör sig i takt
+const poseAt = (t, seed, wave = 9) => { const w = (t * 0.9 + seed * 2.3) % wave; if (w > wave - 0.7) return 'vinka'; return ((t * 0.8 + seed * 0.53) % 2.4) > 1.2 ? 'andas' : null; };
+export function villagerSprite(v, t = 0, seed = 0, still = false) {
   const blink = ((t * 0.7 + seed * 0.37) % 4) > 3.85;
-  return animalSprite(v.kind, v.col, blink);
+  return animalSprite(v.kind, v.col, blink, false, still ? null : poseAt(t, seed));
 }
-export function clemmieSprite(t = 0) { return animalSprite('gravling', 0x8a5a3a, (t % 4.3) > 4.15, true); }
-export function pipSprite(t = 0) { return animalSprite('igelkott', 0x5a9a4a, (t % 3.7) > 3.55); }
+export function clemmieSprite(t = 0) { return animalSprite('gravling', 0x8a5a3a, (t % 4.3) > 4.15, true, poseAt(t, 0.4, 11)); }
+// Pip drejar: händerna upp och ned vid skivan
+export function pipSprite(t = 0, work = true) { return animalSprite('igelkott', 0x5a9a4a, (t % 3.7) > 3.55, false, work ? (((t * 4) | 0) % 2 ? 'arbeta1' : 'arbeta2') : poseAt(t, 1.7)); }
 
 // ---------- ikoner ----------
 // Små ikoner med ramp och sel-out (ritas i spelpixlar, 6–9 bildpunkter + kontur).
