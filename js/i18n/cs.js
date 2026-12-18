@@ -346,6 +346,12 @@ export default {
     "Lerpåse": "Pytel hlíny",
     "60 lera direkt": "60 hlíny hned",
     "{0}: 60 lera för {1}": "{0}: 60 hlíny za {1}",
-    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Žádné předplatné. Jednorázové nákupy patří k účtu Apple."
+    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Žádné předplatné. Jednorázové nákupy patří k účtu Apple.",
+    "Önskekruka! x3": "Vysněná nádoba! x3",
+    "Tack för alla fina krukor! Här är en liten gåva.": "Děkuji za všechny krásné nádoby! Tady je malý dárek.",
+    "+{0} mynt  +{1} lera": "+{0} mincí  +{1} hlíny",
+    "Du är min bästa vän i byn. Gör du en önskekruka åt mig?": "Jsi můj nejlepší přítel ve vesnici. Uděláš mi vysněnou nádobu?",
+    "Den betalar tre gånger så mycket.": "Platí se za ni trojnásobek.",
+    "Brev från {0}": "Dopis od {0}"
   }
 };

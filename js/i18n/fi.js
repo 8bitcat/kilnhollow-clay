@@ -346,6 +346,12 @@ export default {
     "Lerpåse": "Savisäkki",
     "60 lera direkt": "60 savea heti",
     "{0}: 60 lera för {1}": "{0}: 60 savea, {1}",
-    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Ei tilauksia. Kertaostot seuraavat Apple-tiliäsi."
+    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Ei tilauksia. Kertaostot seuraavat Apple-tiliäsi.",
+    "Önskekruka! x3": "Toiveruukku! x3",
+    "Tack för alla fina krukor! Här är en liten gåva.": "Kiitos kaikista kauniista ruukuista! Tässä pieni lahja.",
+    "+{0} mynt  +{1} lera": "+{0} kolikkoa  +{1} savea",
+    "Du är min bästa vän i byn. Gör du en önskekruka åt mig?": "Olet paras ystäväni kylässä. Teetkö minulle toiveruukun?",
+    "Den betalar tre gånger så mycket.": "Siitä maksetaan kolme kertaa enemmän.",
+    "Brev från {0}": "Kirje: {0}"
   }
 };

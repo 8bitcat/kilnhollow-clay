@@ -333,6 +333,12 @@ export default {
     "Lerpåse": "Kil torbası",
     "60 lera direkt": "Hemen 60 kil",
     "{0}: 60 lera för {1}": "{0}: {1} karşılığı 60 kil",
-    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Abonelik yok. Tek seferlik alımlar Apple hesabına bağlı."
+    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Abonelik yok. Tek seferlik alımlar Apple hesabına bağlı.",
+    "Önskekruka! x3": "Dilek çömleği! x3",
+    "Tack för alla fina krukor! Här är en liten gåva.": "Bütün o güzel çömlekler için teşekkürler! İşte küçük bir hediye.",
+    "+{0} mynt  +{1} lera": "+{0} para  +{1} kil",
+    "Du är min bästa vän i byn. Gör du en önskekruka åt mig?": "Köydeki en iyi arkadaşımsın. Bana bir dilek çömleği yapar mısın?",
+    "Den betalar tre gånger så mycket.": "Üç kat fazla ödüyor.",
+    "Brev från {0}": "{0} mektup yolladı"
   }
 };

@@ -333,6 +333,12 @@ export default {
     "Lerpåse": "Karung tanah liat",
     "60 lera direkt": "60 tanah liat langsung",
     "{0}: 60 lera för {1}": "{0}: 60 tanah liat {1}",
-    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Tanpa langganan. Pembelian sekali ikut akun Apple-mu."
+    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Tanpa langganan. Pembelian sekali ikut akun Apple-mu.",
+    "Önskekruka! x3": "Gerabah impian! x3",
+    "Tack för alla fina krukor! Här är en liten gåva.": "Terima kasih untuk semua gerabah yang indah! Ini hadiah kecil.",
+    "+{0} mynt  +{1} lera": "+{0} koin  +{1} tanah liat",
+    "Du är min bästa vän i byn. Gör du en önskekruka åt mig?": "Kamu sahabat terbaikku di desa. Maukah kamu membuatkan gerabah impian untukku?",
+    "Den betalar tre gånger så mycket.": "Bayarannya tiga kali lipat.",
+    "Brev från {0}": "Surat dari {0}"
   }
 };

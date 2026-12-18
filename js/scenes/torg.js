@@ -6,7 +6,7 @@ import { ui, btn, txt, tw, wrap, fit, toast, plank, note, dim, ICONS, INK, INK_S
 import { marketBg, drawStall, drawAt, drawStanding, villagerSprite, animalSprite, bubble, selout, PAL, stars as drawStars } from '../art.js';
 import { potSprite, miniPot } from '../pottery.js';
 import { VILLAGER, GLAZE, FORM, CLAY_PACK, CLAY_PRICE } from '../data.js';
-import { bestFor, deliver, sellRest, potFits, endDay, priceOf, buyClay, shelfCap, rushLeft, clock } from '../state.js';
+import { bestFor, deliver, sellRest, potFits, endDay, priceOf, buyClay, shelfCap, rushLeft, clock, LETTER_GIFT } from '../state.js';
 import { drawHud, hudClick } from '../hud.js';
 import { hint, drawClemmie } from '../clemmie.js';
 import { orderText } from './verkstad.js';
@@ -47,6 +47,9 @@ export function makeTorg(G) {
     fx.push({ text: '+' + res.coins, col: '#fff0a0', x: vx + 2, y: sp.y - 66, t: -0.45, icon: ICONS.coin });
     fx.push({ text: '+' + res.stars, col: '#ffe070', x: vx + 2, y: sp.y - 77, t: -0.55, icon: ICONS.star });
     if (res.rush) { fx.push({ text: t('I tid! x2'), col: '#ffb070', x: vx + 2, y: sp.y - 88, t: -0.65 }); G.st8('bradskande_klar'); }   // s5
+    // s3: hjärtat stiger över bybon; önskekrukan tackas extra
+    fx.push({ text: res.wish ? t('Önskekruka! x3') : '+1', col: '#ff9aa8', x: vx + 2, y: sp.y - (res.rush ? 99 : 88), t: -0.7, icon: ICONS.hjarta });
+    if (res.wish) G.st8('van_onskan_klar');
     // a4: mynten och stjärnorna flyger till remsan, som räknar upp och studsar när de kommer fram
     G.hudLag.coins += res.coins; G.hudLag.stars += res.stars;
     const nc = Math.min(6, Math.max(2, Math.round(res.coins / 6))), ns = Math.min(4, Math.max(1, res.stars));
@@ -79,6 +82,15 @@ export function makeTorg(G) {
         if (lines[1]) extras.push({ text: lines[1], glaze: evr.final || null, snow: !evr.final });
       } else setTimeout(() => G.menus.show('reward', { title: t(TYP().klart), lines, glaze: evr.final || null }), res.unlocked ? 2600 : 900);
       if (evr.final || evr.finalKr) { G.st8(evTyp() === 'vinter' ? 'vinter_klar' : evTyp() + '_klar'); G.happy('vinter'); }
+    }
+    // s3: brevet vid fem hjärtan och önskekrukan vid tio
+    if (res.letter || res.wishNew) {
+      const nm = t(VILLAGER[res.who].name), lines = [];
+      if (res.letter) lines.push(t('Tack för alla fina krukor! Här är en liten gåva.'), t('+{0} mynt  +{1} lera', LETTER_GIFT.coins, LETTER_GIFT.clay));
+      if (res.wishNew) lines.push(t('Du är min bästa vän i byn. Gör du en önskekruka åt mig?'), t('Den betalar tre gånger så mycket.'));
+      G.st8(res.letter ? 'van_brev' : 'van_onskan');
+      if (last) extras.push({ text: t('Brev från {0}', nm) + ': ' + lines[lines.length - 1], icon: 'hjarta' });
+      else setTimeout(() => G.menus.show('reward', { title: t('Brev från {0}', nm), lines, who: res.who }), 900 + (res.unlocked ? 1700 : 0) + (evr ? 1700 : 0));
     }
     // p5: startpaketet efter en lyckad leverans dag 3–4 (förut hoppade det upp när man gick in i verkstaden dag 4)
     if (!last && s.day >= 3 && pot.q >= 0.6 && !s.starterOffered && !owns('starter') && !owns('keys') && !res.unlocked && !evr) {
@@ -146,6 +158,14 @@ export function makeTorg(G) {
         ctx.drawImage(ic, bx + ((iw - ic.width) >> 1), by);
         txt(ctx, nm, bx + (iw >> 1), by + ic.height + 1, '#5a3a26', { align: 'center' });
         if (sp.o.special) ctx.drawImage(ICONS.star, bx - 8, by - 6);
+        // s3: vänskapen – hjärtan i bubblans hörn, önskekrukan med ett stort hjärta
+        if (sp.o.wish) ctx.drawImage(ICONS.hjarta, bx - 8, by - 6);
+        else {
+          const h = s.hearts?.[sp.o.who] || 0;
+          if (h) { const m = String(Math.min(h, 99)), hw = ICONS.hjartaS.width, bw = tw(m) + hw + 5, x0 = rushLeft(sp.o) ? bx - 6 - (bw >> 1) : bx + iw + 4 - bw, y0 = rushLeft(sp.o) ? by - 3 : by - 12;
+            ctx.fillStyle = '#a8343a'; ctx.fillRect(x0, y0, bw, 9); ctx.fillStyle = '#fff8ec'; ctx.fillRect(x0 + 1, y0 + 1, bw - 2, 7);
+            ctx.drawImage(ICONS.hjartaS, x0 + 1, y0 + 9 - ICONS.hjartaS.height); txt(ctx, m, x0 + hw + 2, y0 + 1, '#a8343a'); }
+        }
         const rush = rushLeft(sp.o);
         if (rush) { const m = 'x2 ' + clock(rush), mw = tw(m) + 6; ctx.fillStyle = '#c0463a'; ctx.fillRect(bx + (iw >> 1) - (mw >> 1), by - 12, mw, 8); txt(ctx, m, bx + (iw >> 1), by - 11, '#fff8ec', { align: 'center' }); }   // s5
         if (bestFor(s, sp.o) >= 0 && ((tm * 2) | 0) % 2) ctx.drawImage(ICONS.check, sp.x + 9, sp.y - img.height - 4);
@@ -206,7 +226,7 @@ export function makeTorg(G) {
         let ey = y + 54;
         ex.forEach((e, i) => {
           const yy = ey + ((exH[i] - 7) >> 1); ey += exH[i];
-          const ic = e.glaze ? miniPot('vas', e.glaze) : ICONS.snow, tx = tw(e.text) + ic.width + 4, x0 = x + ((w - tx) >> 1);
+          const ic = e.glaze ? miniPot('vas', e.glaze) : ICONS[e.icon || TYP().ikon] || ICONS.snow, tx = tw(e.text) + ic.width + 4, x0 = x + ((w - tx) >> 1);
           ctx.drawImage(ic, x0, yy + 3 - (ic.height >> 1)); txt(ctx, e.text, x0 + ic.width + 4, yy, CLAY);
         });
         txt(ctx, t('Nya beställningar väntar på tavlan.'), x + w / 2, y + 58 + exSum, INK_SOFT, { align: 'center' });

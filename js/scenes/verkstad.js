@@ -101,12 +101,13 @@ export function makeVerkstad(G, opts = {}) {
       const d = (ui.pressed === id ? 1 : 0) - Math.round((1 - k) * (1 - k) * 18), ready = bestFor(s, o) >= 0;
       const dx = ui.pressed === id ? 1 : 0;
       const rush = rushLeft(o);
-      note(ctx, x + dx, y + d, w, h, { tint: o.special ? 0xfff0a0 : ready ? 0xd8f0b8 : rush ? 0xffd8b8 : 0xf2e0b8, pinCol: o.special ? '#f6d050' : rush ? '#e07a20' : '#c23e3a', pin: k >= 1 });
+      note(ctx, x + dx, y + d, w, h, { tint: o.special ? 0xfff0a0 : ready ? 0xd8f0b8 : o.wish ? 0xffd8e0 : rush ? 0xffd8b8 : 0xf2e0b8, pinCol: o.special ? '#f6d050' : o.wish ? '#e0607a' : rush ? '#e07a20' : '#c23e3a', pin: k >= 1 });   // s3: önskekrukan är rosa
       const v = VILLAGER[o.who];
       ctx.drawImage(miniPot(o.form, o.glaze, o.accent), x + 2 + dx, y + h - miniPot(o.form, o.glaze, o.accent).height - 1 + d);
       txt(ctx, fit(t(v.name), 58), x + 22 + dx, y + 3 + d, o.special ? GOLD_INK : CLAY);
       wrap(orderText(o), 74).slice(0, 2).forEach((l, j) => txt(ctx, l, x + 22 + dx, y + 10 + j * 6 + d, INK));
       if (o.special) { ctx.drawImage(ICONS.star, x + w - 11 + dx, y + 2 + d); }
+      else if (o.wish) { ctx.drawImage(ICONS.hjarta, x + w - 11 + dx, y + 2 + d); txt(ctx, 'x3', x + w - 3 + dx, y + 10 + d, '#c0463a', { align: 'right' }); }   // s3
       else if (rush) { txt(ctx, clock(rush), x + w - 3 + dx, y + 3 + d, '#c0463a', { align: 'right' }); txt(ctx, 'x2', x + w - 3 + dx, y + 10 + d, '#c0463a', { align: 'right' }); }   // s5
       if (ready) ctx.drawImage(ICONS.check, x + w - 11 + dx, y + h - 9 + d);   // (guiden lyser på första lappen, js/guide.js)
     });

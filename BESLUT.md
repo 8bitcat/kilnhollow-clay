@@ -142,3 +142,9 @@
   kilnhollow-pottery skiljer de sig tydligt (rubrikremsa, inramat spel, annan HUD). likhetskoll: 23 % (gräns 30).
 - 2026-12-18 1.1 (2): byggt hemma via BYGGKO (bygg:194), VALID, IN_BETA_TESTING, Carl INSTALLED. inskickskoll 0 fel.
   Game Center: krukbok_54 sänkt från 150 till 100 poäng (Apples tak per prestation). asc-app.mjs väntar nu vid 429.
+- 2026-12-18 s3 Bybornas vänskap: varje leverans ger bybon ett hjärta (bricka vid bubblan på torget, «+1» med hjärta
+  som stiger). Fem hjärtan ger ett brev (bybon + radbruten text i belöningsrutan) med 60 mynt och 8 lera, tio en
+  önskekruka: rosa lapp med hjärta och «x3» på tavlan, den finaste formen man kan göra, tre gånger betalt och tre
+  stjärnor extra. Väntar önskan på en plats tar dagens specialbeställning företräde. Gästerna (marknaderna) får sin
+  önskekruka först när de är på torget igen. Händelser: van_brev, van_onskan, van_onskan_klar. Dagens ruta visar nu
+  rätt ikon för vår- och helgmarknaden (förut alltid snöflinga).

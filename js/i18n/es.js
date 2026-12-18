@@ -346,6 +346,12 @@ export default {
     "Lerpåse": "Saco de arcilla",
     "60 lera direkt": "60 de arcilla al instante",
     "{0}: 60 lera för {1}": "{0}: 60 de arcilla por {1}",
-    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Sin suscripciones. Las compras únicas siguen a tu cuenta de Apple."
+    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Sin suscripciones. Las compras únicas siguen a tu cuenta de Apple.",
+    "Önskekruka! x3": "¡Vasija deseada! x3",
+    "Tack för alla fina krukor! Här är en liten gåva.": "¡Gracias por todas las vasijas tan bonitas! Aquí tienes un regalito.",
+    "+{0} mynt  +{1} lera": "+{0} monedas  +{1} arcilla",
+    "Du är min bästa vän i byn. Gör du en önskekruka åt mig?": "Eres mi mejor amigo del pueblo. ¿Me haces una vasija deseada?",
+    "Den betalar tre gånger så mycket.": "Se paga el triple.",
+    "Brev från {0}": "Carta de {0}"
   }
 };

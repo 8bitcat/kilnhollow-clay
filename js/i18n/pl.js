@@ -333,6 +333,12 @@ export default {
     "Lerpåse": "Worek gliny",
     "60 lera direkt": "60 gliny od razu",
     "{0}: 60 lera för {1}": "{0}: 60 gliny za {1}",
-    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Bez subskrypcji. Zakupy jednorazowe są na koncie Apple."
+    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Bez subskrypcji. Zakupy jednorazowe są na koncie Apple.",
+    "Önskekruka! x3": "Wymarzony dzban! x3",
+    "Tack för alla fina krukor! Här är en liten gåva.": "Dziękuję za wszystkie piękne naczynia! Oto mały prezent.",
+    "+{0} mynt  +{1} lera": "+{0} monet  +{1} gliny",
+    "Du är min bästa vän i byn. Gör du en önskekruka åt mig?": "Jesteś moim najlepszym przyjacielem we wsi. Zrobisz mi wymarzony dzban?",
+    "Den betalar tre gånger så mycket.": "Płaci trzy razy więcej.",
+    "Brev från {0}": "List od {0}"
   }
 };

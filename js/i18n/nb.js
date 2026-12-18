@@ -346,6 +346,12 @@ export default {
     "Lerpåse": "Leirsekk",
     "60 lera direkt": "60 leire med en gang",
     "{0}: 60 lera för {1}": "{0}: 60 leire for {1}",
-    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Ingen abonnementer. Engangskjøp følger Apple-kontoen din."
+    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Ingen abonnementer. Engangskjøp følger Apple-kontoen din.",
+    "Önskekruka! x3": "Ønskekrukke! x3",
+    "Tack för alla fina krukor! Här är en liten gåva.": "Takk for alle de fine krukkene! Her er en liten gave.",
+    "+{0} mynt  +{1} lera": "+{0} mynter  +{1} leire",
+    "Du är min bästa vän i byn. Gör du en önskekruka åt mig?": "Du er min beste venn i landsbyen. Lager du en ønskekrukke til meg?",
+    "Den betalar tre gånger så mycket.": "Den betaler tre ganger så mye.",
+    "Brev från {0}": "Brev fra {0}"
   }
 };

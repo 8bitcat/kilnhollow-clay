@@ -168,4 +168,5 @@ export const EN = {
   'Blom': 'Blossom', 'Ester': 'Ester', 'Frans': 'Frans', 'Greta': 'Greta',
   'Lerpåse': 'Clay Bag', '60 lera direkt': '60 clay right away', '{0}: 60 lera för {1}': '{0}: 60 clay for {1}',
   'Inga prenumerationer. Engångsköpen följer ditt Apple-konto.': 'No subscriptions. One-time purchases follow your Apple account.',
+  'Önskekruka! x3': 'Wish pot! x3', 'Tack för alla fina krukor! Här är en liten gåva.': 'Thank you for all the lovely pots! Here is a little gift.', '+{0} mynt  +{1} lera': '+{0} coins  +{1} clay', 'Du är min bästa vän i byn. Gör du en önskekruka åt mig?': 'You are my best friend in the village. Will you make me a wish pot?', 'Den betalar tre gånger så mycket.': 'It pays three times as much.', 'Brev från {0}': 'Letter from {0}',
 };

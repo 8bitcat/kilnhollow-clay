@@ -3,7 +3,7 @@
 // paus och erbjudandena (startpaketet efter dag 3, rakuugnen när ugnen varit flaskhals). Allt på träbrickor
 // med lersigill och papperslappar, i Kilnhollows jordfärger.
 import { ui, btn, txt, tw, wrap, fit, note, dim, plank, panel, toggle, band, ICONS, GOLD, GOLD_INK, INK, INK_SOFT, PAPER, CLAY, TEAL, WOOD_TXT, BIG, SMALL } from './ui.js';
-import { stars, clemmieSprite, pipSprite, drawAt, drawStanding } from './art.js';
+import { stars, clemmieSprite, pipSprite, villagerSprite, drawAt, drawStanding } from './art.js';
 import { formIcon, miniPot } from './pottery.js';
 import { play, isMuted, setMuted, isMusicOff, setMusicOff } from './sound.js';
 import { t, LANG, LANGS, setLang, langName } from './i18n.js';
@@ -12,7 +12,7 @@ import { notisOn, setNotis, askOnce, declineAsk } from './notify.js';
 import { restore, buy, priceText, canBuy, hasPrice } from './shop.js';
 import { PRODUCTS, owns } from './kop.js';
 import { APP_STORE_ID, VERSION, WEB, STATS_APP } from './config.js';
-import { CLAY_PACK, CLAY_PRICE, FORM } from './data.js';
+import { CLAY_PACK, CLAY_PRICE, FORM, VILLAGER } from './data.js';
 import { sharePot } from './dela.js';
 import { potSprite } from './pottery.js';
 import { collectGallery, pipEvery, pipKnows, pipSpeedCost, pipLearnable, pipFaster, pipLearn } from './state.js';
@@ -383,6 +383,16 @@ export function makeMenus(G) {
       if (p.stars) lines.push(t('+{0} stjärnor', p.stars));
       if (p.streak > 1) lines.push(t('{0} dagar i rad: +{1} %', p.streak, Math.round(p.bonus * 100)));
       data.lines = lines; data.p = null;
+    }
+    // s3: brev från en bybo – bybon till vänster och brevet radbrutet till höger
+    if (data.who && VILLAGER[data.who]) {
+      drawStanding(ctx, villagerSprite(VILLAGER[data.who], tm, 0), x + 30, y + 92);
+      ctx.drawImage(ICONS.hjarta, x + 26, y + 40);
+      let yy = y + 26;
+      for (const [k, l] of lines.entries()) for (const r of wrap(l, 138)) { txt(ctx, r, x + 56, yy, k % 2 ? CLAY : INK); yy += 8; }
+      for (const c of confetti) { ctx.fillStyle = c.c; ctx.fillRect(Math.round(c.x), Math.round(c.y), 2, 2); }
+      btn(ctx, 'm:ok', x + w / 2 - 40, y + h - 24, 80, 18, t('Härligt!'), { style: 'main', font: BIG });
+      return;
     }
     const icon = data.glaze ? formIcon('vas', data.glaze) : data.house ? null : formIcon('kruka', 'ockra');
     if (icon) drawStanding(ctx, icon, x + w / 2, y + 74, 0.32);

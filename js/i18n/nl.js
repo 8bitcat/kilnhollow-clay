@@ -346,6 +346,12 @@ export default {
     "Lerpåse": "Zak klei",
     "60 lera direkt": "Direct 60 klei",
     "{0}: 60 lera för {1}": "{0}: 60 klei voor {1}",
-    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Geen abonnementen. Eenmalige aankopen volgen je Apple-account."
+    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Geen abonnementen. Eenmalige aankopen volgen je Apple-account.",
+    "Önskekruka! x3": "Wenspot! x3",
+    "Tack för alla fina krukor! Här är en liten gåva.": "Bedankt voor alle mooie potten! Hier is een klein cadeautje.",
+    "+{0} mynt  +{1} lera": "+{0} munten  +{1} klei",
+    "Du är min bästa vän i byn. Gör du en önskekruka åt mig?": "Jij bent mijn beste vriend in het dorp. Maak je een wenspot voor me?",
+    "Den betalar tre gånger så mycket.": "Hij levert drie keer zoveel op.",
+    "Brev från {0}": "Brief van {0}"
   }
 };

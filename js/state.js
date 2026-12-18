@@ -35,6 +35,8 @@ export function newGame(now = Date.now()) {
     galleryT: now,
     pipT: now,
     pipLv: 0, pipForms: ['skal'],
+    hearts: {},                     // s3: bybornas vänskap, hjärtan per bybo
+    wishes: [],                     // s3: bybor med tio hjärtan vars önskekruka inte har kommit upp på tavlan än
     book: {},                       // 'form|glasyr' → bästa kvalitet
     bookPaid: 0,
     waits: 0,                       // gånger man velat bränna men ugnen var full (rakuerbjudandet)
@@ -126,7 +128,23 @@ function firstOrders(s) {
     { id: newId(), who: 'nypon', form: 'kruka', glaze: 'ockra', accent: null, special: false, reason: REASONS.kruka[0] },
   ];
 }
+// s3 (rapporten 18 dec): bybornas vänskap. Varje leverans ger bybon ett hjärta. Fem hjärtan ger ett brev med en gåva,
+// tio en önskekruka: en egen beställning på tavlan (den finaste formen man kan göra) som betalar tre gånger och ger
+// tre stjärnor extra.
+export const HEART_LETTER = 5, HEART_WISH = 10, LETTER_GIFT = { coins: 60, clay: 8 }, WISH_MULT = 3, WISH_STARS = 3;
+function wishOrder(s, who, r) {
+  const v = VILLAGERS.find((x) => x.id === who);
+  const forms = formsOpen(s).filter((f) => (v?.mayor ? true : f.id !== 'urna')).sort((a, b) => b.base - a.base);
+  const form = forms[0] || FORM.skal, gl = glazesOwned(s);
+  return { id: newId(), who, form: form.id, glaze: pick(gl, r).id, accent: null, special: false, wish: true, reason: pick(REASONS[form.id], r) };
+}
 export function makeOrder(s, r, special = false) {
+  // s3: en önskekruka som väntar kommer först, när bybon får vara på torget (gästerna bara under sin marknad)
+  if (!special && s.wishes?.length) {
+    const evt = evTyp();
+    const k = s.wishes.findIndex((w) => { const v = VILLAGERS.find((x) => x.id === w); return v && (!v.ev || v.ev === evt) && !s.orders.some((o) => o.who === w); });
+    if (k >= 0) return wishOrder(s, s.wishes.splice(k, 1)[0], r);
+  }
   const st = stageN(s);
   let forms = formsOpen(s);
   // urnorna kommer bara från borgmästaren
@@ -155,7 +173,8 @@ export function topUpOrders(s, now = Date.now()) {
     if (special) s.specialDay = dayKey(now);
     s.orders.push(makeOrder(s, r, special));
     // s5 (rapporten 18 dec): ibland är en beställning brådskande – dubbla mynt om krukan lämnas inom 10 minuter
-    if (!special && s.tut >= 99 && s.day >= 3 && !s.orders.some((o) => o.rush) && r() < RUSH_CHANCE) s.orders[s.orders.length - 1].rush = now + RUSH_MS;
+    const nyss = s.orders[s.orders.length - 1];
+    if (!special && !nyss.wish && s.tut >= 99 && s.day >= 3 && !s.orders.some((o) => o.rush) && r() < RUSH_CHANCE) nyss.rush = now + RUSH_MS;
     added++;
   }
   return added;
@@ -285,6 +304,15 @@ export function deliver(s, orderIx, shelfIx) {
   const pr = priceOf(pot, o.special);
   pr.rush = rushLeft(o) > 0;
   if (pr.rush) { pr.coins *= 2; pr.tip *= 2; }
+  if (o.wish) { pr.coins *= WISH_MULT; pr.tip *= WISH_MULT; pr.stars += WISH_STARS; pr.wish = true; }   // s3
+  // s3: vänskapen – ett hjärta per leverans, brevet vid fem och önskekrukan vid tio
+  if (!s.hearts) s.hearts = {};
+  if (!s.wishes) s.wishes = [];
+  const heart = (s.hearts[o.who] || 0) + 1;
+  s.hearts[o.who] = heart;
+  pr.heart = heart;
+  if (heart === HEART_LETTER) { s.coins += LETTER_GIFT.coins; s.clay += LETTER_GIFT.clay; s.earned += LETTER_GIFT.coins; pr.letter = true; }
+  if (heart === HEART_WISH && !s.wishes.includes(o.who)) { s.wishes.push(o.who); pr.wishNew = true; }
   s.coins += pr.coins; s.stars += pr.stars; s.earned += pr.coins;
   s.dayEarn += pr.coins; s.dayStars += pr.stars;
   s.delivered += 1;

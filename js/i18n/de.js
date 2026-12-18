@@ -346,6 +346,12 @@ export default {
     "Lerpåse": "Tonsack",
     "60 lera direkt": "60 Ton sofort",
     "{0}: 60 lera för {1}": "{0}: 60 Ton für {1}",
-    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Keine Abos. Einmalkäufe folgen deinem Apple-Konto."
+    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Keine Abos. Einmalkäufe folgen deinem Apple-Konto.",
+    "Önskekruka! x3": "Wunschtopf! x3",
+    "Tack för alla fina krukor! Här är en liten gåva.": "Danke für all die schönen Töpfe! Hier ist ein kleines Geschenk.",
+    "+{0} mynt  +{1} lera": "+{0} Münzen  +{1} Ton",
+    "Du är min bästa vän i byn. Gör du en önskekruka åt mig?": "Du bist mein bester Freund im Dorf. Machst du mir einen Wunschtopf?",
+    "Den betalar tre gånger så mycket.": "Er bringt dreimal so viel ein.",
+    "Brev från {0}": "Brief von {0}"
   }
 };
