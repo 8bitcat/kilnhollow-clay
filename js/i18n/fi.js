@@ -273,6 +273,7 @@ export default {
     "Sälj en kruka på torget för att få mynt.": "Myy ruukku torilla saadaksesi kolikoita.",
     "Leverera en beställning för att få mynt.": "Toimita tilaus saadaksesi kolikoita.",
     "Till torget": "Torille",
-    "Köp {0} lera": "Osta {0} savea"
+    "Köp {0} lera": "Osta {0} savea",
+    "Bränn": "Polta"
   }
 };

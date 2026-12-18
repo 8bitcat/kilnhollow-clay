@@ -273,6 +273,7 @@ export default {
     "Sälj en kruka på torget för att få mynt.": "Prodej hrnec na trhu a získej mince.",
     "Leverera en beställning för att få mynt.": "Doruč objednávku a získej mince.",
     "Till torget": "Na trh",
-    "Köp {0} lera": "Koupit {0} hlíny"
+    "Köp {0} lera": "Koupit {0} hlíny",
+    "Bränn": "Vypálit"
   }
 };

@@ -67,3 +67,8 @@
 - 2026-12-18 u6 Dagens slut: avslutar leveransen dagen visas specialglasyren och vinteruppdraget som rader i dagens ruta
   (med vas eller snöflinga) i stället för egna belöningsrutor ovanpå den. Mitt på dagen visas rutorna som förut.
 - 2026-12-18 OTA 1.0.6 ute (m1, u3, m2, m7, p4, u5, u6). Pushat med 8bitcat-token som miljövariabel till git, utan att byta gh-konto.
+- 2026-12-18 u2/m3 Verkstaden: «🔥 Bränn» (röd, pulserar) vid ugnen så fort en kruka torkar och en plats är ledig, också
+  efter guiden. Remsan: mätarna ersatta av mynt- och stjärnikon med siffror (grönt när det räcker) och ett tryck på målet
+  öppnar Bygg (bara i verkstaden och på torget, så att en påbörjad kruka inte lämnas). +, butiken och kugghjulet tar emot
+  tryck på 22–25×21–22 bildpunkter. Dagens gåva är 18 hög (förut 14). Ramen runt spelet är en mörk brädvägg i spelets
+  pixelstorlek i stället för svarta schackrutor.

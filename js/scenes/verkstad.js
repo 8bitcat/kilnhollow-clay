@@ -105,6 +105,11 @@ export function makeVerkstad(G) {
         meter(ctx, x, y + 28, dw, 2, done ? 1 : (now - k.start) / (k.end - k.start), { col: '#f08a30' });
       }
     }
+    // u2/m3 (rapporten 18 dec): ugnen hade ingen knapp. När en kruka torkar och en plats är ledig visas «Bränn», som pulserar
+    if (s.rack.length && kilnFree(s) >= 0 && !fire && G.menus.open !== 'guide') {
+      const on = Math.sin(tm * 5) > 0;
+      btn(ctx, 'kiln', KX + KW / 2 - 32, KY + 80, 64, 20, t('Bränn'), { style: 'red', font: BIG, icon: ICONS.flame, sel: on });
+    }
     // rök ur skorstenen när något bränns
     if (s.kiln.some((k) => k && now < k.end)) for (let i = 0; i < 4; i++) { const py = KY - ((tm * 12 + i * 7) % 26); const sz = (KY - py) > 12 ? 4 : 3; ctx.fillStyle = (KY - py) > 18 ? 'rgba(240,228,204,.45)' : 'rgba(240,228,204,.8)'; ctx.fillRect(KX + KW / 2 - 2 + Math.round(Math.sin(tm * 2 + i) * 3), Math.round(py), sz, sz - 1); }
   }
@@ -212,7 +217,7 @@ export function makeVerkstad(G) {
       const rd = stageReady(s);
       if (rd && rd.cashOk && rd.starsOk) dot(ctx, 112, 173, tm);
       if (galleryOpen(s)) { btn(ctx, 'galleri', 4, 152, 114, 18, t('Galleriet +{0}', galleryPending(s)), { style: 'paper', font: SMALL, icon: ICONS.coin }); if (galleryFull(s)) dot(ctx, 112, 149, tm); }
-      if (giftReady()) { btn(ctx, 'gava', 150, 186, 86, 14, t('Dagens gåva'), { style: 'clay', font: SMALL, icon: ICONS.gift }); dot(ctx, 230, 183, tm); }
+      if (giftReady()) { btn(ctx, 'gava', 150, 185, 86, 18, t('Dagens gåva'), { style: 'clay', font: SMALL, icon: ICONS.gift }); dot(ctx, 230, 182, tm); }   // u2: 18 hög (förut 14)
       // Clemmie bredvid drejskivan, bubblan mellan fönsterbrädan och skivan
       const h = G.menus.open === 'guide' ? null : hint(s, 'verkstad');
       drawClemmie(ctx, 132, 150, tm, h, 152, 112, 190);

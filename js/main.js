@@ -158,12 +158,17 @@ view.width = W; view.height = H;
 const vctx = view.getContext('2d');
 vctx.imageSmoothingEnabled = false;
 function drawFrame() {
-  // mörk pixelram runt spelbilden: schackrutor i 4×4 spelpixlar
+  // u2 (rapporten 18 dec): ramen runt spelbilden är verkstadens brädvägg i skugga (förut svarta schackrutor, 24 % av
+  // skärmen). Lodräta brädor, 16 spelpixlar breda, med mörk fog och ljus kant, i samma pixelstorlek som spelet.
   if (!frameBg) {
     frameBg = document.createElement('canvas'); frameBg.width = canvas.width; frameBg.height = canvas.height;
-    const f = frameBg.getContext('2d'), q = 4 * scale;
-    for (let y = 0; y < canvas.height; y += q) for (let x = 0; x < canvas.width; x += q) {
-      f.fillStyle = (((x - offX) / q + (y - offY) / q) & 1) ? '#1a0f0a' : '#22150e'; f.fillRect(x, y, q, q);
+    const f = frameBg.getContext('2d'), q = 16 * scale, x0 = ((offX % q) + q) % q - q;
+    f.fillStyle = '#3e2618'; f.fillRect(0, 0, canvas.width, canvas.height);
+    for (let x = x0, i = 0; x < canvas.width; x += q, i++) {
+      f.fillStyle = '#2a1c1e'; f.fillRect(x, 0, scale, canvas.height);
+      f.fillStyle = '#4a2e1e'; f.fillRect(x + scale, 0, scale, canvas.height);
+      f.fillStyle = '#2a1c1e';   // en kvist per bräda
+      const ky = ((i * 53) % 37 + 10) * scale; f.fillRect(x + 6 * scale, offY + ky, 3 * scale, 2 * scale);
     }
     f.fillStyle = '#000'; f.fillRect(offX - scale, offY - scale, W * scale + 2 * scale, H * scale + 2 * scale);
   }

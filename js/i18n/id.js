@@ -260,6 +260,7 @@ export default {
     "Sälj en kruka på torget för att få mynt.": "Jual pot di pasar untuk dapat koin.",
     "Leverera en beställning för att få mynt.": "Kirim pesanan untuk dapat koin.",
     "Till torget": "Ke pasar",
-    "Köp {0} lera": "Beli {0} tanah liat"
+    "Köp {0} lera": "Beli {0} tanah liat",
+    "Bränn": "Bakar"
   }
 };

@@ -273,6 +273,7 @@ export default {
     "Sälj en kruka på torget för att få mynt.": "Selg en krukke på torget for å få mynter.",
     "Leverera en beställning för att få mynt.": "Lever en bestilling for å få mynter.",
     "Till torget": "Til torget",
-    "Köp {0} lera": "Kjøp {0} leire"
+    "Köp {0} lera": "Kjøp {0} leire",
+    "Bränn": "Brenn"
   }
 };

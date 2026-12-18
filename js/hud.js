@@ -1,6 +1,6 @@
 // Remsan överst (18 px), en mörk ekbjälke: dagen, mynten, leran (med + för att köpa), stjärnorna, nästa mål med
 // mätare och knapparna för butiken och inställningarna/pausen. Progressionen syns alltid.
-import { txt, meter, btn, fit, ICONS, INK, GOLD, PAPER, WOOD_TXT, BIG, SMALL } from './ui.js';
+import { ui, txt, meter, btn, fit, ICONS, INK, GOLD, PAPER, WOOD_TXT, BIG, SMALL } from './ui.js';
 import { stageOf, stageReady, bookCount, bookTotal } from './state.js';
 import { CLAY_PACK, CLAY_PRICE } from './data.js';
 import { t } from './i18n.js';
@@ -23,15 +23,23 @@ export function drawHud(ctx, s, G, { pause = false } = {}) {
   let x = 67;
   ctx.drawImage(ICONS.coin, x, 3); txt(ctx, String(Math.floor(s.coins)), x + 11, 4, '#fff4dc', { font: BIG, shadow: '#56321e' }); x += 46;
   ctx.drawImage(ICONS.clay, x, 4); txt(ctx, String(s.clay), x + 12, 4, '#fff4dc', { font: BIG, shadow: '#56321e' });
+  ui.add('hud:clay', x + 26, 0, 22, 21);   // u2: större tryckyta än knappen
   btn(ctx, 'hud:clay', x + 31, 2, 12, 13, '+', { style: 'clay', font: SMALL, data: { pack: CLAY_PACK, price: CLAY_PRICE } }); x += 49;
   ctx.drawImage(ICONS.star, x, 3); txt(ctx, String(s.stars), x + 11, 4, '#fff4dc', { font: BIG, shadow: '#56321e' }); x += 34;
   // nästa mål
   const g = nextGoal(s);
+  // u2 (rapporten 18 dec): mätarna fick ikon och siffror (mynt och stjärnor kvar till nästa steg), och ett tryck öppnar Bygg
+  if (G && ['verkstad', 'torg'].includes(G.scene?.name)) ui.add('hud:goal', x - 2, 0, 124, 18);
   txt(ctx, fit(g.title, 118), x, 2, PAPER, { shadow: '#56321e' });
   if (g.coins) {
-    meter(ctx, x + 1, 11, 52, 3, g.coins[0] / g.coins[1], { col: '#f6d050' });
-    meter(ctx, x + 60, 11, 52, 3, g.stars[0] / g.stars[1], { col: '#f6d050' });
+    let gx = x;
+    for (const [ic, [have, need]] of [[ICONS.coinS, g.coins], [ICONS.starS, g.stars]]) {
+      const ok = have >= need, lab = Math.floor(Math.min(have, need)) + '/' + need;
+      ctx.drawImage(ic, gx, 10); txt(ctx, lab, gx + 7, 10, ok ? '#a8d65a' : '#fff0a0', { shadow: '#56321e' });
+      gx += 7 + Math.max(36, lab.length * 4 + 6);
+    }
   } else meter(ctx, x + 1, 11, 110, 3, g.book);
+  ui.add('hud:shop', 338, 0, 25, 22); ui.add(pause ? 'hud:pause' : 'hud:gear', 363, 0, 21, 22);   // u2: större tryckytor
   btn(ctx, 'hud:shop', 344, 1, 19, 15, '', { style: 'paper', icon: ICONS.bag });
   btn(ctx, pause ? 'hud:pause' : 'hud:gear', 364, 1, 19, 15, '', { style: pause ? 'wood' : 'paper', icon: pause ? ICONS.pause : ICONS.gear });
 }
@@ -41,5 +49,6 @@ export function hudClick(G, r) {
   if (id === 'hud:gear') { G.menus.show('settings'); return true; }
   if (id === 'hud:pause') { G.menus.show('pause'); return true; }
   if (id === 'hud:clay') { G.buyClay(); return true; }
+  if (id === 'hud:goal') { G.goto('bok', { tab: 'bygg' }); return true; }
   return false;
 }

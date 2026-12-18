@@ -273,6 +273,7 @@ export default {
     "Sälj en kruka på torget för att få mynt.": "Vendi un vaso al mercato per avere monete.",
     "Leverera en beställning för att få mynt.": "Consegna un ordine per avere monete.",
     "Till torget": "Al mercato",
-    "Köp {0} lera": "Compra {0} argilla"
+    "Köp {0} lera": "Compra {0} argilla",
+    "Bränn": "Cuoci"
   }
 };

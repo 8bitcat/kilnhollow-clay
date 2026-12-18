@@ -157,4 +157,5 @@ export const EN = {
   'Vinteruppdrag: {0}/{1} krukor': 'Winter task: {0}/{1} pots',
   'Forma om': 'Reshape',
   'För lite lera': 'Not enough clay', '{0} behöver {1} lera.': '{0} needs {1} clay.', 'Du har {0} lera och {1} mynt.': 'You have {0} clay and {1} coins.', 'Sälj en kruka på torget för att få mynt.': 'Sell a pot at the market to get coins.', 'Leverera en beställning för att få mynt.': 'Deliver an order to get coins.', 'Till torget': 'To the market', 'Köp {0} lera': 'Buy {0} clay',
+  'Bränn': 'Fire',
 };

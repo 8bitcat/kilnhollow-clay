@@ -260,6 +260,7 @@ export default {
     "Sälj en kruka på torget för att få mynt.": "Altın için pazarda bir çömlek sat.",
     "Leverera en beställning för att få mynt.": "Altın için bir sipariş teslim et.",
     "Till torget": "Pazara",
-    "Köp {0} lera": "{0} kil al"
+    "Köp {0} lera": "{0} kil al",
+    "Bränn": "Pişir"
   }
 };
