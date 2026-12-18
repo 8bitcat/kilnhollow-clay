@@ -69,6 +69,7 @@ export function makeGlasyr(G) {
   const own = glazesOwned(s);
   let cells = (pot.glaze || '').padEnd(f.rows * COLS, '.').split('');
   // m2 (rapporten 18 dec): en omålad kruka börjar med Hinken vald, så ett tryck målar hela krukan som Clemmie säger
+  let pour = null;
   let tool = cells.some((c) => c !== '.') ? 'pensel' : 'hink', tm = 0, msg = '', msgT = 0, painting = false, lastCell = -1;
   let gsel = own.findIndex((g) => g.id === order?.glaze); if (gsel < 0) gsel = 0;
   const say = (m) => { msg = m; msgT = 2.4; };
@@ -90,11 +91,13 @@ export function makeGlasyr(G) {
     const row = Math.floor(i / COLS);
     const ch = tool === 'sudd' ? '.' : gi();
     let changed = false;
+    const before = cells.slice();
     const set = (k) => { if (valid[k] && cells[k] !== ch) { cells[k] = ch; changed = true; } };
     if (tool === 'pensel' || tool === 'sudd') set(i);
     else if (tool === 'rand') for (let c = 0; c < COLS; c++) set(cellIx(row, c));
     else if (tool === 'hink') for (let k = 0; k < cells.length; k++) set(k);
     if (changed) play(tool === 'sudd' ? 'tick' : 'pensel');
+    if (changed && tool === 'hink') pour = { t: 0, prev: before };   // a8: glasyren stiger nerifrån och upp
   }
   const str = () => cells.join('');
   const stats = () => potStats(pot.prof, f.rows, str());
@@ -114,7 +117,7 @@ export function makeGlasyr(G) {
 
   return {
     name: 'glasyr',
-    update(dt) { tm += dt; if (msgT > 0) msgT -= dt; },
+    update(dt) { tm += dt; if (msgT > 0) msgT -= dt; if (pour && (pour.t += dt) >= 0.3) pour = null; },
     draw(ctx) {
       ctx.drawImage(workshopBg(), 0, 0);
       ctx.fillStyle = 'rgba(30,22,18,.38)'; ctx.fillRect(0, 18, 384, 198);
@@ -122,7 +125,10 @@ export function makeGlasyr(G) {
       // arbetsbordet och glaseringsskivan
       drawBench(ctx);
       const pr = potRect();
-      const img = potCanvasLive(f.id, pot.prof, str(), false, SC);
+      // a8 (rapporten 18 dec): Hinken fyller krukan rad för rad nerifrån och upp på 0,3 s i stället för på en gång
+      const level = pour ? Math.floor((pour.t / 0.3) * f.rows) : f.rows;
+      const shown = pour ? cells.map((c, k) => (Math.floor(k / COLS) <= level ? c : pour.prev[k])).join('') : str();
+      const img = potCanvasLive(f.id, pot.prof, shown, false, SC);
       // skugga på skivan, åt höger bort från ljuset
       shadow(ctx, CX + 6, BASE + 2, Math.round(pr.w * 0.4), 3);
       ctx.drawImage(img, pr.left, pr.top);

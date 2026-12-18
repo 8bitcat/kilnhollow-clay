@@ -58,6 +58,7 @@ resize();
 
 // ---------- spelets läge ----------
 const SCENES = { start: makeStart, verkstad: makeVerkstad, dreja: makeDreja, glasyr: makeGlasyr, torg: makeTorg, bok: makeBok };
+let transImg = null, transT = 0;   // a6: scenbytet
 const G = {
   save: load(),
   scene: null,
@@ -80,6 +81,8 @@ const G = {
     ui.release();
     if (G.menus?.open) G.menus.hide();
     G.hudLag = { coins: 0, stars: 0 };   // a4: inga mynt kvar i luften när man byter scen
+    // a6 (rapporten 18 dec): förra bilden tonas bort på 0,25 s i stället för ett hårt klipp
+    if (G.scene && view) { if (!transImg) { transImg = document.createElement('canvas'); transImg.width = W; transImg.height = H; } transImg.getContext('2d').drawImage(view, 0, 0); transT = 0.25; }
     G.scene = (SCENES[name] || makeStart)(G, opts);
     window.__pp.scene = G.scene;
   },
@@ -194,6 +197,7 @@ function loop(now) {
     if (G.flash && G.flashT > 0) drawFlash(vctx, G.flash);
     G.butik.draw(vctx, performance.now() / 1000);
     G.menus.draw(vctx);
+    if (transT > 0) { vctx.globalAlpha = Math.min(1, transT / 0.25); vctx.drawImage(transImg, 0, 0); vctx.globalAlpha = 1; transT -= dt; }
   } catch (err) { console.error(err); }
   ctx.imageSmoothingEnabled = false;
   drawFrame();

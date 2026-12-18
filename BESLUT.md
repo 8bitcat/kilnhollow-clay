@@ -91,3 +91,5 @@
 - 2026-12-18 p5 Startpaketet visas på torget 1,8 s efter en lyckad leverans (kvalitet ≥ 60 %) från dag 3, när ingen annan
   belöningsruta kommer, i stället för att hoppa upp när man går in i verkstaden dag 4 (verkstaden är reserv från dag 5).
   Påsen i remsan har en röd prick de 72 timmar erbjudandet gäller. Priset är oförändrat ($2.99).
+- 2026-12-18 a6 Scenbyten: förra bilden tonas bort på 0,25 s ovanpå den nya (main.js goto/loop) i stället för hårda klipp.
+- 2026-12-18 a8 Hinken: glasyren stiger rad för rad nerifrån och upp på 0,3 s (bara visningen, sparad glasyr sätts direkt).
