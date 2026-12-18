@@ -266,6 +266,13 @@ export default {
     "Vinteruppdraget klart!": "Winteropdracht klaar!",
     "Vinteruppdraget klart i dag!": "Winteropdracht klaar vandaag!",
     "Vinteruppdrag: {0}/{1} krukor": "Winteropdracht: {0}/{1} potten",
-    "Forma om": "Opnieuw"
+    "Forma om": "Opnieuw",
+    "För lite lera": "Te weinig klei",
+    "{0} behöver {1} lera.": "{0} heeft {1} klei nodig.",
+    "Du har {0} lera och {1} mynt.": "Je hebt {0} klei en {1} munten.",
+    "Sälj en kruka på torget för att få mynt.": "Verkoop een pot op de markt voor munten.",
+    "Leverera en beställning för att få mynt.": "Lever een bestelling voor munten.",
+    "Till torget": "Naar de markt",
+    "Köp {0} lera": "{0} klei kopen"
   }
 };

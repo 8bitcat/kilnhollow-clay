@@ -84,7 +84,7 @@ const G = {
   },
   buyClay() {
     const s = G.ensureSave();
-    if (buyClay(s)) { G.persist(); play('mynt'); G.flash = t('+{0} lera för {1} mynt', CLAY_PACK, CLAY_PRICE); }
+    if (buyClay(s)) { G.persist(); play('mynt'); G.st8('lera_kopt'); G.flash = t('+{0} lera för {1} mynt', CLAY_PACK, CLAY_PRICE); }
     else { play('fel'); G.flash = t('Lera kostar {0} mynt', CLAY_PRICE); }
     G.flashT = 2.4;
   },
@@ -94,6 +94,9 @@ const G = {
 G.st8 = (h) => { if (!h) return; try { window.stats8?.h(h); } catch { /* ingen statistik */ } };
 G.happy = (why) => setTimeout(() => happyMoment(why, G.save?.day || 0), 1200);
 try { window.stats8?.start(STATS_APP, { version: VERSION, befintlig: G.hasSave(), forsta: G.save?.created || undefined }); } catch { /* ingen statistik */ }
+// p4 (rapporten 18 dec): servern sparar versionen bara vid installationen, så alla stod som 1.0.0. En händelse per ny
+// version på enheten visar om självuppdateringen når telefonerna.
+try { if (localStorage.getItem('kilnclay.vsedd') !== VERSION) { G.st8('version_' + VERSION.replace(/\./g, '_')); localStorage.setItem('kilnclay.vsedd', VERSION); } } catch { /* privat läge */ }
 window.__pp = { G, get speed() { return G.speed; }, set speed(v) { G.speed = v; }, toClient, scene: null };
 // köpen: sparfilen kopplas in (kassapåsar), StoreKit-priser och köp som blir klara senare
 bindSave(() => G.save, () => G.persist());

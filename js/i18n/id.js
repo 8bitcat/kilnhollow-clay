@@ -253,6 +253,13 @@ export default {
     "Vinteruppdraget klart!": "Misi musim dingin beres!",
     "Vinteruppdraget klart i dag!": "Misi musim dingin hari ini selesai!",
     "Vinteruppdrag: {0}/{1} krukor": "Misi musim dingin: {0}/{1} gerabah",
-    "Forma om": "Ulangi"
+    "Forma om": "Ulangi",
+    "För lite lera": "Tanah liat kurang",
+    "{0} behöver {1} lera.": "{0} butuh {1} tanah liat.",
+    "Du har {0} lera och {1} mynt.": "Kamu punya {0} tanah liat dan {1} koin.",
+    "Sälj en kruka på torget för att få mynt.": "Jual pot di pasar untuk dapat koin.",
+    "Leverera en beställning för att få mynt.": "Kirim pesanan untuk dapat koin.",
+    "Till torget": "Ke pasar",
+    "Köp {0} lera": "Beli {0} tanah liat"
   }
 };

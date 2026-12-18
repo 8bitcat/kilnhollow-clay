@@ -12,6 +12,7 @@ import { notisOn, setNotis, askOnce, declineAsk } from './notify.js';
 import { restore, buy, priceText, canBuy } from './shop.js';
 import { PRODUCTS, owns } from './kop.js';
 import { APP_STORE_ID, VERSION, WEB, STATS_APP } from './config.js';
+import { CLAY_PACK, CLAY_PRICE, FORM } from './data.js';
 import { hasEvent, eventInfo, kortDatum, ev, giftOpen, claimGift, EV_GOAL, EV_DAYS, EV_GIFT, EV_TASK, finalName } from './handelse.js';
 
 // «Fler spel från 8bitcat»: listan läses från https://appar.8bitcat.io/flerspel med js/flerspel8.js (App Store direkt,
@@ -110,6 +111,7 @@ export function makeMenus(G) {
       if (k === 'more') { G.st8?.('fler_spel'); morePage = 0; loadMore(); }
       if (k === 'offer') G.st8?.('erbjudande_' + (d?.k || ''));
       if (k === 'guide') { gStep = 0; G.st8?.('guide_start'); }
+      if (k === 'lera') G.st8?.('lera_slut');
       if (k === 'reward') confetti = Array.from({ length: 40 }, (_, i) => ({ x: 192 + (Math.random() - 0.5) * 40, y: 80, vx: (Math.random() - 0.5) * 150, vy: -60 - Math.random() * 90, c: ['#3f8f9a', '#e6b84a', '#a8673f', '#f1e2c8', '#c0463a'][i % 5] }));
     },
     hide() { const k = kind; kind = null; play('click'); if (k === 'reward') data?.after?.(); },
@@ -131,6 +133,7 @@ export function makeMenus(G) {
       else if (kind === 'offer') drawOffer(ctx);
       else if (kind === 'guide') drawGuide(ctx);
       else if (kind === 'event') drawEvent(ctx);
+      else if (kind === 'lera') drawLera(ctx);
       if (flash && flashT > 0) { const w = tw(flash) + 14; band(ctx, 192 - (w >> 1), 200, w, 11); txt(ctx, flash, 192, 203, PAPER, { align: 'center', shadow: '#56321e' }); }
     },
     async click(r) {
@@ -183,6 +186,14 @@ export function makeMenus(G) {
           const p = claimGift(G.ensureSave());
           if (p) { G.persist(); play('gift'); G.st8?.('vinter_gava'); M.show('reward', { title: t('Vintergåvan'), lines: [t('+{0} mynt', p.kr), t('+{0} lera', p.lera)] }); }
         } else if (id === 'm:evgo') { kind = null; play('click'); G.ensureSave(); G.goto('torg'); }
+      } else if (kind === 'lera') {
+        // m7: köp lera direkt och fortsätt till drejskivan om det räcker
+        const s = G.ensureSave(), f = FORM[data?.form];
+        if (id === 'm:lera:kop') {
+          G.buyClay();
+          if (f && s.clay >= f.clay) { const go = data?.after; kind = null; go?.(); }
+        } else if (id === 'm:lera:torg') { kind = null; play('click'); G.goto('torg'); }
+        else if (id === 'm:later') M.hide();
       } else if (kind === 'reward') { if (id === 'm:ok' || id === 'm:block') M.hide(); }
       else if (kind === 'pause') {
         if (id === 'm:resume') M.hide();
@@ -373,6 +384,19 @@ export function makeMenus(G) {
     lines.slice(0, 4).forEach((l, i) => txt(ctx, l, x + w / 2, y + 80 + i * 9, INK, { align: 'center' }));
     for (const c of confetti) { ctx.fillStyle = c.c; ctx.fillRect(Math.round(c.x), Math.round(c.y), 2, 2); }
     btn(ctx, 'm:ok', x + w / 2 - 40, y + h - 24, 80, 18, t('Härligt!'), { style: 'main', font: BIG });
+  }
+  // m7 (rapporten 18 dec): för lite lera → köp direkt, i stället för att peka på det lilla + uppe i remsan
+  function drawLera(ctx) {
+    const s = G.ensureSave(), f = FORM[data?.form], rad = f ? f.clay : 0, pank = s.coins < CLAY_PRICE;
+    const [x, y] = panel(ctx, 240, 112, t('För lite lera'));
+    drawStanding(ctx, clemmieSprite(tm), x + 26, y + 96);
+    note(ctx, x + 48, y + 24, 182, pank ? 46 : 28, { tint: 0xfff0c8 });
+    if (f) txt(ctx, fit(t('{0} behöver {1} lera.', t(f.name), rad), 170), x + 54, y + 30, INK);
+    txt(ctx, t('Du har {0} lera och {1} mynt.', s.clay, s.coins), x + 54, y + 40, INK_SOFT);
+    if (pank) wrap(s.shelf.length ? t('Sälj en kruka på torget för att få mynt.') : t('Leverera en beställning för att få mynt.'), 170).slice(0, 2).forEach((l, i) => txt(ctx, l, x + 54, y + 52 + i * 8, CLAY));
+    btn(ctx, 'm:later', x + 48, y + 78, 60, 22, t('Senare'), { style: 'paper', font: SMALL });
+    if (pank && s.shelf.length) btn(ctx, 'm:lera:torg', x + 114, y + 78, 116, 22, t('Till torget'), { style: 'gold', font: SMALL, icon: ICONS.house });
+    else btn(ctx, 'm:lera:kop', x + 114, y + 78, 116, 22, t('Köp {0} lera', CLAY_PACK), { style: 'main', font: SMALL, sub: t('{0} mynt', CLAY_PRICE), disabled: pank });
   }
   function drawOffer(ctx) {
     const k = data?.k || 'starter', p = PRODUCTS[k];

@@ -266,6 +266,13 @@ export default {
     "Vinteruppdraget klart!": "Vinteropgaven er klaret!",
     "Vinteruppdraget klart i dag!": "Vinteropgaven klaret i dag!",
     "Vinteruppdrag: {0}/{1} krukor": "Vinteropgave: {0}/{1} krukker",
-    "Forma om": "Forfra"
+    "Forma om": "Forfra",
+    "För lite lera": "For lidt ler",
+    "{0} behöver {1} lera.": "{0} kræver {1} ler.",
+    "Du har {0} lera och {1} mynt.": "Du har {0} ler og {1} mønter.",
+    "Sälj en kruka på torget för att få mynt.": "Sælg en krukke på torvet for at få mønter.",
+    "Leverera en beställning för att få mynt.": "Lever en bestilling for at få mønter.",
+    "Till torget": "Til torvet",
+    "Köp {0} lera": "Køb {0} ler"
   }
 };

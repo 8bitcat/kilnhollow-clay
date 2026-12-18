@@ -13,5 +13,5 @@ await p.waitForFunction(() => window.__pp?.G?.scene);
 await p.evaluate(`(async () => { const G = window.__pp.G; const vänta = (ms) => new Promise((r) => setTimeout(r, ms)); ${kod} })()`);
 await p.waitForTimeout(300);
 await p.screenshot({ path: `shots/${namn}-${lang}.png` });
-console.log(`shots/${namn}-${lang}.png`, errs.length ? 'FEL: ' + errs.join(' | ') : 'inga fel');
+console.log(`shots/${namn}-${lang}.png`, errs.length ? 'FEL (' + errs.length + '): ' + [...new Set(errs.map((e) => e.split('\n')[0]))].slice(0, 3).join(' | ') : 'inga fel');
 await b.close(); srv.close();

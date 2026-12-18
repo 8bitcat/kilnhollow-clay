@@ -266,6 +266,13 @@ export default {
     "Vinteruppdraget klart!": "Sfida d'inverno vinta!",
     "Vinteruppdraget klart i dag!": "Sfida d'inverno vinta oggi!",
     "Vinteruppdrag: {0}/{1} krukor": "Sfida d'inverno: {0}/{1} vasi",
-    "Forma om": "Rifai"
+    "Forma om": "Rifai",
+    "För lite lera": "Argilla insufficiente",
+    "{0} behöver {1} lera.": "{0} richiede {1} di argilla.",
+    "Du har {0} lera och {1} mynt.": "Hai {0} di argilla e {1} monete.",
+    "Sälj en kruka på torget för att få mynt.": "Vendi un vaso al mercato per avere monete.",
+    "Leverera en beställning för att få mynt.": "Consegna un ordine per avere monete.",
+    "Till torget": "Al mercato",
+    "Köp {0} lera": "Compra {0} argilla"
   }
 };

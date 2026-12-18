@@ -34,7 +34,7 @@ export function makeVerkstad(G) {
     if (!formOpen(s, formId)) { play('fel'); say(t('{0} låses upp i {1}', t(f.name), t(STAGES[f.stage - 1].name))); return; }
     if (s.clay < f.clay) {
       if (needsCredit(s) && takeCredit(s)) { G.persist(); play('coin'); say(t('Olle ger dig lite lera på krita')); return; }
-      play('fel'); say(t('För lite lera. Köp mer med + uppe vid leran.')); G.pulseClay = 2; return;
+      play('fel'); G.pulseClay = 2; G.menus.show('lera', { form: formId, after: () => begin(formId, orderId) }); return;   // m7
     }
     const pot = startPot(s, formId);
     G.work = { pot, order: orderId };

@@ -32,7 +32,7 @@ export function makeButik(G) {
   }
   const B = {
     get open() { return open; },
-    show(src = '', markId = '') { open = true; from = src; mark = markId; flashT = 0; play('open'); G.st8?.('butik'); },
+    show(src = '', markId = '') { open = true; from = src; mark = markId; flashT = 0; play('open'); G.st8?.('butik'); if (src) G.st8?.('butik_' + String(src).replace(/[^a-z0-9_]/gi, '').toLowerCase()); },   // p4: varifrån
     hide() { open = false; play('click'); G.scene?.onShopClosed?.(); },
     update(dt) { if (flashT > 0) flashT -= dt; },
     draw(ctx, tm = 0) {

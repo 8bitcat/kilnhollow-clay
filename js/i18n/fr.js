@@ -266,6 +266,13 @@ export default {
     "Vinteruppdraget klart!": "Mission d'hiver réussie !",
     "Vinteruppdraget klart i dag!": "Mission d'hiver réussie aujourd'hui !",
     "Vinteruppdrag: {0}/{1} krukor": "Mission d'hiver : {0}/{1} poteries",
-    "Forma om": "Refaire"
+    "Forma om": "Refaire",
+    "För lite lera": "Pas assez d'argile",
+    "{0} behöver {1} lera.": "{0} demande {1} d'argile.",
+    "Du har {0} lera och {1} mynt.": "Tu as {0} d'argile et {1} pièces.",
+    "Sälj en kruka på torget för att få mynt.": "Vends un pot au marché pour gagner des pièces.",
+    "Leverera en beställning för att få mynt.": "Livre une commande pour gagner des pièces.",
+    "Till torget": "Au marché",
+    "Köp {0} lera": "Acheter {0} d'argile"
   }
 };

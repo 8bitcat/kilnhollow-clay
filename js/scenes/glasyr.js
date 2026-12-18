@@ -68,7 +68,8 @@ export function makeGlasyr(G) {
   const valid = cellsValid(pot.prof, f.rows);
   const own = glazesOwned(s);
   let cells = (pot.glaze || '').padEnd(f.rows * COLS, '.').split('');
-  let tool = 'pensel', tm = 0, msg = '', msgT = 0, painting = false, lastCell = -1;
+  // m2 (rapporten 18 dec): en omålad kruka börjar med Hinken vald, så ett tryck målar hela krukan som Clemmie säger
+  let tool = cells.some((c) => c !== '.') ? 'pensel' : 'hink', tm = 0, msg = '', msgT = 0, painting = false, lastCell = -1;
   let gsel = own.findIndex((g) => g.id === order?.glaze); if (gsel < 0) gsel = 0;
   const say = (m) => { msg = m; msgT = 2.4; };
   const gi = () => GLAZES.findIndex((g) => g.id === own[gsel].id).toString(36);

@@ -266,6 +266,13 @@ export default {
     "Vinteruppdraget klart!": "Zimní úkol splněn!",
     "Vinteruppdraget klart i dag!": "Zimní úkol pro dnešek splněn!",
     "Vinteruppdrag: {0}/{1} krukor": "Zimní úkol: {0}/{1} nádoby",
-    "Forma om": "Znovu"
+    "Forma om": "Znovu",
+    "För lite lera": "Málo hlíny",
+    "{0} behöver {1} lera.": "{0} potřebuje {1} hlíny.",
+    "Du har {0} lera och {1} mynt.": "Máš {0} hlíny a {1} mincí.",
+    "Sälj en kruka på torget för att få mynt.": "Prodej hrnec na trhu a získej mince.",
+    "Leverera en beställning för att få mynt.": "Doruč objednávku a získej mince.",
+    "Till torget": "Na trh",
+    "Köp {0} lera": "Koupit {0} hlíny"
   }
 };

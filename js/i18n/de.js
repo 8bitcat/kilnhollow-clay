@@ -266,6 +266,13 @@ export default {
     "Vinteruppdraget klart!": "Winterauftrag erledigt!",
     "Vinteruppdraget klart i dag!": "Winterauftrag für heute erledigt!",
     "Vinteruppdrag: {0}/{1} krukor": "Winterauftrag: {0}/{1} Töpfe",
-    "Forma om": "Nochmal"
+    "Forma om": "Nochmal",
+    "För lite lera": "Zu wenig Ton",
+    "{0} behöver {1} lera.": "{0} braucht {1} Ton.",
+    "Du har {0} lera och {1} mynt.": "Du hast {0} Ton und {1} Münzen.",
+    "Sälj en kruka på torget för att få mynt.": "Verkaufe einen Topf auf dem Markt für Münzen.",
+    "Leverera en beställning för att få mynt.": "Liefere eine Bestellung für Münzen.",
+    "Till torget": "Zum Markt",
+    "Köp {0} lera": "{0} Ton kaufen"
   }
 };

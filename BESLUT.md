@@ -55,3 +55,9 @@
   ger 63 %. Prov: node tools/dreja-prov.mjs.
 - 2026-12-18 u3 Drejskivan: «Om» heter «Forma om» (egen text: översättningarna av «Börja om» fick inte plats på 49 punkter),
   och ett pekfinger (ny ikon `peka`) drar längs linjen de tre första drejningarna tills spelaren börjar forma.
+- 2026-12-18 m2 Glaseringen: en omålad kruka börjar med Hinken vald (alltid, inte bara första gången: de flesta beställningar
+  är en färg), en påbörjad med penseln.
+- 2026-12-18 m7 «För lite lera» är en ruta i stället för en rad: vad formen behöver, vad du har och «Köp 10 lera · 24 mynt»,
+  som köper och går direkt till drejskivan. Pank med krukor på hyllan → «Till torget». Olles kredit ligger kvar före rutan.
+- 2026-12-18 p4 Mätning: lera_slut (rutan visas), lera_kopt, butik_<hud|start|bygg> och version_<x_y_z> en gång per ny
+  version på enheten (servern sparar versionen bara vid installationen, så alla stod som 1.0.0).

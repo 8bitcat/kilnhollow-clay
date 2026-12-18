@@ -266,6 +266,13 @@ export default {
     "Vinteruppdraget klart!": "Talvitehtävä tehty!",
     "Vinteruppdraget klart i dag!": "Talvitehtävä tehty tänään!",
     "Vinteruppdrag: {0}/{1} krukor": "Talvitehtävä: {0}/{1} ruukkua",
-    "Forma om": "Uudelleen"
+    "Forma om": "Uudelleen",
+    "För lite lera": "Liian vähän savea",
+    "{0} behöver {1} lera.": "{0} vaatii {1} savea.",
+    "Du har {0} lera och {1} mynt.": "Sinulla on {0} savea ja {1} kolikkoa.",
+    "Sälj en kruka på torget för att få mynt.": "Myy ruukku torilla saadaksesi kolikoita.",
+    "Leverera en beställning för att få mynt.": "Toimita tilaus saadaksesi kolikoita.",
+    "Till torget": "Torille",
+    "Köp {0} lera": "Osta {0} savea"
   }
 };

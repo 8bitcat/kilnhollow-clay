@@ -253,6 +253,13 @@ export default {
     "Vinteruppdraget klart!": "Kış görevi tamam!",
     "Vinteruppdraget klart i dag!": "Bugünkü kış görevi tamam!",
     "Vinteruppdrag: {0}/{1} krukor": "Kış görevi: {0}/{1} çömlek",
-    "Forma om": "Yeniden"
+    "Forma om": "Yeniden",
+    "För lite lera": "Kil yetersiz",
+    "{0} behöver {1} lera.": "{0} için {1} kil gerekir.",
+    "Du har {0} lera och {1} mynt.": "{0} kil ve {1} altının var.",
+    "Sälj en kruka på torget för att få mynt.": "Altın için pazarda bir çömlek sat.",
+    "Leverera en beställning för att få mynt.": "Altın için bir sipariş teslim et.",
+    "Till torget": "Pazara",
+    "Köp {0} lera": "{0} kil al"
   }
 };
