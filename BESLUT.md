@@ -64,3 +64,5 @@
 - 2026-12-18 u5 Tryckytor: tryck utanför en ruta (panel med kryss) eller butiken stänger, krysset tar emot tryck på 30×24
   bildpunkter men ritas som förut, hela raden i Inställningar (Musik, Ljud, Påminnelser, Språk) är tryckbar, och bokens flikar
   är 19 bildpunkter höga (förut 15 = 25 pt).
+- 2026-12-18 u6 Dagens slut: avslutar leveransen dagen visas specialglasyren och vinteruppdraget som rader i dagens ruta
+  (med vas eller snöflinga) i stället för egna belöningsrutor ovanpå den. Mitt på dagen visas rutorna som förut.

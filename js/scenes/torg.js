@@ -2,7 +2,7 @@
 // (guldbubbla = dagens specialbeställning). Ett tryck på en bybo lämnar den bästa krukan som passar: mynt,
 // stjärnor och dricks flyger upp. Krukor som ingen beställt kan säljas för halva priset. Lerhandlaren Olle säljer
 // lera. När tavlan är tom är dagen klar, och nästa dags beställningar kommer.
-import { ui, btn, txt, tw, wrap, fit, toast, plank, note, dim, ICONS, INK, INK_SOFT, GOLD, GOLD_INK, PAPER, CREAM, WOOD_TXT, BIG, SMALL } from '../ui.js';
+import { ui, btn, txt, tw, wrap, fit, toast, plank, note, dim, ICONS, INK, INK_SOFT, GOLD, GOLD_INK, PAPER, CREAM, CLAY, WOOD_TXT, BIG, SMALL } from '../ui.js';
 import { marketBg, drawStall, drawAt, drawStanding, villagerSprite, animalSprite, bubble, selout, PAL, stars as drawStars } from '../art.js';
 import { potSprite, miniPot } from '../pottery.js';
 import { VILLAGER, GLAZE, FORM, CLAY_PACK, CLAY_PRICE } from '../data.js';
@@ -37,7 +37,13 @@ export function makeTorg(G) {
     fx.push({ text: '+' + res.coins, col: '#fff0a0', x: sp.x, y: sp.y - 50, t: 0, icon: ICONS.coin });
     fx.push({ text: '+' + res.stars, col: '#ffe070', x: sp.x + 14, y: sp.y - 40, t: 0.15, icon: ICONS.star });
     talk = { x: sp.x, y: sp.y - 30, text: t((pot.q >= 0.75 ? THANKS : MEH)[(s.delivered + i) % (pot.q >= 0.75 ? THANKS.length : MEH.length)]), t: 2.4, who: res.who };
-    if (res.unlocked) setTimeout(() => G.menus.show('reward', { title: t('Dagens specialbeställning'), lines: [t('Ny glasyr: {0}!', t(GLAZE[res.unlocked].name)), t('+{0} mynt  +{1} stjärnor', res.coins, res.stars)], glaze: res.unlocked }), 900);
+    // u6 (rapporten 18 dec): avslutar leveransen dagen visas specialglasyren och vinteruppdraget i dagens ruta, inte i
+    // egna rutor ovanpå den
+    const last = !s.orders.length, extras = [];
+    if (res.unlocked) {
+      if (last) extras.push({ text: t('Ny glasyr: {0}!', t(GLAZE[res.unlocked].name)), glaze: res.unlocked });
+      else setTimeout(() => G.menus.show('reward', { title: t('Dagens specialbeställning'), lines: [t('Ny glasyr: {0}!', t(GLAZE[res.unlocked].name)), t('+{0} mynt  +{1} stjärnor', res.coins, res.stars)], glaze: res.unlocked }), 900);
+    }
     // första leveransen: handledningen är klar, första vinsten och notisfrågan
     if (s.tut < 99) {
       s.tut = 99; G.st8('intro_klar'); G.st8('forsta_vinst');
@@ -51,11 +57,14 @@ export function makeTorg(G) {
       const lines = [t('+{0} mynt  +{1} stjärnor', evr.kr, evr.stars)];
       if (evr.final) lines.push(t('Ny glasyr: {0}!', t(finalName())));
       else if (evr.finalKr) lines.push(t('+{0} mynt', evr.finalKr));
-      setTimeout(() => G.menus.show('reward', { title: t('Vinteruppdraget klart!'), lines, glaze: evr.final || null }), res.unlocked ? 2600 : 900);
+      if (last) {
+        extras.push({ text: t('Vinteruppdraget klart!') + ' ' + lines[0], glaze: null, snow: true });
+        if (lines[1]) extras.push({ text: lines[1], glaze: evr.final || null, snow: !evr.final });
+      } else setTimeout(() => G.menus.show('reward', { title: t('Vinteruppdraget klart!'), lines, glaze: evr.final || null }), res.unlocked ? 2600 : 900);
       if (evr.final || evr.finalKr) { G.st8('vinter_klar'); G.happy('vinter'); }
     }
     G.persist();
-    if (!s.orders.length) setTimeout(() => { summary = endDay(s); G.persist(); play('niva'); G.happy('dag'); G.st8('dag_' + Math.min(summary.day, 7)); }, 1300);
+    if (last) setTimeout(() => { summary = { ...endDay(s), extras }; G.persist(); play('niva'); G.happy('dag'); G.st8('dag_' + Math.min(summary.day, 7)); }, 1300);
   }
 
   return {
@@ -134,13 +143,20 @@ export function makeTorg(G) {
       if (summary) {
         ui.add('sumblock', 0, 0, 384, 216);
         dim(ctx, 0.6);
-        const w = 220, hh = 112, x = 82, y = 52;
+        const ex = summary.extras || [], exH = ex.map((e) => (e.glaze ? miniPot('vas', e.glaze).height + 3 : 12)), exSum = exH.reduce((a, b) => a + b, 0);
+        const w = 220, hh = 112 + exSum, x = 82, y = Math.max(20, 52 - (exSum >> 1));
         ctx.drawImage(plank(w, hh), x, y);
         txt(ctx, t('Dag {0} klar!', summary.day), x + w / 2, y + 6, GOLD, { font: BIG, align: 'center', shadow: '#56321e' });
         txt(ctx, t('Alla beställningar är lämnade.'), x + w / 2, y + 26, INK, { align: 'center' });
         ctx.drawImage(ICONS.coin, x + 58, y + 38); txt(ctx, '+' + summary.coins, x + 70, y + 39, GOLD_INK, { font: BIG });
         ctx.drawImage(ICONS.star, x + 118, y + 38); txt(ctx, '+' + summary.stars, x + 130, y + 39, GOLD_INK, { font: BIG });
-        txt(ctx, t('Nya beställningar väntar på tavlan.'), x + w / 2, y + 58, INK_SOFT, { align: 'center' });
+        let ey = y + 54;
+        ex.forEach((e, i) => {
+          const yy = ey + ((exH[i] - 7) >> 1); ey += exH[i];
+          const ic = e.glaze ? miniPot('vas', e.glaze) : ICONS.snow, tx = tw(e.text) + ic.width + 4, x0 = x + ((w - tx) >> 1);
+          ctx.drawImage(ic, x0, yy + 3 - (ic.height >> 1)); txt(ctx, e.text, x0 + ic.width + 4, yy, CLAY);
+        });
+        txt(ctx, t('Nya beställningar väntar på tavlan.'), x + w / 2, y + 58 + exSum, INK_SOFT, { align: 'center' });
         btn(ctx, 'sum:ok', x + w / 2 - 55, y + hh - 32, 110, 22, t('Till verkstan'), { style: 'main', font: BIG, icon: ICONS.arrow });
       }
     },
