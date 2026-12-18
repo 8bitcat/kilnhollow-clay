@@ -352,6 +352,17 @@ export default {
     "+{0} mynt  +{1} lera": "+{0} munten  +{1} klei",
     "Du är min bästa vän i byn. Gör du en önskekruka åt mig?": "Jij bent mijn beste vriend in het dorp. Maak je een wenspot voor me?",
     "Den betalar tre gånger så mycket.": "Hij levert drie keer zoveel op.",
-    "Brev från {0}": "Brief van {0}"
+    "Brev från {0}": "Brief van {0}",
+    "Glasyrlabbet": "Glazuurlab",
+    "Blanda {0}/{1}": "Mengen {0}/{1}",
+    "Välj två glasyrer och blanda dem:": "Kies twee glazuren en meng ze:",
+    "Blanda": "Mengen",
+    "Recept": "Recepten",
+    "Den har du redan: {0}": "Die heb je al: {0}",
+    "Ingen ny färg. Prova en annan blandning.": "Geen nieuwe kleur. Probeer een andere mix.",
+    "Havsgrön": "Zeegroen",
+    "Plommon": "Pruim",
+    "Terrakotta": "Terracotta",
+    "Skiffer": "Leisteen"
   }
 };

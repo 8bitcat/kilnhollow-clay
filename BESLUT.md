@@ -148,3 +148,9 @@
   stjärnor extra. Väntar önskan på en plats tar dagens specialbeställning företräde. Gästerna (marknaderna) får sin
   önskekruka först när de är på torget igen. Händelser: van_brev, van_onskan, van_onskan_klar. Dagens ruta visar nu
   rätt ikon för vår- och helgmarknaden (förut alltid snöflinga).
+- 2026-12-18 s6 Glasyrlabbet: sista kortet under Glasyrer öppnar labbet. Välj två glasyrer du äger och tryck Blanda;
+  stämmer receptet blir det en ny glasyr för 150 mynt (blå+ockra=Havsgrön, blå+röd=Plommon, röd+ockra=Terrakotta,
+  svart+vit=Skiffer). Fel blandning kostar inget. Receptkorten visar den första färgen. Labbets glasyrer går inte att
+  köpa och ges inte som specialbelöning; de blir nya burkar, kan komma i beställningar och blir nya kolumner i
+  krukboken först när de är upptäckta (66 → upp till 90 sidor). «Allt direkt» ger dem som alla andra glasyrer.
+  Burkarna i glaseringen går fyra i bredd när de är fler än nio (förut nådde den fjärde raden ner i täckningen).

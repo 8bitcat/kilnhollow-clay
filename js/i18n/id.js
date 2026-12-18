@@ -339,6 +339,17 @@ export default {
     "+{0} mynt  +{1} lera": "+{0} koin  +{1} tanah liat",
     "Du är min bästa vän i byn. Gör du en önskekruka åt mig?": "Kamu sahabat terbaikku di desa. Maukah kamu membuatkan gerabah impian untukku?",
     "Den betalar tre gånger så mycket.": "Bayarannya tiga kali lipat.",
-    "Brev från {0}": "Surat dari {0}"
+    "Brev från {0}": "Surat dari {0}",
+    "Glasyrlabbet": "Lab glasir",
+    "Blanda {0}/{1}": "Campur {0}/{1}",
+    "Välj två glasyrer och blanda dem:": "Pilih dua glasir lalu campur:",
+    "Blanda": "Campur",
+    "Recept": "Resep",
+    "Den har du redan: {0}": "Kamu sudah punya: {0}",
+    "Ingen ny färg. Prova en annan blandning.": "Tidak ada warna baru. Coba campuran lain.",
+    "Havsgrön": "Hijau laut",
+    "Plommon": "Plum",
+    "Terrakotta": "Terakota",
+    "Skiffer": "Batu tulis"
   }
 };

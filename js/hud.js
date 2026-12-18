@@ -11,7 +11,7 @@ export const HUD_H = 18;
 export function nextGoal(s) {
   const r = stageReady(s);
   if (r) return { title: t('Nästa: {0}', t(r.stage.name)), coins: [s.coins, r.stage.cost], stars: [s.stars, r.stage.stars] };
-  return { title: t('Krukboken {0}/{1}', bookCount(s), bookTotal()), coins: null, stars: null, book: bookCount(s) / bookTotal() };
+  return { title: t('Krukboken {0}/{1}', bookCount(s), bookTotal(s)), coins: null, stars: null, book: bookCount(s) / bookTotal(s) };
 }
 export function drawHud(ctx, s, G, { pause = false } = {}) {
   // träbandet: ljus överkant, en fog i mitten, mörk underkant och en platt skugga under

@@ -31,7 +31,13 @@ export const GLAZES = [
   // s1: händelsernas glasyrer – går inte att köpa, fås som slutbelöning (handelse.js). Läggs sist så att indexen består.
   { id: 'korsbar', name: 'Körsbär', c: 0xe8a0b0, cost: 0, stage: 1, rare: true, ev: 'var' },
   { id: 'honung', name: 'Honung', c: 0xd8962e, cost: 0, stage: 1, rare: true, ev: 'helg' },
+  // s6: glasyrlabbet – blandas av två glasyrer man äger (state.js labMix), går inte att köpa. Sist, så att indexen består.
+  { id: 'havsgron', name: 'Havsgrön', c: 0x4f9e8a, cost: 0, stage: 1, lab: ['bla', 'ockra'] },
+  { id: 'plommon', name: 'Plommon', c: 0x8a5a9e, cost: 0, stage: 1, lab: ['bla', 'rod'] },
+  { id: 'terrakotta', name: 'Terrakotta', c: 0xc4683c, cost: 0, stage: 1, lab: ['rod', 'ockra'] },
+  { id: 'skiffer', name: 'Skiffer', c: 0x7c8590, cost: 0, stage: 1, lab: ['svart', 'vit'] },
 ];
+export const LAB_COST = 150;                // s6: en lyckad blandning i glasyrlabbet
 export const GLAZE = Object.fromEntries(GLAZES.map((g) => [g.id, g]));
 export const CLAY_COL = 0xa8673f;          // obränd lera
 export const CLAY_FIRED = 0xb8704a;        // bränd lera utan glasyr (terrakotta)

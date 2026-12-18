@@ -339,6 +339,17 @@ export default {
     "+{0} mynt  +{1} lera": "+{0} monet  +{1} gliny",
     "Du är min bästa vän i byn. Gör du en önskekruka åt mig?": "Jesteś moim najlepszym przyjacielem we wsi. Zrobisz mi wymarzony dzban?",
     "Den betalar tre gånger så mycket.": "Płaci trzy razy więcej.",
-    "Brev från {0}": "List od {0}"
+    "Brev från {0}": "List od {0}",
+    "Glasyrlabbet": "Pracownia szkliw",
+    "Blanda {0}/{1}": "Mieszaj {0}/{1}",
+    "Välj två glasyrer och blanda dem:": "Wybierz dwa szkliwa i zmieszaj je:",
+    "Blanda": "Mieszaj",
+    "Recept": "Przepisy",
+    "Den har du redan: {0}": "Już masz: {0}",
+    "Ingen ny färg. Prova en annan blandning.": "Brak nowego koloru. Spróbuj innej mieszanki.",
+    "Havsgrön": "Morska zieleń",
+    "Plommon": "Śliwka",
+    "Terrakotta": "Terakota",
+    "Skiffer": "Łupek"
   }
 };

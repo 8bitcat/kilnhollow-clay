@@ -12,10 +12,10 @@ import { notisOn, setNotis, askOnce, declineAsk } from './notify.js';
 import { restore, buy, priceText, canBuy, hasPrice } from './shop.js';
 import { PRODUCTS, owns } from './kop.js';
 import { APP_STORE_ID, VERSION, WEB, STATS_APP } from './config.js';
-import { CLAY_PACK, CLAY_PRICE, FORM, VILLAGER } from './data.js';
+import { CLAY_PACK, CLAY_PRICE, FORM, VILLAGER, GLAZE, LAB_COST } from './data.js';
 import { sharePot } from './dela.js';
 import { potSprite } from './pottery.js';
-import { collectGallery, pipEvery, pipKnows, pipSpeedCost, pipLearnable, pipFaster, pipLearn } from './state.js';
+import { collectGallery, pipEvery, pipKnows, pipSpeedCost, pipLearnable, pipFaster, pipLearn, glazesOwned, hasGlaze, labGlazes, labRecipe, labMix } from './state.js';
 import { guideRestart } from './guide.js';
 import { hasEvent, eventInfo, kortDatum, ev, giftOpen, claimGift, EV_GOAL, EV_DAYS, EV_GIFT, EV_TASK, finalName, TYP, evTyp } from './handelse.js';
 
@@ -129,6 +129,7 @@ export function makeMenus(G) {
       else if (kind === 'valkommen') drawValkommen(ctx);
       else if (kind === 'pip') drawPip(ctx);
       else if (kind === 'perfekt') drawPerfekt(ctx);
+      else if (kind === 'labb') drawLabb(ctx);
       if (flash && flashT > 0) { const w = tw(flash) + 14; band(ctx, 192 - (w >> 1), 200, w, 11); txt(ctx, flash, 192, 203, PAPER, { align: 'center', shadow: '#56321e' }); }
     },
     async click(r) {
@@ -207,6 +208,19 @@ export function makeMenus(G) {
         } else if (id.startsWith('m:pip:f:')) {
           const f = id.slice(8);
           if (pipLearn(s, f)) { G.persist(); play('mynt'); G.st8?.('pip_form_' + f); say(t('Pip kan nu dreja: {0}', t(FORM[f].name))); } else play('fel');
+        }
+      } else if (kind === 'labb') {
+        // s6: välj två glasyrer och blanda
+        const s = G.ensureSave(), d = data || (data = {});
+        if (id.startsWith('m:lab:g:')) {
+          const g = id.slice(8); play('tick');
+          if (d.a === g) d.a = null; else if (d.b === g) d.b = null; else if (!d.a) d.a = g; else if (!d.b) d.b = g; else { d.a = d.b; d.b = g; }
+        } else if (id === 'm:lab:mix') {
+          const res = labMix(s, d.a, d.b);
+          if (res.ok && !res.had) { G.persist(); play('niva'); G.st8?.('labb_' + res.id); G.happy?.('labb'); say(t('Ny glasyr: {0}!', t(GLAZE[res.id].name))); G.hudBump = { ...(G.hudBump || {}), coins: performance.now() + 200 }; }
+          else if (res.ok) { play('tick'); say(t('Den har du redan: {0}', t(GLAZE[res.id].name))); }
+          else if (res.why === 'mynt') { play('fel'); say(t('För få mynt')); }
+          else { play('fel'); say(t('Ingen ny färg. Prova en annan blandning.')); }
         }
       } else if (kind === 'valkommen') {
         // m6: galleriets mynt hämtas med «Fortsätt», dagens gåva öppnas direkt om den väntar
@@ -431,6 +445,35 @@ export function makeMenus(G) {
     if (!L.length) wrap(t('Fler former när verkstaden byggs ut.'), w - 70).slice(0, 2).forEach((l, i) => txt(ctx, l, lx, y + 96 + i * 8, INK_SOFT));
     L.forEach((f, i) => btn(ctx, 'm:pip:f:' + f.id, lx + i * 58, y + 94, 55, 26, fit(t(FORM[f.id].name), 51), { style: 'gold', font: SMALL, sub: t('{0} mynt', f.cost), disabled: s.coins < f.cost }));
     txt(ctx, t('Du har {0} mynt', s.coins), lx, y + h - 18, INK_SOFT);
+  }
+  // s6 (rapporten 18 dec): glasyrlabbet – välj två glasyrer du äger och blanda. Fyra recept; varje upptäckt blir en
+  // ny glasyr i burkarna och en ny kolumn i krukboken. Korten nedtill visar recepten (den första färgen avslöjas).
+  function drawLabb(ctx) {
+    const s = G.ensureSave(), w = 320, h = 160, [x, y] = panel(ctx, w, h, t('Glasyrlabbet'));
+    const d = data || (data = {}), own = glazesOwned(s).filter((g) => !g.lab);
+    txt(ctx, t('Välj två glasyrer och blanda dem:'), x + 12, y + 24, INK_SOFT);
+    own.forEach((g, i) => {
+      const bx = x + 12 + i * 27, on = d.a === g.id || d.b === g.id;
+      btn(ctx, 'm:lab:g:' + g.id, bx, y + 32, 25, 22, '', { style: on ? 'gold' : 'paper', sel: on });
+      const ic = miniPot('skal', g.id); ctx.drawImage(ic, bx + ((25 - ic.width) >> 1), y + 32 + ((20 - ic.height) >> 1));
+    });
+    // blandningen: A + B = ?
+    const slot = (id, sx) => { note(ctx, sx, y + 60, 30, 26, { tint: 0xfff4dc, pin: false }); if (id) { const ic = miniPot('vas', id); ctx.drawImage(ic, sx + ((30 - ic.width) >> 1), y + 84 - ic.height); } else txt(ctx, '?', sx + 15, y + 68, INK_SOFT, { font: BIG, align: 'center' }); };
+    const r = d.a && d.b ? labRecipe(d.a, d.b) : null, known = r && hasGlaze(s, r.id);
+    slot(d.a, x + 12); txt(ctx, '+', x + 49, y + 68, INK, { font: BIG, align: 'center' }); slot(d.b, x + 56);
+    txt(ctx, '=', x + 93, y + 68, INK, { font: BIG, align: 'center' }); slot(known ? r.id : null, x + 100);
+    btn(ctx, 'm:lab:mix', x + 142, y + 60, 90, 26, t('Blanda'), { style: 'main', font: BIG, sub: t('{0} mynt', LAB_COST), disabled: !(d.a && d.b) });
+    txt(ctx, t('Du har {0} mynt', s.coins), x + 240, y + 70, INK_SOFT);
+    // recepten
+    txt(ctx, t('Recept'), x + 12, y + 94, CLAY);
+    labGlazes().forEach((g, i) => {
+      const cx = x + 12 + i * 75, cy = y + 104, have = hasGlaze(s, g.id);
+      note(ctx, cx, cy, 71, 44, { tint: have ? 0xd8f0b8 : 0xe8dcf0, pin: false });
+      if (have) { const ic = miniPot('vas', g.id); ctx.drawImage(ic, cx + 4, cy + 40 - ic.height); txt(ctx, fit(t(g.name), 44), cx + 25, cy + 6, INK); }
+      else { txt(ctx, '?', cx + 11, cy + 16, INK_SOFT, { font: BIG, align: 'center' }); txt(ctx, '???', cx + 25, cy + 6, INK_SOFT); }
+      txt(ctx, fit(t(GLAZE[g.lab[0]].name), 44), cx + 25, cy + 18, INK_SOFT);
+      txt(ctx, '+ ' + (have ? fit(t(GLAZE[g.lab[1]].name), 38) : '?'), cx + 25, cy + 27, INK_SOFT);
+    });
   }
   // m6 (rapporten 18 dec): «Välkommen tillbaka» – det som hände medan appen var stängd
   function drawValkommen(ctx) {

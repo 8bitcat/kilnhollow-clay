@@ -352,6 +352,17 @@ export default {
     "+{0} mynt  +{1} lera": "+{0} moedas  +{1} argila",
     "Du är min bästa vän i byn. Gör du en önskekruka åt mig?": "Você é meu melhor amigo na vila. Faz um pote dos sonhos para mim?",
     "Den betalar tre gånger så mycket.": "Ele paga três vezes mais.",
-    "Brev från {0}": "Carta de {0}"
+    "Brev från {0}": "Carta de {0}",
+    "Glasyrlabbet": "Lab de esmaltes",
+    "Blanda {0}/{1}": "Misturar {0}/{1}",
+    "Välj två glasyrer och blanda dem:": "Escolha dois esmaltes e misture:",
+    "Blanda": "Misturar",
+    "Recept": "Receitas",
+    "Den har du redan: {0}": "Você já tem: {0}",
+    "Ingen ny färg. Prova en annan blandning.": "Nenhuma cor nova. Tente outra mistura.",
+    "Havsgrön": "Verde-mar",
+    "Plommon": "Ameixa",
+    "Terrakotta": "Terracota",
+    "Skiffer": "Ardósia"
   }
 };

@@ -352,6 +352,17 @@ export default {
     "+{0} mynt  +{1} lera": "+{0} pièces  +{1} argile",
     "Du är min bästa vän i byn. Gör du en önskekruka åt mig?": "Tu es mon meilleur ami du village. Tu me fais un pot de rêve ?",
     "Den betalar tre gånger så mycket.": "Il rapporte trois fois plus.",
-    "Brev från {0}": "Lettre de {0}"
+    "Brev från {0}": "Lettre de {0}",
+    "Glasyrlabbet": "Labo d'émaux",
+    "Blanda {0}/{1}": "Mélanger {0}/{1}",
+    "Välj två glasyrer och blanda dem:": "Choisis deux émaux et mélange-les :",
+    "Blanda": "Mélanger",
+    "Recept": "Recettes",
+    "Den har du redan: {0}": "Tu l'as déjà : {0}",
+    "Ingen ny färg. Prova en annan blandning.": "Pas de nouvelle couleur. Essaie un autre mélange.",
+    "Havsgrön": "Vert marin",
+    "Plommon": "Prune",
+    "Terrakotta": "Terre cuite",
+    "Skiffer": "Ardoise"
   }
 };

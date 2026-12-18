@@ -28,7 +28,7 @@ export function makeStart(G) {
     for (let i = 0; i < STAGES.length; i++) { ctx.fillStyle = '#56321e'; ctx.fillRect(x + 6 + i * 19 + d, y + 26 + d, 17, 5); ctx.fillStyle = i < n ? '#67a63e' : '#e0c890'; ctx.fillRect(x + 7 + i * 19 + d, y + 27 + d, 15, 3); ctx.fillStyle = i < n ? '#86c04a' : '#f2e0b8'; ctx.fillRect(x + 7 + i * 19 + d, y + 27 + d, 15, 1); }
     const r = s && stageReady(s);
     if (r) { txt(ctx, fit(t('Nästa: {0}', t(r.stage.name)), 92), x + 6 + d, y + 36 + d, INK_SOFT); meter(ctx, x + 6 + d, y + 45 + d, 92, 3, Math.min(s.coins / r.stage.cost, s.stars / r.stage.stars)); }
-    else if (s) { txt(ctx, t('Krukboken {0}/{1}', bookCount(s), bookTotal()), x + 6 + d, y + 36 + d, INK_SOFT); meter(ctx, x + 6 + d, y + 45 + d, 92, 3, bookCount(s) / bookTotal()); }
+    else if (s) { txt(ctx, t('Krukboken {0}/{1}', bookCount(s), bookTotal(s)), x + 6 + d, y + 36 + d, INK_SOFT); meter(ctx, x + 6 + d, y + 45 + d, 92, 3, bookCount(s) / bookTotal(s)); }
     else txt(ctx, t('Nästa: {0}', t(STAGES[1].name)), x + 6 + d, y + 36 + d, INK_SOFT);
   }
   // vintermarknaden (handelse.js): kort till höger med datum och dagens uppdrag, ett tryck öppnar rutan

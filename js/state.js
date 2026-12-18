@@ -2,7 +2,7 @@
 // appen är stängd), torkhyllan, hyllan, lärlingen Pip, galleriet och krukboken.
 // Sparas i localStorage under 'kilnclay.save' med versionsfält (v), så att äldre sparfiler kan uppgraderas.
 import { evTyp } from './handelse.js';
-import { FORMS, FORM, GLAZES, GLAZE, STAGES, START, VILLAGERS, REASONS, FIRST_FIRE, PIP_EVERY, PIP_SPEED, PIP_SPEED_COST, PIP_FORM_COST, GALLERY_SPOTS, GALLERY_RATE, GALLERY_CAP_H, DRY_RACK, CLAY_PACK, CLAY_PRICE, CLAY_CREDIT, starsFor, SELL_FACTOR, SPECIAL_STARS, BOOK_MILESTONE, BOOK_BONUS } from './data.js';
+import { FORMS, FORM, GLAZES, GLAZE, STAGES, START, VILLAGERS, REASONS, FIRST_FIRE, PIP_EVERY, PIP_SPEED, PIP_SPEED_COST, PIP_FORM_COST, GALLERY_SPOTS, GALLERY_RATE, GALLERY_CAP_H, DRY_RACK, CLAY_PACK, CLAY_PRICE, CLAY_CREDIT, starsFor, SELL_FACTOR, SPECIAL_STARS, BOOK_MILESTONE, BOOK_BONUS, LAB_COST } from './data.js';
 import { owns } from './kop.js';
 import { COLS, cellsValid, potStats, targetProf } from './pottery.js';
 
@@ -101,9 +101,22 @@ export function upgradeStage(s) {
 }
 export function buyGlaze(s, id) {
   const g = GLAZE[id];
-  if (!g || g.ev || hasGlaze(s, id) || g.stage > stageN(s) || s.coins < g.cost) return false;
+  if (!g || g.ev || g.lab || hasGlaze(s, id) || g.stage > stageN(s) || s.coins < g.cost) return false;
   s.coins -= g.cost; s.glazes[id] = true;
   return true;
+}
+// s6: glasyrlabbet. Två glasyrer man äger blandas; stämmer de med ett recept blir det en ny glasyr för LAB_COST mynt.
+// → { ok, id, had, cost, why } (why: 'agd' = saknar glasyren, 'inget' = inget recept, 'mynt' = för få mynt)
+export const labGlazes = () => GLAZES.filter((g) => g.lab);
+export const labRecipe = (a, b) => labGlazes().find((g) => (g.lab[0] === a && g.lab[1] === b) || (g.lab[0] === b && g.lab[1] === a)) || null;
+export function labMix(s, a, b) {
+  if (!a || !b || a === b || !hasGlaze(s, a) || !hasGlaze(s, b)) return { ok: false, why: 'agd' };
+  const g = labRecipe(a, b);
+  if (!g) return { ok: false, why: 'inget' };
+  if (hasGlaze(s, g.id)) return { ok: true, id: g.id, had: true, cost: 0 };
+  if (s.coins < LAB_COST) return { ok: false, id: g.id, why: 'mynt' };
+  s.coins -= LAB_COST; s.glazes[g.id] = true;
+  return { ok: true, id: g.id, had: false, cost: LAB_COST };
 }
 
 // ---------- lera ----------
@@ -266,7 +279,9 @@ export const lastReady = (s) => { const ends = s.kiln.filter(Boolean).map((k) =>
 // ---------- krukboken ----------
 export const bookKey = (form, glaze) => `${form}|${glaze}`;
 export const bookCount = (s) => Object.keys(s.book).length;
-export const bookTotal = () => FORMS.length * GLAZES.length;
+// s6: labbets glasyrer blir egna kolumner i krukboken först när de är upptäckta
+export const bookGlazes = (s) => GLAZES.filter((g) => !g.lab || (s && hasGlaze(s, g.id)));
+export const bookTotal = (s) => FORMS.length * bookGlazes(s).length;
 function addToBook(s, pot) {
   if (!pot.main) return false;
   const k = bookKey(pot.form, pot.main), had = k in s.book;
@@ -321,7 +336,7 @@ export function deliver(s, orderIx, shelfIx) {
   let unlocked = null;
   if (o.special) {
     // dagens specialbeställning: en sällsynt (eller nästa låsta) glasyr på köpet
-    const g = GLAZES.filter((q) => !q.ev && !hasGlaze(s, q.id) && q.stage <= stageN(s) + 1).sort((a, b) => a.cost - b.cost)[0];
+    const g = GLAZES.filter((q) => !q.ev && !q.lab && !hasGlaze(s, q.id) && q.stage <= stageN(s) + 1).sort((a, b) => a.cost - b.cost)[0];
     if (g) { s.glazes[g.id] = true; unlocked = g.id; } else { s.coins += 100; pr.coins += 100; }
   }
   return { ...pr, unlocked, who: o.who, special: o.special, form: o.form };

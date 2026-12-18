@@ -352,6 +352,17 @@ export default {
     "+{0} mynt  +{1} lera": "+{0} kolikkoa  +{1} savea",
     "Du är min bästa vän i byn. Gör du en önskekruka åt mig?": "Olet paras ystäväni kylässä. Teetkö minulle toiveruukun?",
     "Den betalar tre gånger så mycket.": "Siitä maksetaan kolme kertaa enemmän.",
-    "Brev från {0}": "Kirje: {0}"
+    "Brev från {0}": "Kirje: {0}",
+    "Glasyrlabbet": "Lasitelabra",
+    "Blanda {0}/{1}": "Sekoita {0}/{1}",
+    "Välj två glasyrer och blanda dem:": "Valitse kaksi lasitetta ja sekoita:",
+    "Blanda": "Sekoita",
+    "Recept": "Reseptit",
+    "Den har du redan: {0}": "Sinulla on jo: {0}",
+    "Ingen ny färg. Prova en annan blandning.": "Ei uutta väriä. Kokeile toista sekoitusta.",
+    "Havsgrön": "Merenvihreä",
+    "Plommon": "Luumu",
+    "Terrakotta": "Terrakotta",
+    "Skiffer": "Liuske"
   }
 };

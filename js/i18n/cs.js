@@ -352,6 +352,17 @@ export default {
     "+{0} mynt  +{1} lera": "+{0} mincí  +{1} hlíny",
     "Du är min bästa vän i byn. Gör du en önskekruka åt mig?": "Jsi můj nejlepší přítel ve vesnici. Uděláš mi vysněnou nádobu?",
     "Den betalar tre gånger så mycket.": "Platí se za ni trojnásobek.",
-    "Brev från {0}": "Dopis od {0}"
+    "Brev från {0}": "Dopis od {0}",
+    "Glasyrlabbet": "Glazurová dílna",
+    "Blanda {0}/{1}": "Míchat {0}/{1}",
+    "Välj två glasyrer och blanda dem:": "Vyber dvě glazury a smíchej je:",
+    "Blanda": "Míchat",
+    "Recept": "Recepty",
+    "Den har du redan: {0}": "Tu už máš: {0}",
+    "Ingen ny färg. Prova en annan blandning.": "Žádná nová barva. Zkus jinou směs.",
+    "Havsgrön": "Mořská zeleň",
+    "Plommon": "Švestka",
+    "Terrakotta": "Terakota",
+    "Skiffer": "Břidlice"
   }
 };

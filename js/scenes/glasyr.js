@@ -153,14 +153,18 @@ export function makeGlasyr(G) {
       const px = 262, py = 24;
       ctx.drawImage(plank(118, 186), px, py);
       txt(ctx, t('Glasyr'), px + 18, py + 6, GOLD, { font: BIG, shadow: '#56321e' });
+      // fler än nio burkar (marknadernas och labbets glasyrer, s1/s6): fyra i bredd och tätare rader, så att
+      // de aldrig når ner till täckningen
+      const nc = own.length > 9 ? 4 : 3, bw = nc === 4 ? 25 : 34, bs = bw + 2, bh = own.length > 12 ? 25 : 28, rs = bh + 2;
       own.forEach((g, i) => {
-        const cx = px + 8 + (i % 3) * 36, cy = py + 20 + ((i / 3) | 0) * 30, id = 'gl:' + i;
-        ui.add(id, cx, cy, 34, 28, i);
+        const cx = px + 8 + (i % nc) * bs, cy = py + 20 + ((i / nc) | 0) * rs, id = 'gl:' + i;
+        ui.add(id, cx, cy, bw, bh, i);
         const d = ui.pressed === id ? 1 : 0, on = i === gsel;
-        note(ctx, cx + d, cy + d, 34, 28, { tint: on ? 0xfff0a0 : 0xf2e0b8, pin: false });
-        if (on) { ctx.fillStyle = '#f6d050'; ctx.fillRect(cx - 1, cy - 2, 36, 1); ctx.fillRect(cx - 1, cy + 29, 36, 1); ctx.fillRect(cx - 2, cy - 1, 1, 30); ctx.fillRect(cx + 35, cy - 1, 1, 30); }
-        ctx.drawImage(jar(g.c), cx + 10 + d, cy + 3 + d);
-        txt(ctx, fit(t(g.name), 32), cx + 17 + d, cy + 20 + d, on ? GOLD_INK : INK, { align: 'center' });
+        note(ctx, cx + d, cy + d, bw, bh, { tint: on ? 0xfff0a0 : 0xf2e0b8, pin: false });
+        if (on) { ctx.fillStyle = '#f6d050'; ctx.fillRect(cx - 1, cy - 2, bw + 2, 1); ctx.fillRect(cx - 1, cy + bh + 1, bw + 2, 1); ctx.fillRect(cx - 2, cy - 1, 1, bh + 2); ctx.fillRect(cx + bw + 1, cy - 1, 1, bh + 2); }
+        const jr = jar(g.c);
+        ctx.drawImage(jr, cx + ((bw - jr.width) >> 1) + d, cy + (bh > 26 ? 3 : 2) + d);
+        txt(ctx, fit(t(g.name), bw - 2), cx + (bw >> 1) + d, cy + bh - 8 + d, on ? GOLD_INK : INK, { align: 'center' });
       });
       const q = glazeQuality(st);
       txt(ctx, t('Täckning {0} %', Math.round(st.covered * 100)), px + 8, py + 134, INK);

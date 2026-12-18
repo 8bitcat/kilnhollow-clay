@@ -352,6 +352,17 @@ export default {
     "+{0} mynt  +{1} lera": "+{0} mynter  +{1} leire",
     "Du är min bästa vän i byn. Gör du en önskekruka åt mig?": "Du er min beste venn i landsbyen. Lager du en ønskekrukke til meg?",
     "Den betalar tre gånger så mycket.": "Den betaler tre ganger så mye.",
-    "Brev från {0}": "Brev fra {0}"
+    "Brev från {0}": "Brev fra {0}",
+    "Glasyrlabbet": "Glasurlabben",
+    "Blanda {0}/{1}": "Bland {0}/{1}",
+    "Välj två glasyrer och blanda dem:": "Velg to glasurer og bland dem:",
+    "Blanda": "Bland",
+    "Recept": "Oppskrifter",
+    "Den har du redan: {0}": "Den har du allerede: {0}",
+    "Ingen ny färg. Prova en annan blandning.": "Ingen ny farge. Prøv en annen blanding.",
+    "Havsgrön": "Havgrønn",
+    "Plommon": "Plomme",
+    "Terrakotta": "Terrakotta",
+    "Skiffer": "Skifer"
   }
 };

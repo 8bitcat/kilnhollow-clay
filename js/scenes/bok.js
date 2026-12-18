@@ -7,7 +7,7 @@ import { ui, btn, txt, wrap, fit, toast, plank, note, meter, dot, ICONS, INK, IN
 import { workshopBg, drawAt, drawStanding } from '../art.js';
 import { potSprite, miniPot } from '../pottery.js';
 import { STAGES, FORMS, GLAZES, BOOK_MILESTONE, BOOK_BONUS, GALLERY_SPOTS, GALLERY_CAP_H } from '../data.js';
-import { stageN, stageReady, upgradeStage, hasGlaze, buyGlaze, bookKey, bookCount, bookTotal, galleryOpen, galleryPending, collectGallery, placeInGallery, ALL } from '../state.js';
+import { stageN, stageReady, upgradeStage, hasGlaze, buyGlaze, bookKey, bookCount, bookTotal, galleryOpen, galleryPending, collectGallery, placeInGallery, ALL, labGlazes, bookGlazes } from '../state.js';
 import { owns } from '../kop.js';
 import { drawHud, hudClick } from '../hud.js';
 import { play, music } from '../sound.js';
@@ -54,7 +54,17 @@ export function makeBok(G, opts = {}) {
   }
   function drawGlasyr(ctx, x, y, w) {
     // s1: händelsernas glasyrer syns först när de är ens egna; fler än nio → tätare rader
-    const list = GLAZES.filter((g) => !g.ev || hasGlaze(s, g.id)), rh = list.length > 9 ? 38 : 44;
+    // s6: labbets glasyrer står i labbet, som är sista kortet i rutnätet
+    const list = GLAZES.filter((g) => !g.lab && (!g.ev || hasGlaze(s, g.id))), rh = list.length + 1 > 9 ? 38 : 44;
+    {
+      const i = list.length, cx = x + 10 + (i % 3) * ((w - 20) / 3), cy = y + 4 + ((i / 3) | 0) * rh, cw = (w - 20) / 3 - 6;
+      const lab = labGlazes(), found = lab.filter((g) => hasGlaze(s, g.id)), ic = miniPot('vas', (found[0] || lab[1]).id);
+      note(ctx, cx, cy, cw, rh - 4, { tint: 0xe8dcf0, pin: false });
+      ctx.drawImage(ic, cx + 3, cy + rh - 7 - ic.height);
+      txt(ctx, fit(t('Glasyrlabbet'), cw - 30), cx + 26, cy + 5, INK, { font: BIG });
+      btn(ctx, 'labb', cx + 26, cy + 16, cw - 30, 16, t('Blanda {0}/{1}', found.length, lab.length), { style: 'main', font: SMALL });
+      if (!found.length && stageN(s) >= 2) dot(ctx, cx + cw - 4, cy + 14, tm);
+    }
     list.forEach((g, i) => {
       const cx = x + 10 + (i % 3) * ((w - 20) / 3), cy = y + 4 + ((i / 3) | 0) * rh, cw = (w - 20) / 3 - 6;
       const have = hasGlaze(s, g.id), open = g.stage <= stageN(s);
@@ -68,16 +78,16 @@ export function makeBok(G, opts = {}) {
     });
   }
   function drawBok(ctx, x, y, w) {
-    const n = bookCount(s), tot = bookTotal(), next = (Math.floor(n / BOOK_MILESTONE) + 1) * BOOK_MILESTONE;
+    const n = bookCount(s), tot = bookTotal(s), next = (Math.floor(n / BOOK_MILESTONE) + 1) * BOOK_MILESTONE;
     txt(ctx, t('{0} av {1} sidor', n, tot), x + 10, y + 2, INK);
     txt(ctx, t('Bonus {0} mynt vid {1}', BOOK_BONUS, Math.min(next, tot)), x + w - 10, y + 2, GOLD_INK, { align: 'right' });
     meter(ctx, x + 10, y + 10, w - 20, 3, n / tot);
-    const cw = (w - 56) / GLAZES.length;
-    GLAZES.forEach((g, j) => { ctx.fillStyle = '#' + g.c.toString(16).padStart(6, '0'); ctx.fillRect(Math.round(x + 50 + j * cw + cw / 2 - 3), y + 17, 6, 4); });
+    const BG = bookGlazes(s), cw = (w - 56) / BG.length;   // s6: upptäckta labbglasyrer blir nya kolumner
+    BG.forEach((g, j) => { ctx.fillStyle = '#' + g.c.toString(16).padStart(6, '0'); ctx.fillRect(Math.round(x + 50 + j * cw + cw / 2 - 3), y + 17, 6, 4); });
     FORMS.forEach((f, i) => {
       const ry = y + 24 + i * 22;
       txt(ctx, fit(t(f.name), 40), x + 8, ry + 8, INK);
-      GLAZES.forEach((g, j) => {
+      BG.forEach((g, j) => {
         const cx = Math.round(x + 50 + j * cw), q = s.book[bookKey(f.id, g.id)];
         ctx.fillStyle = '#f2e0b8'; ctx.fillRect(cx + 1, ry, Math.floor(cw) - 2, 20); ctx.fillStyle = '#e0c890'; ctx.fillRect(cx + 1, ry + 19, Math.floor(cw) - 2, 1);
         if (q !== undefined) { const ic = miniPot(f.id, g.id); ctx.drawImage(ic, Math.round(cx + cw / 2 - ic.width / 2), ry + 20 - ic.height); }
@@ -140,6 +150,7 @@ export function makeBok(G, opts = {}) {
         // a7 (rapporten 18 dec): tillbaka till verkstaden, där det nya dyker upp med damm och konfetti; rutan kommer efteråt
         if (upgradeStage(s)) { G.persist(); play('niva'); G.st8('steg_' + s.stage); G.happy('steg'); G.goto('verkstad', { built: { n: s.stage, reward: { title: t('{0} är byggd!', t(st.name)), lines: wrap(t(st.desc), 170), house: true } } }); }
       } else if (id === 'nycklar') G.butik.show('bygg', 'keys');
+      else if (id === 'labb') { play('click'); G.st8('labb_oppnad'); G.menus.show('labb', {}); }
       else if (id.startsWith('gl:')) { if (buyGlaze(s, r.data)) { G.persist(); play('kop'); say(t('{0} glasyr är din!', t(GLAZES.find((g) => g.id === r.data).name))); } }
       else if (id === '__disabled' && r.data?.id?.startsWith('gl:')) { play('fel'); say(t('För få mynt')); }
       else if (id === 'samla') { const n = collectGallery(s); if (n) { G.persist(); play('kassa'); say(t('+{0} mynt från galleriet', n)); } }

@@ -339,6 +339,17 @@ export default {
     "+{0} mynt  +{1} lera": "+{0} para  +{1} kil",
     "Du är min bästa vän i byn. Gör du en önskekruka åt mig?": "Köydeki en iyi arkadaşımsın. Bana bir dilek çömleği yapar mısın?",
     "Den betalar tre gånger så mycket.": "Üç kat fazla ödüyor.",
-    "Brev från {0}": "{0} mektup yolladı"
+    "Brev från {0}": "{0} mektup yolladı",
+    "Glasyrlabbet": "Sır atölyesi",
+    "Blanda {0}/{1}": "Karıştır {0}/{1}",
+    "Välj två glasyrer och blanda dem:": "İki sır seç ve karıştır:",
+    "Blanda": "Karıştır",
+    "Recept": "Tarifler",
+    "Den har du redan: {0}": "Bu sende zaten var: {0}",
+    "Ingen ny färg. Prova en annan blandning.": "Yeni renk yok. Başka bir karışım dene.",
+    "Havsgrön": "Deniz yeşili",
+    "Plommon": "Erik",
+    "Terrakotta": "Terakota",
+    "Skiffer": "Arduvaz"
   }
 };
