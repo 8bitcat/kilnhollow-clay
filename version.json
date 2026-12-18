@@ -1,6 +1,6 @@
 {
-  "version": "1.0.9",
-  "title": "Brådskande beställningar, lär upp Pip och dela din kruka",
-  "zip": "app-paket/kilnclay-1.0.9.zip",
-  "sha256": "1cabcc975afc8f3b971c64faf718ef7423a58fd88c991ed9e38593445670351f"
+  "version": "1.0.10",
+  "title": "Vårmarknad och helgmarknad varannan vecka",
+  "zip": "app-paket/kilnclay-1.0.10.zip",
+  "sha256": "3e202bf888223152cc0d4d7219caeaa1355c71ad30b01ed796e5739ffbb0c205"
 }
