@@ -42,3 +42,8 @@
   OTA i stället för nytt bygge: 1.0 är ute med självuppdatering, och rättningen ligger bara i spelkoden. Prov:
   `node tools/ljud-status0-prov.mjs` (19/19 med status 0, 0/19 med koden före rättningen). Guidens 1c-ändring, som var
   tänkt som 1.0.5, blir 1.0.6.
+- 2026-12-18 Apprapport (Kontrolltornet, rapport.md) klar: https://kingensdator.taildec823.ts.net/rapport/kilnhollow-pottery-b/
+  – fem flikar, 36 förslag (u1–u6, m1–m7, a1–a8, s1–s8, p1–p7). Största fynden: guiden bryter regel 1c («Nästa»), ugnen har
+  ingen knapp, 61 av 69 knappar under 44 pt, och ingen form kan nå 3 stjärnor på drejskivan (bästa möjliga 49–84 %). 0 köp, App Store-
+  sidan har gamla bilderna (0 hämtningar av 9 sidvisningar). Carl 17 dec «genomför allt den kommer fram till» → alla förslag byggs;
+  OTA där det går, resten (In-App Event, nya bilder, nytt köp, PPO) i 1.1. Likhetskoll mot kilnhollow-pottery före inskick (>30 % = stopp).
