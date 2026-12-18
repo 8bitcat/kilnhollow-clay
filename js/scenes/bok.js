@@ -134,7 +134,8 @@ export function makeBok(G, opts = {}) {
       else if (id === 'hem') { play('click'); G.goto('verkstad'); }
       else if (id === 'bygg') {
         const st = stageReady(s)?.stage;
-        if (upgradeStage(s)) { G.persist(); play('niva'); G.st8('steg_' + s.stage); G.happy('steg'); G.menus.show('reward', { title: t('{0} är byggd!', t(st.name)), lines: wrap(t(st.desc), 170), house: true }); }
+        // a7 (rapporten 18 dec): tillbaka till verkstaden, där det nya dyker upp med damm och konfetti; rutan kommer efteråt
+        if (upgradeStage(s)) { G.persist(); play('niva'); G.st8('steg_' + s.stage); G.happy('steg'); G.goto('verkstad', { built: { n: s.stage, reward: { title: t('{0} är byggd!', t(st.name)), lines: wrap(t(st.desc), 170), house: true } } }); }
       } else if (id === 'nycklar') G.butik.show('bygg', 'keys');
       else if (id.startsWith('gl:')) { if (buyGlaze(s, r.data)) { G.persist(); play('kop'); say(t('{0} glasyr är din!', t(GLAZES.find((g) => g.id === r.data).name))); } }
       else if (id === '__disabled' && r.data?.id?.startsWith('gl:')) { play('fel'); say(t('För få mynt')); }

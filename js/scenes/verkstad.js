@@ -18,12 +18,16 @@ const KX = 264, KY = 26, KW = 116, KH = 88;
 const fmt = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${(s / 60) | 0}:${String(s % 60).padStart(2, '0')}`; };
 export const orderText = (o) => o.accent ? t('{0} {1} med {2} rand', t(GLAZE[o.glaze].name), t(FORM[o.form].name).toLowerCase(), t(GLAZE[o.accent].name).toLowerCase()) : t('{0} {1}', t(GLAZE[o.glaze].name), t(FORM[o.form].name).toLowerCase());
 
-export function makeVerkstad(G) {
+export function makeVerkstad(G, opts = {}) {
   const s = G.ensureSave();
   let tm = 0, fire = null, picker = false, msg = '', msgT = 0;
   // a1 (rapporten 18 dec): krukor som åker in i ugnen efter elden och krukor som kommer ut (lucka → blank → hyllan)
   let inAnim = [], outAnim = [];
   const appear = {};   // a5: när varje ny lapp börjar falla
+  // a7: det nya steget dyker upp ur ett dammoln med konfetti
+  const BUILT_RECT = { 2: [KX, KY, KW, KH], 3: [206, 108, 56, 54], 4: [KX, 112, KW, 40], 5: [4, 150, 114, 22] };
+  let built = opts.built ? { ...opts.built, t: 0, rect: BUILT_RECT[opts.built.n] || [KX, KY, KW, KH], bits: [] } : null;
+  if (built) { const [bx, by, bw] = built.rect; built.bits = Array.from({ length: 34 }, (_, i) => ({ x: bx + Math.random() * bw, y: by - 4, vx: (Math.random() - 0.5) * 60, vy: -40 - Math.random() * 50, c: ['#3f8f9a', '#e6b84a', '#a8673f', '#fff8ec', '#c0463a'][i % 5] })); play('ugn'); }
   const doorPos = (i) => { const n = kilnSlots(s), dw = n > 3 ? 18 : 22, gap = 5, tot = n * dw + (n - 1) * gap, x0 = Math.round(KX + KW / 2 - tot / 2); return { x: x0 + i * (dw + gap) + (dw >> 1), y: KY + 46 + 25 }; };
   const shelfPos = (j) => { const cap = shelfCap(s); return { x: Math.round(KX + (KW / cap) * (j + 0.5)), y: 146 }; };
   const say = (m) => { msg = m; msgT = 2.6; };
@@ -70,6 +74,17 @@ export function makeVerkstad(G) {
   }
   const needle = (tt) => 0.5 - 0.5 * Math.cos(tt * 2.3);
 
+  function drawBuilt(ctx) {
+    const [x, y, w, h] = built.rect, t0 = built.t, puff = (cx, cy, r, c) => { ctx.fillStyle = c; for (let dy = -r; dy <= r; dy++) { const hw = Math.floor(Math.sqrt(r * r - dy * dy)); ctx.fillRect(Math.round(cx - hw), Math.round(cy + dy), hw * 2 + 1, 1); } };
+    if (t0 < 0.9) {   // dammet: puffar som växer längs kanterna och tunnas ut
+      const k = t0 / 0.9, n = 9;
+      ctx.globalAlpha = Math.max(0, 1 - k);
+      for (let i = 0; i < n; i++) { const px = x + (w * (i + 0.5)) / n, py = y + h - 2 - ((i * 7) % 11), r = Math.round(3 + k * 6 + (i % 3)); puff(ctx, px, py, r, '#a8957c'); puff(ctx, px - 1, py - 1, Math.max(1, r - 2), '#e8d8b8'); }
+      if (t0 < 0.35) { ctx.globalAlpha = 1 - t0 / 0.35; ctx.fillStyle = '#e8d8b8'; ctx.fillRect(x, y, w, h); }
+      ctx.globalAlpha = 1;
+    }
+    if (t0 > 0.35) for (const b of built.bits) { ctx.fillStyle = b.c; ctx.fillRect(Math.round(b.x), Math.round(b.y), 2, 2); }
+  }
   function drawBoard(ctx) {
     ctx.drawImage(board(112, 124), 4, 24);
     txt(ctx, t('Beställningar'), 60, 27, GOLD, { align: 'center', shadow: '#56321e' });
@@ -214,6 +229,12 @@ export function makeVerkstad(G) {
       const before = s.kiln.map((k) => k?.pot || null);
       const r = tick(s);
       before.forEach((p, i) => { if (p && !s.kiln[i] && s.shelf.includes(p)) outAnim.push({ pot: p, slot: i, t: 0 }); });
+      if (built) {
+        built.t += dt;
+        if (built.t > 0.35) for (const b of built.bits) { b.vy += 120 * dt; b.x += b.vx * dt; b.y += b.vy * dt; }
+        if (built.t >= 1.5 && !built.shown) { built.shown = true; G.menus.show('reward', built.reward); }
+        if (built.t > 2.6) built = null;
+      }
       for (const a of inAnim) a.t += dt; inAnim = inAnim.filter((a) => a.t < 0.45);
       for (const a of outAnim) a.t += dt; outAnim = outAnim.filter((a) => a.t < 1.6);
       if (r.fired || r.pip) {
@@ -254,6 +275,7 @@ export function makeVerkstad(G) {
       if (rd && rd.cashOk && rd.starsOk) dot(ctx, 112, 173, tm);
       if (galleryOpen(s)) { btn(ctx, 'galleri', 4, 152, 114, 18, t('Galleriet +{0}', galleryPending(s)), { style: 'paper', font: SMALL, icon: ICONS.coin }); if (galleryFull(s)) dot(ctx, 112, 149, tm); }
       if (giftReady()) { btn(ctx, 'gava', 150, 185, 86, 18, t('Dagens gåva'), { style: 'clay', font: SMALL, icon: ICONS.gift }); dot(ctx, 230, 182, tm); }   // u2: 18 hög (förut 14)
+      if (built) drawBuilt(ctx);
       // Clemmie bredvid drejskivan, bubblan mellan fönsterbrädan och skivan
       const h = G.menus.open === 'guide' ? null : hint(s, 'verkstad');
       drawClemmie(ctx, 132, 150, tm, h, 152, 112, 190);

@@ -101,3 +101,5 @@
 - 2026-12-18 a5 Nya lappar faller ned på tavlan en i taget (0,22 s mellan) och nålen sätts med ett klick när de landat
   (G.seenOrders minns vilka som visats). På torget kommer nya bybor gående från höger (a2). Den gamla blinkande ramen
   runt första lappen är borta, eftersom guiden lyser på den.
+- 2026-12-18 a7 Bygget syns i verkstaden: efter «Bygg» går spelet tillbaka till verkstaden, där det nya steget
+  (ugnen, hyllan, Pips skiva eller galleriet) tonar fram ur dammoln med konfetti. Belöningsrutan kommer efter 1,5 s.
