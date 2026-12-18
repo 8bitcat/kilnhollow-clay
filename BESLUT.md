@@ -66,3 +66,4 @@
   är 19 bildpunkter höga (förut 15 = 25 pt).
 - 2026-12-18 u6 Dagens slut: avslutar leveransen dagen visas specialglasyren och vinteruppdraget som rader i dagens ruta
   (med vas eller snöflinga) i stället för egna belöningsrutor ovanpå den. Mitt på dagen visas rutorna som förut.
+- 2026-12-18 OTA 1.0.6 ute (m1, u3, m2, m7, p4, u5, u6). Pushat med 8bitcat-token som miljövariabel till git, utan att byta gh-konto.
