@@ -12,6 +12,7 @@ import { owns } from '../kop.js';
 import { drawHud, hudClick } from '../hud.js';
 import { play, music } from '../sound.js';
 import { t } from '../i18n.js';
+import { sharePot } from '../dela.js';
 
 export function makeBok(G, opts = {}) {
   const s = G.ensureSave();
@@ -99,7 +100,7 @@ export function makeBok(G, opts = {}) {
       ctx.fillStyle = '#fff4dc'; ctx.fillRect(cx, cy, cw, 90); ctx.fillStyle = '#f2e0b8'; ctx.fillRect(cx, cy + 60, cw, 30);
       ctx.fillStyle = '#56321e'; ctx.fillRect(cx + 5, cy + 69, cw - 10, 18); ctx.fillStyle = '#a46a3a'; ctx.fillRect(cx + 6, cy + 70, cw - 12, 16); ctx.fillStyle = '#c98e52'; ctx.fillRect(cx + 6, cy + 70, cw - 12, 2); ctx.fillStyle = '#7c4a2a'; ctx.fillRect(cx + 6, cy + 84, cw - 12, 2);
       const p = s.gallery[i];
-      if (p) { drawStanding(ctx, potSprite(p, true), cx + cw / 2, cy + 70); txt(ctx, Math.round(p.q * 100) + ' %', cx + cw / 2, cy + 76, PAPER, { align: 'center', shadow: '#56321e' }); }
+      if (p) { drawStanding(ctx, potSprite(p, true), cx + cw / 2, cy + 70); txt(ctx, Math.round(p.q * 100) + ' %', cx + cw / 2, cy + 76, PAPER, { align: 'center', shadow: '#56321e' }); btn(ctx, 'dela:' + i, cx + 3, cy + 3, cw - 6, 14, t('Dela'), { style: 'paper', font: SMALL, data: i }); }   // s4
       else txt(ctx, t('Tom'), cx + cw / 2, cy + 40, '#8a7a68', { align: 'center' });
     }
     if (pickSpot >= 0) {
@@ -140,6 +141,7 @@ export function makeBok(G, opts = {}) {
       else if (id.startsWith('gl:')) { if (buyGlaze(s, r.data)) { G.persist(); play('kop'); say(t('{0} glasyr är din!', t(GLAZES.find((g) => g.id === r.data).name))); } }
       else if (id === '__disabled' && r.data?.id?.startsWith('gl:')) { play('fel'); say(t('För få mynt')); }
       else if (id === 'samla') { const n = collectGallery(s); if (n) { G.persist(); play('kassa'); say(t('+{0} mynt från galleriet', n)); } }
+      else if (id.startsWith('dela:')) { const p = s.gallery[r.data]; if (p) { play('click'); G.st8('dela_kruka'); sharePot(p).then((res) => { if (res === 'delad') { say(t('Tack för att du delar!')); G.st8('dela_kruka_klar'); } else if (res === 'sparad') say(t('Bilden är sparad')); }); } }
       else if (id.startsWith('spot:')) { pickSpot = pickSpot === r.data ? -1 : r.data; play('tick'); }
       else if (id.startsWith('hyl:') && pickSpot >= 0) { if (placeInGallery(s, r.data, pickSpot)) { G.persist(); play('ok'); pickSpot = -1; } }
     },

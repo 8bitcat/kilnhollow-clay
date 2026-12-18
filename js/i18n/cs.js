@@ -313,6 +313,13 @@ export default {
     "Fler former när verkstaden byggs ut.": "Další tvary, až dílna poroste.",
     "Du har {0} mynt": "Máš mincí: {0}",
     "Pip drejar snabbare!": "Pip točí rychleji!",
-    "Pip kan nu dreja: {0}": "Pip teď umí: {0}"
+    "Pip kan nu dreja: {0}": "Pip teď umí: {0}",
+    "Dela": "Sdílet",
+    "Dela bilden": "Sdílet obrázek",
+    "Perfekt kruka!": "Dokonalá nádoba!",
+    "Tack för att du delar!": "Díky za sdílení!",
+    "Bilden är sparad": "Obrázek uložen",
+    "Gjord i Kilnhollow": "Vyrobeno v Kilnhollow",
+    "Min kruka från Kilnhollow: Clay & Kiln": "Moje nádoba z Kilnhollow: Clay & Kiln"
   }
 };

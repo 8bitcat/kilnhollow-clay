@@ -313,6 +313,13 @@ export default {
     "Fler former när verkstaden byggs ut.": "Lisää muotoja, kun paja kasvaa.",
     "Du har {0} mynt": "Sinulla on {0} kolikkoa",
     "Pip drejar snabbare!": "Pip dreijaa nopeammin!",
-    "Pip kan nu dreja: {0}": "Pip osaa nyt: {0}"
+    "Pip kan nu dreja: {0}": "Pip osaa nyt: {0}",
+    "Dela": "Jaa",
+    "Dela bilden": "Jaa kuva",
+    "Perfekt kruka!": "Täydellinen ruukku!",
+    "Tack för att du delar!": "Kiitos jakamisesta!",
+    "Bilden är sparad": "Kuva tallennettu",
+    "Gjord i Kilnhollow": "Tehty Kilnhollow'ssa",
+    "Min kruka från Kilnhollow: Clay & Kiln": "Ruukkuni pelistä Kilnhollow: Clay & Kiln"
   }
 };

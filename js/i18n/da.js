@@ -313,6 +313,13 @@ export default {
     "Fler former när verkstaden byggs ut.": "Flere former, når værkstedet bygges ud.",
     "Du har {0} mynt": "Du har {0} mønter",
     "Pip drejar snabbare!": "Pip drejer hurtigere!",
-    "Pip kan nu dreja: {0}": "Pip kan nu dreje: {0}"
+    "Pip kan nu dreja: {0}": "Pip kan nu dreje: {0}",
+    "Dela": "Del",
+    "Dela bilden": "Del billedet",
+    "Perfekt kruka!": "Perfekt krukke!",
+    "Tack för att du delar!": "Tak, fordi du deler!",
+    "Bilden är sparad": "Billedet er gemt",
+    "Gjord i Kilnhollow": "Lavet i Kilnhollow",
+    "Min kruka från Kilnhollow: Clay & Kiln": "Min krukke fra Kilnhollow: Clay & Kiln"
   }
 };

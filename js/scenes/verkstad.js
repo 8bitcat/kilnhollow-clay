@@ -20,7 +20,7 @@ export const orderText = (o) => o.accent ? t('{0} {1} med {2} rand', t(GLAZE[o.g
 
 export function makeVerkstad(G, opts = {}) {
   const s = G.ensureSave();
-  let tm = 0, fire = null, picker = false, msg = '', msgT = 0;
+  let tm = 0, fire = null, picker = false, msg = '', msgT = 0, perfect = null;
   // a1 (rapporten 18 dec): krukor som åker in i ugnen efter elden och krukor som kommer ut (lucka → blank → hyllan)
   let inAnim = [], outAnim = [];
   const appear = {};   // a5: när varje ny lapp börjar falla
@@ -230,7 +230,9 @@ export function makeVerkstad(G, opts = {}) {
       tm += dt; if (msgT > 0) msgT -= dt;
       const before = s.kiln.map((k) => k?.pot || null);
       const r = tick(s);
-      before.forEach((p, i) => { if (p && !s.kiln[i] && s.shelf.includes(p)) outAnim.push({ pot: p, slot: i, t: 0 }); });
+      before.forEach((p, i) => { if (p && !s.kiln[i] && s.shelf.includes(p)) { outAnim.push({ pot: p, slot: i, t: 0 }); if ((p.q || 0) >= 0.9 && s.shareDay !== s.day && s.tut >= 99) perfect = p; } });
+      // s4: en perfekt kruka (minst 90 %) får sin egen ruta med «Dela bilden», högst en gång per speldag
+      if (perfect && !G.menus.open && !G.butik.open && !fire && !picker && outAnim.every((a) => a.t > 1.2)) { s.shareDay = s.day; G.persist(); G.st8('perfekt_kruka'); G.menus.show('perfekt', { pot: perfect }); perfect = null; }
       if (built) {
         built.t += dt;
         if (built.t > 0.35) for (const b of built.bits) { b.vy += 120 * dt; b.x += b.vx * dt; b.y += b.vy * dt; }

@@ -13,6 +13,8 @@ import { restore, buy, priceText, canBuy } from './shop.js';
 import { PRODUCTS, owns } from './kop.js';
 import { APP_STORE_ID, VERSION, WEB, STATS_APP } from './config.js';
 import { CLAY_PACK, CLAY_PRICE, FORM } from './data.js';
+import { sharePot } from './dela.js';
+import { potSprite } from './pottery.js';
 import { collectGallery, pipEvery, pipKnows, pipSpeedCost, pipLearnable, pipFaster, pipLearn } from './state.js';
 import { guideRestart } from './guide.js';
 import { hasEvent, eventInfo, kortDatum, ev, giftOpen, claimGift, EV_GOAL, EV_DAYS, EV_GIFT, EV_TASK, finalName } from './handelse.js';
@@ -126,6 +128,7 @@ export function makeMenus(G) {
       else if (kind === 'lera') drawLera(ctx);
       else if (kind === 'valkommen') drawValkommen(ctx);
       else if (kind === 'pip') drawPip(ctx);
+      else if (kind === 'perfekt') drawPerfekt(ctx);
       if (flash && flashT > 0) { const w = tw(flash) + 14; band(ctx, 192 - (w >> 1), 200, w, 11); txt(ctx, flash, 192, 203, PAPER, { align: 'center', shadow: '#56321e' }); }
     },
     async click(r) {
@@ -183,6 +186,13 @@ export function makeMenus(G) {
           if (f && s.clay >= f.clay) { const go = data?.after; kind = null; go?.(); }
         } else if (id === 'm:lera:torg') { kind = null; play('click'); G.goto('torg'); }
         else if (id === 'm:later') M.hide();
+      } else if (kind === 'perfekt') {
+        // s4: dela den perfekta krukan som bild
+        if (id === 'm:dela:kruka' && !busy) {
+          busy = true; play('click'); G.st8?.('dela_kruka');
+          const res = await sharePot(data.pot); busy = false;
+          if (res === 'delad') { say(t('Tack för att du delar!')); G.st8?.('dela_kruka_klar'); } else if (res === 'sparad') say(t('Bilden är sparad')); else if (res === 'kopierad') say(t('Länken är kopierad'));
+        } else if (id === 'm:ok') M.hide();
       } else if (kind === 'pip') {
         // s7: lär upp Pip
         const s = G.ensureSave();
@@ -373,6 +383,18 @@ export function makeMenus(G) {
     lines.slice(0, 4).forEach((l, i) => txt(ctx, l, x + w / 2, y + 80 + i * 9, INK, { align: 'center' }));
     for (const c of confetti) { ctx.fillStyle = c.c; ctx.fillRect(Math.round(c.x), Math.round(c.y), 2, 2); }
     btn(ctx, 'm:ok', x + w / 2 - 40, y + h - 24, 80, 18, t('Härligt!'), { style: 'main', font: BIG });
+  }
+  // s4 (rapporten 18 dec): en perfekt kruka kom ut ur ugnen – visa den stort och erbjud att dela bilden
+  function drawPerfekt(ctx) {
+    dim(ctx, 0.65);
+    const x = 102, y = 34, w = 180, h = 150, p = data.pot;
+    note(ctx, x, y, w, h, { tint: 0xfff0d0 });
+    txt(ctx, t('Perfekt kruka!'), x + w / 2, y + 10, CLAY, { font: BIG, align: 'center' });
+    stars(ctx, x + w / 2 - 15, y + 22, 3);
+    drawStanding(ctx, potSprite(p, true), x + w / 2, y + 88);
+    txt(ctx, Math.round((p.q || 0) * 100) + ' %', x + w / 2, y + 94, INK_SOFT, { align: 'center' });
+    btn(ctx, 'm:ok', x + 10, y + h - 26, 70, 20, t('Härligt!'), { style: 'paper', font: SMALL });
+    btn(ctx, 'm:dela:kruka', x + 86, y + h - 26, w - 96, 20, busy ? '...' : t('Dela bilden'), { style: 'main', font: SMALL, disabled: busy });
   }
   // s7 (rapporten 18 dec): lärlingen Pip – snabbare och fler former mot mynt
   function drawPip(ctx) {

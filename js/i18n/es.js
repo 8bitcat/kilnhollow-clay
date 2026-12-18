@@ -313,6 +313,13 @@ export default {
     "Fler former när verkstaden byggs ut.": "Más formas al ampliar el taller.",
     "Du har {0} mynt": "Tienes {0} monedas",
     "Pip drejar snabbare!": "¡Pip tornea más rápido!",
-    "Pip kan nu dreja: {0}": "Pip ya sabe tornear: {0}"
+    "Pip kan nu dreja: {0}": "Pip ya sabe tornear: {0}",
+    "Dela": "Compartir",
+    "Dela bilden": "Compartir imagen",
+    "Perfekt kruka!": "¡Pieza perfecta!",
+    "Tack för att du delar!": "¡Gracias por compartir!",
+    "Bilden är sparad": "Imagen guardada",
+    "Gjord i Kilnhollow": "Hecho en Kilnhollow",
+    "Min kruka från Kilnhollow: Clay & Kiln": "Mi pieza de Kilnhollow: Clay & Kiln"
   }
 };

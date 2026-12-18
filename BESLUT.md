@@ -115,3 +115,9 @@
   fartsteg (400/900/1800/3200 mynt: 150 → 120 → 98 → 75 → 60 s per kruka, kvaliteten 62 % → 78 %) och fyra former att
   lära (Blomkruka 300, Vas 600, Tekanna 1000, Lykta 1500, när formen är öppen). Varannan kruka väljer Pip en beställning
   på tavlan som Pip klarar. Ger något att spara till efter steg 5. Händelserna `pip_oppnad`, `pip_fart_N`, `pip_form_X`.
+- 2026-12-18 s4 Dela din kruka som bild (js/dela.js): krukan på en hylla framför verkstadens fönster med «Gjord i
+  Kilnhollow», stjärnorna och namnet, ritad i 120×120 spelpixlar och förstorad 8 gånger (960×960, samma pixelstorlek).
+  Delas med telefonens delningsruta (Web Share med fil), annars länken som förut; på webben sparas bilden. Knappen finns
+  på varje kruka i galleriet och i en ny ruta «Perfekt kruka!» när en kruka på minst 90 % kommer ur ugnen (högst en gång
+  per speldag). Händelserna `perfekt_kruka`, `dela_kruka`, `dela_kruka_klar`. Delning med fil i WKWebView bekräftas i
+  TestFlight; fungerar den inte där delas länken.

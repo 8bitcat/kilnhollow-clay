@@ -313,6 +313,13 @@ export default {
     "Fler former när verkstaden byggs ut.": "Meer vormen als de werkplaats groeit.",
     "Du har {0} mynt": "Je hebt {0} munten",
     "Pip drejar snabbare!": "Pip draait sneller!",
-    "Pip kan nu dreja: {0}": "Pip kan nu draaien: {0}"
+    "Pip kan nu dreja: {0}": "Pip kan nu draaien: {0}",
+    "Dela": "Delen",
+    "Dela bilden": "Foto delen",
+    "Perfekt kruka!": "Perfecte pot!",
+    "Tack för att du delar!": "Bedankt voor het delen!",
+    "Bilden är sparad": "Foto opgeslagen",
+    "Gjord i Kilnhollow": "Gemaakt in Kilnhollow",
+    "Min kruka från Kilnhollow: Clay & Kiln": "Mijn pot uit Kilnhollow: Clay & Kiln"
   }
 };

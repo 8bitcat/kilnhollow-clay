@@ -300,6 +300,13 @@ export default {
     "Fler former när verkstaden byggs ut.": "Bentuk baru saat bengkel berkembang.",
     "Du har {0} mynt": "Kamu punya {0} koin",
     "Pip drejar snabbare!": "Pip makin cepat!",
-    "Pip kan nu dreja: {0}": "Pip kini bisa: {0}"
+    "Pip kan nu dreja: {0}": "Pip kini bisa: {0}",
+    "Dela": "Bagikan",
+    "Dela bilden": "Bagikan gambar",
+    "Perfekt kruka!": "Pot sempurna!",
+    "Tack för att du delar!": "Terima kasih sudah berbagi!",
+    "Bilden är sparad": "Gambar disimpan",
+    "Gjord i Kilnhollow": "Buatan Kilnhollow",
+    "Min kruka från Kilnhollow: Clay & Kiln": "Potku dari Kilnhollow: Clay & Kiln"
   }
 };

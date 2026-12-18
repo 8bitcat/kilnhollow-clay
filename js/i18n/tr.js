@@ -300,6 +300,13 @@ export default {
     "Fler former när verkstaden byggs ut.": "Atölye büyüdükçe yeni şekiller.",
     "Du har {0} mynt": "{0} paran var",
     "Pip drejar snabbare!": "Pip daha hızlı!",
-    "Pip kan nu dreja: {0}": "Pip artık yapabilir: {0}"
+    "Pip kan nu dreja: {0}": "Pip artık yapabilir: {0}",
+    "Dela": "Paylaş",
+    "Dela bilden": "Resmi paylaş",
+    "Perfekt kruka!": "Kusursuz çömlek!",
+    "Tack för att du delar!": "Paylaştığın için teşekkürler!",
+    "Bilden är sparad": "Resim kaydedildi",
+    "Gjord i Kilnhollow": "Kilnhollow yapımı",
+    "Min kruka från Kilnhollow: Clay & Kiln": "Kilnhollow: Clay & Kiln'den çömleğim"
   }
 };
