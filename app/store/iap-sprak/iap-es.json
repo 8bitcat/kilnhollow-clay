@@ -1,5 +1,18 @@
 {
-  "keys": ["Llavero del maestro", "Formas, esmaltes, etapas y monedas dobles"],
-  "starter": ["Inicio del alfarero", "50 de arcilla, celadón y hueco en el horno"],
-  "raku": ["Horno raku", "Horno el doble de rápido y esmalte raku"]
+  "keys": [
+    "Llavero del maestro",
+    "Formas, esmaltes, etapas y monedas dobles"
+  ],
+  "starter": [
+    "Inicio del alfarero",
+    "50 de arcilla, celadón y hueco en el horno"
+  ],
+  "raku": [
+    "Horno raku",
+    "Horno el doble de rápido y esmalte raku"
+  ],
+  "lerpase": [
+    "Saco de arcilla",
+    "60 de arcilla al instante"
+  ]
 }

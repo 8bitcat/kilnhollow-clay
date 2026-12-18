@@ -329,6 +329,10 @@ export default {
     "Blom": "Blom",
     "Ester": "Ester",
     "Frans": "Frans",
-    "Greta": "Greta"
+    "Greta": "Greta",
+    "Lerpåse": "Karung tanah liat",
+    "60 lera direkt": "60 tanah liat langsung",
+    "{0}: 60 lera för {1}": "{0}: 60 tanah liat {1}",
+    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Tanpa langganan. Pembelian sekali ikut akun Apple-mu."
   }
 };

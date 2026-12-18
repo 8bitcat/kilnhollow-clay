@@ -342,6 +342,10 @@ export default {
     "Blom": "Blom",
     "Ester": "Ester",
     "Frans": "Frans",
-    "Greta": "Greta"
+    "Greta": "Greta",
+    "Lerpåse": "Pytel hlíny",
+    "60 lera direkt": "60 hlíny hned",
+    "{0}: 60 lera för {1}": "{0}: 60 hlíny za {1}",
+    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Žádné předplatné. Jednorázové nákupy patří k účtu Apple."
   }
 };

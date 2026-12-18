@@ -1,5 +1,18 @@
 {
-  "keys": ["Ustanın Anahtarlığı", "Tüm biçimler, sırlar, aşamalar ve 2x altın"],
-  "starter": ["Çömlekçi Başlangıcı", "50 kil, seladon sırrı, ekstra fırın yeri"],
-  "raku": ["Raku Fırını", "Fırın iki kat hızlı pişirir, raku sırrı"]
+  "keys": [
+    "Ustanın Anahtarlığı",
+    "Tüm biçimler, sırlar, aşamalar ve 2x altın"
+  ],
+  "starter": [
+    "Çömlekçi Başlangıcı",
+    "50 kil, seladon sırrı, ekstra fırın yeri"
+  ],
+  "raku": [
+    "Raku Fırını",
+    "Fırın iki kat hızlı pişirir, raku sırrı"
+  ],
+  "lerpase": [
+    "Kil torbası",
+    "Hemen 60 kil"
+  ]
 }

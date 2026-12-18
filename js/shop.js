@@ -12,6 +12,9 @@ const prices = {};
 const st8 = (h) => { try { window.stats8?.h(h); } catch { /* ingen statistik */ } };
 let kopPagar = false;                                    // ett köp via buy() pågår (statistiken räknar det där)
 export const priceText = (k) => prices[k] || PRODUCTS[k].usd;
+// p6: finns köpet i App Store (StoreKit har svarat med ett pris)? Lerpåsen visas bara då, så att 1.0-appen inte erbjuder
+// något som ännu inte är godkänt. ?testkop visar den ändå.
+export const hasPrice = (k) => !!prices[k] || TEST;
 
 function book(tx) {
   const id = String(tx?.productIdentifier || '');

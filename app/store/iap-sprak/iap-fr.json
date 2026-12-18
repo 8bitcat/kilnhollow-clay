@@ -1,5 +1,18 @@
 {
-  "keys": ["Trousseau du maître", "Formes, émaux, étapes et pièces doublées"],
-  "starter": ["Départ du potier", "50 argile, céladon, +1 place au four"],
-  "raku": ["Four raku", "Cuisson deux fois plus rapide, émail raku"]
+  "keys": [
+    "Trousseau du maître",
+    "Formes, émaux, étapes et pièces doublées"
+  ],
+  "starter": [
+    "Départ du potier",
+    "50 argile, céladon, +1 place au four"
+  ],
+  "raku": [
+    "Four raku",
+    "Cuisson deux fois plus rapide, émail raku"
+  ],
+  "lerpase": [
+    "Sac d'argile",
+    "60 argile tout de suite"
+  ]
 }

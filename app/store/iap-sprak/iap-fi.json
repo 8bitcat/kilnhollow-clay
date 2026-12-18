@@ -1,5 +1,18 @@
 {
-  "keys": ["Mestarin avainnippu", "Kaikki muodot, lasitteet, vaiheet, 2x kolikot"],
-  "starter": ["Savenvalajan aloitus", "50 savea, seladon-lasite, lisäpaikka uuniin"],
-  "raku": ["Raku-uuni", "Uuni polttaa tuplasti nopeammin, raku-lasite"]
+  "keys": [
+    "Mestarin avainnippu",
+    "Kaikki muodot, lasitteet, vaiheet, 2x kolikot"
+  ],
+  "starter": [
+    "Savenvalajan aloitus",
+    "50 savea, seladon-lasite, lisäpaikka uuniin"
+  ],
+  "raku": [
+    "Raku-uuni",
+    "Uuni polttaa tuplasti nopeammin, raku-lasite"
+  ],
+  "lerpase": [
+    "Savisäkki",
+    "60 savea heti"
+  ]
 }

@@ -1,5 +1,18 @@
 {
-  "keys": ["Mistrův svazek klíčů", "Všechny tvary, glazury, fáze a 2x mince"],
-  "starter": ["Hrnčířův start", "50 hlíny, glazura seladon, místo v peci navíc"],
-  "raku": ["Pec raku", "Pec pálí dvakrát rychleji, glazura raku"]
+  "keys": [
+    "Mistrův svazek klíčů",
+    "Všechny tvary, glazury, fáze a 2x mince"
+  ],
+  "starter": [
+    "Hrnčířův start",
+    "50 hlíny, glazura seladon, místo v peci navíc"
+  ],
+  "raku": [
+    "Pec raku",
+    "Pec pálí dvakrát rychleji, glazura raku"
+  ],
+  "lerpase": [
+    "Pytel hlíny",
+    "60 hlíny hned"
+  ]
 }

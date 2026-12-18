@@ -1,5 +1,18 @@
 {
-  "keys": ["Pęk kluczy mistrza", "Wszystkie kształty, szkliwa, etapy, 2x monety"],
-  "starter": ["Start garncarza", "50 gliny, szkliwo seledyn, miejsce w piecu"],
-  "raku": ["Piec raku", "Piec wypala 2x szybciej, szkliwo raku"]
+  "keys": [
+    "Pęk kluczy mistrza",
+    "Wszystkie kształty, szkliwa, etapy, 2x monety"
+  ],
+  "starter": [
+    "Start garncarza",
+    "50 gliny, szkliwo seledyn, miejsce w piecu"
+  ],
+  "raku": [
+    "Piec raku",
+    "Piec wypala 2x szybciej, szkliwo raku"
+  ],
+  "lerpase": [
+    "Worek gliny",
+    "60 gliny od razu"
+  ]
 }

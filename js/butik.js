@@ -1,11 +1,11 @@
 // BUTIKEN: köpen i appen på en träbricka med papperslappar. «Mästarens nyckelknippa» (allt) överst och störst,
 // sedan Krukmakarens start och Rakuugnen. Öppnas från startskärmen, remsan överst och låsen i spelet.
 // Priserna kommer från StoreKit (shop.js), reservpriset i USD. Allt i spelet går också att nå utan köp.
-import { ui, btn, txt, wrap, fit, note, dim, plank, band, ICONS, GOLD, INK, INK_SOFT, PAPER, CLAY, WOOD_TXT, BIG, SMALL } from './ui.js';
+import { ui, btn, txt, tw, wrap, fit, note, dim, plank, band, ICONS, GOLD, INK, INK_SOFT, PAPER, CLAY, WOOD_TXT, BIG, SMALL } from './ui.js';
 import { formIcon, miniPot } from './pottery.js';
 import { kilnBg } from './art.js';
 import { PRODUCTS, ORDER, owns } from './kop.js';
-import { buy, restore, priceText, canBuy } from './shop.js';
+import { buy, restore, priceText, canBuy, hasPrice } from './shop.js';
 import { play } from './sound.js';
 import { t } from './i18n.js';
 
@@ -52,17 +52,27 @@ export function makeButik(G) {
       txt(ctx, t(pk.name), x + 58, ay + 8, CLAY, { font: BIG });
       wrap(t(pk.desc), 190).slice(0, 4).forEach((l, j) => txt(ctx, l, x + 58, ay + 20 + j * 8, INK));
       buyBtn(ctx, 'keys', x + w - 94, ay + 20, 80, 20);
+      const pase = hasPrice('lerpase');
       ORDER.filter((k) => k !== 'keys').forEach((k, i) => {
-        const p = PRODUCTS[k], cx = x + 10 + i * 172, cy = y + 92, cw = 166, ch = 82, hl = mark === k;
+        const p = PRODUCTS[k], cx = x + 10 + i * 172, cy = y + 92, cw = 166, ch = pase ? 66 : 82, hl = mark === k;
         note(ctx, cx, cy, cw, ch, { tint: hl ? 0xfff0a0 : 0xf2e0b8 });
         if (hl && ((tm * 3) | 0) % 2) { ctx.fillStyle = '#f6d050'; ctx.fillRect(cx - 2, cy - 2, cw + 4, 1); ctx.fillRect(cx - 2, cy + ch + 1, cw + 4, 1); ctx.fillRect(cx - 2, cy - 2, 1, ch + 4); ctx.fillRect(cx + cw + 1, cy - 2, 1, ch + 4); }
         drawIcon(ctx, k, cx + 24, cy + 28);
         txt(ctx, fit(t(p.name), cw - 54), cx + 50, cy + 8, CLAY, { font: BIG });
-        wrap(t(p.desc), cw - 56).slice(0, 4).forEach((l, j) => txt(ctx, l, cx + 50, cy + 20 + j * 8, INK));
+        wrap(t(p.desc), cw - 56).slice(0, pase ? 3 : 4).forEach((l, j) => txt(ctx, l, cx + 50, cy + 20 + j * 8, INK));
         buyBtn(ctx, k, cx + cw - 76, cy + ch - 22, 70, 16);
       });
+      // p6: lerpåsen som en smal rad under korten (bara när App Store har köpet)
+      if (pase) {
+        const p = PRODUCTS.lerpase, ry = y + 162, hl = mark === 'lerpase';
+        note(ctx, x + 10, ry, w - 20, 17, { tint: hl ? 0xfff0a0 : 0xf2e0b8, pin: false });
+        ctx.drawImage(ICONS.clay, x + 16, ry + 5);
+        txt(ctx, t(p.name), x + 30, ry + 5, CLAY, { font: BIG });
+        txt(ctx, fit(t(p.desc), 150), x + 34 + tw(t(p.name), BIG), ry + 6, INK);
+        buyBtn(ctx, 'lerpase', x + w - 86, ry + 1, 70, 15);
+      }
       btn(ctx, 'shop:restore', x + 10, y + h - 18, 84, 13, t('Återställ köp'), { style: 'paper', font: SMALL, disabled: busy });
-      wrap(t('Engångsköp - inga prenumerationer. Köpen följer ditt Apple-konto.'), w - 110).slice(0, 2).forEach((l, j, a) => txt(ctx, l, x + 100, y + h - (a.length > 1 ? 18 : 14) + j * 7, INK_SOFT));
+      wrap(pase ? t('Inga prenumerationer. Engångsköpen följer ditt Apple-konto.') : t('Engångsköp - inga prenumerationer. Köpen följer ditt Apple-konto.'), w - 110).slice(0, 2).forEach((l, j, a) => txt(ctx, l, x + 100, y + h - (a.length > 1 ? 18 : 14) + j * 7, INK_SOFT));
       if (flash && flashT > 0) { band(ctx, x + 100, y + h - 33, 170, 13); txt(ctx, fit(flash, 160), x + 185, y + h - 29, PAPER, { align: 'center', shadow: '#56321e' }); }
     },
     async click(r) {

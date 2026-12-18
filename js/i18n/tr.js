@@ -329,6 +329,10 @@ export default {
     "Blom": "Blom",
     "Ester": "Ester",
     "Frans": "Frans",
-    "Greta": "Greta"
+    "Greta": "Greta",
+    "Lerpåse": "Kil torbası",
+    "60 lera direkt": "Hemen 60 kil",
+    "{0}: 60 lera för {1}": "{0}: {1} karşılığı 60 kil",
+    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Abonelik yok. Tek seferlik alımlar Apple hesabına bağlı."
   }
 };

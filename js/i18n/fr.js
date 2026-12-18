@@ -342,6 +342,10 @@ export default {
     "Blom": "Blom",
     "Ester": "Ester",
     "Frans": "Frans",
-    "Greta": "Greta"
+    "Greta": "Greta",
+    "Lerpåse": "Sac d'argile",
+    "60 lera direkt": "60 argile tout de suite",
+    "{0}: 60 lera för {1}": "{0} : 60 argile pour {1}",
+    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Aucun abonnement. Les achats uniques suivent ton compte Apple."
   }
 };

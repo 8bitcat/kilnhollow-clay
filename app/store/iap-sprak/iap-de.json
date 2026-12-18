@@ -1,5 +1,18 @@
 {
-  "keys": ["Meisterschlüsselbund", "Alle Formen, Glasuren, Stufen, Münzen x2"],
-  "starter": ["Töpferstart", "50 Ton, Seladon und ein Extraplatz im Ofen"],
-  "raku": ["Raku-Ofen", "Ofen brennt doppelt so schnell, Raku-Glasur"]
+  "keys": [
+    "Meisterschlüsselbund",
+    "Alle Formen, Glasuren, Stufen, Münzen x2"
+  ],
+  "starter": [
+    "Töpferstart",
+    "50 Ton, Seladon und ein Extraplatz im Ofen"
+  ],
+  "raku": [
+    "Raku-Ofen",
+    "Ofen brennt doppelt so schnell, Raku-Glasur"
+  ],
+  "lerpase": [
+    "Tonsack",
+    "60 Ton sofort"
+  ]
 }

@@ -1,5 +1,18 @@
 {
-  "keys": ["Chaves do mestre", "Formas, esmaltes, etapas e moedas em dobro"],
-  "starter": ["Início do oleiro", "50 de argila, celadon, vaga extra no forno"],
-  "raku": ["Forno raku", "Queima duas vezes mais rápido, esmalte raku"]
+  "keys": [
+    "Chaves do mestre",
+    "Formas, esmaltes, etapas e moedas em dobro"
+  ],
+  "starter": [
+    "Início do oleiro",
+    "50 de argila, celadon, vaga extra no forno"
+  ],
+  "raku": [
+    "Forno raku",
+    "Queima duas vezes mais rápido, esmalte raku"
+  ],
+  "lerpase": [
+    "Saco de argila",
+    "60 de argila na hora"
+  ]
 }

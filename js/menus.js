@@ -9,7 +9,7 @@ import { play, isMuted, setMuted, isMusicOff, setMusicOff } from './sound.js';
 import { t, LANG, LANGS, setLang, langName } from './i18n.js';
 import { CARDS, preview, giftReady, claim, gv, streakNow } from './gavor.js';
 import { notisOn, setNotis, askOnce, declineAsk } from './notify.js';
-import { restore, buy, priceText, canBuy } from './shop.js';
+import { restore, buy, priceText, canBuy, hasPrice } from './shop.js';
 import { PRODUCTS, owns } from './kop.js';
 import { APP_STORE_ID, VERSION, WEB, STATS_APP } from './config.js';
 import { CLAY_PACK, CLAY_PRICE, FORM } from './data.js';
@@ -184,6 +184,12 @@ export function makeMenus(G) {
         if (id === 'm:lera:kop') {
           G.buyClay();
           if (f && s.clay >= f.clay) { const go = data?.after; kind = null; go?.(); }
+        } else if (id === 'm:lera:pase' && !busy) {
+          busy = true; play('click'); G.st8?.('lera_pase_tryck');
+          const res = await buy('lerpase'); busy = false;
+          if (res === 'ok') { play('kop'); G.onPurchase?.('lerpase'); if (f && s.clay >= f.clay) { const go = data?.after; kind = null; go?.(); } }
+          else if (res === 'pending') say(t('Köpet väntar på godkännande'));
+          else if (res !== 'cancel') say(t('Något gick fel. Försök igen.'));
         } else if (id === 'm:lera:torg') { kind = null; play('click'); G.goto('torg'); }
         else if (id === 'm:later') M.hide();
       } else if (kind === 'perfekt') {
@@ -450,9 +456,11 @@ export function makeMenus(G) {
   }
   // m7 (rapporten 18 dec): för lite lera → köp direkt, i stället för att peka på det lilla + uppe i remsan
   function drawLera(ctx) {
-    const s = G.ensureSave(), f = FORM[data?.form], rad = f ? f.clay : 0, pank = s.coins < CLAY_PRICE;
-    const [x, y] = panel(ctx, 240, 112, t('För lite lera'));
+    const s = G.ensureSave(), f = FORM[data?.form], rad = f ? f.clay : 0, pank = s.coins < CLAY_PRICE, pase = hasPrice('lerpase') && canBuy();
+    const [x, y] = panel(ctx, 240, pase ? 134 : 112, t('För lite lera'));
     drawStanding(ctx, clemmieSprite(tm), x + 26, y + 96);
+    // p6: lerpåsen (60 lera) som köp, när App Store har den
+    if (pase) btn(ctx, 'm:lera:pase', x + 48, y + 104, 182, 20, busy ? '...' : t('{0}: 60 lera för {1}', t(PRODUCTS.lerpase.name), priceText('lerpase')), { style: 'gold', font: SMALL, icon: ICONS.clay, disabled: busy });
     note(ctx, x + 48, y + 24, 182, pank ? 46 : 28, { tint: 0xfff0c8 });
     if (f) txt(ctx, fit(t('{0} behöver {1} lera.', t(f.name), rad), 170), x + 54, y + 30, INK);
     txt(ctx, t('Du har {0} lera och {1} mynt.', s.clay, s.coins), x + 54, y + 40, INK_SOFT);

@@ -342,6 +342,10 @@ export default {
     "Blom": "Blom",
     "Ester": "Ester",
     "Frans": "Frans",
-    "Greta": "Greta"
+    "Greta": "Greta",
+    "Lerpåse": "Leirsekk",
+    "60 lera direkt": "60 leire med en gang",
+    "{0}: 60 lera för {1}": "{0}: 60 leire for {1}",
+    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Ingen abonnementer. Engangskjøp følger Apple-kontoen din."
   }
 };

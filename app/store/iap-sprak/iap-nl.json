@@ -1,5 +1,18 @@
 {
-  "keys": ["Sleutelbos van de meester", "Alle vormen, glazuren, fases, dubbele munten"],
-  "starter": ["Pottenbakkersstart", "50 klei, seladon-glazuur, extra ovenplek"],
-  "raku": ["Raku-oven", "De oven stookt twee keer zo snel, raku"]
+  "keys": [
+    "Sleutelbos van de meester",
+    "Alle vormen, glazuren, fases, dubbele munten"
+  ],
+  "starter": [
+    "Pottenbakkersstart",
+    "50 klei, seladon-glazuur, extra ovenplek"
+  ],
+  "raku": [
+    "Raku-oven",
+    "De oven stookt twee keer zo snel, raku"
+  ],
+  "lerpase": [
+    "Zak klei",
+    "Direct 60 klei"
+  ]
 }

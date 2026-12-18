@@ -342,6 +342,10 @@ export default {
     "Blom": "Blom",
     "Ester": "Ester",
     "Frans": "Frans",
-    "Greta": "Greta"
+    "Greta": "Greta",
+    "Lerpåse": "Savisäkki",
+    "60 lera direkt": "60 savea heti",
+    "{0}: 60 lera för {1}": "{0}: 60 savea, {1}",
+    "Inga prenumerationer. Engångsköpen följer ditt Apple-konto.": "Ei tilauksia. Kertaostot seuraavat Apple-tiliäsi."
   }
 };

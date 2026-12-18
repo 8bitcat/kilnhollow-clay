@@ -9,6 +9,8 @@ export const PRODUCTS = {
   keys: { once: true, usd: '$9.99', clay: 50, gives: ['starter', 'raku'], name: 'Mästarens nyckelknippa', desc: 'Alla former, glasyrer och verkstadens fem steg, snabb ugn, extra ugnsplats och dubbla mynt för alltid' },
   starter: { once: true, usd: '$2.99', clay: 50, name: 'Krukmakarens start', desc: '50 lera, glasyren seladon och en extra plats i ugnen' },
   raku: { once: true, usd: '$4.99', name: 'Rakuugnen', desc: 'Ugnen bränner dubbelt så fort för alltid, och raku-glasyren ingår' },
+  // p6 (rapporten 18 dec): förbrukningsköp, går att köpa flera gånger. Visas först när App Store har svarat med ett pris.
+  lerpase: { usd: '$0.99', clay: 60, name: 'Lerpåse', desc: '60 lera direkt' },
 };
 export const ORDER = ['keys', 'starter', 'raku'];
 

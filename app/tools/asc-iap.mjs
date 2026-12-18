@@ -17,7 +17,7 @@ const HAR = path.dirname(fileURLToPath(import.meta.url)), STORE = path.join(HAR,
 const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = '6846880461';   // Kilnhollow
 const KEYFILE = 'C:/Users/palss/Downloads/AuthKey_94H7H2CY53.p8';
 const BILD = path.join(STORE, 'iap', 'granskning.jpg');   // butiken i spelet, iPhone 2208×1242 (tools/iap-bild.mjs)
-const REVIEW = 'Open the shop with SHOP on the start screen, or the bag button at the top right during the game. All three are one-time (non-consumable) purchases and can be restored with RESTORE PURCHASES at the bottom of the shop. Master\'s Key Ring: unlocks every shape, every glaze and all five workshop stages at once, a fast kiln, an extra kiln slot, double coins forever, plus 50 clay (includes Potter\'s Start and Raku Kiln). Potter\'s Start: 50 clay, the celadon glaze and an extra kiln slot. Raku Kiln: the kiln fires twice as fast forever, and the raku glaze. Everything can also be unlocked by playing. No account needed.';
+const REVIEW = 'Open the shop with SHOP on the start screen, or the bag button at the top right during the game. Master\'s Key Ring, Potter\'s Start and Raku Kiln are one-time (non-consumable) purchases and can be restored with RESTORE PURCHASES at the bottom of the shop. Clay Bag is a consumable that adds 60 clay each time; it is also offered when you run out of clay before throwing a pot. Master\'s Key Ring: unlocks every shape, every glaze and all five workshop stages at once, a fast kiln, an extra kiln slot, double coins forever, plus 50 clay (includes Potter\'s Start and Raku Kiln). Potter\'s Start: 50 clay, the celadon glaze and an extra kiln slot. Raku Kiln: the kiln fires twice as fast forever, and the raku glaze. Everything can also be unlocked by playing. No account needed.';
 const key = fs.readFileSync(KEYFILE, 'utf8');
 const b64 = (o) => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
 function jwt() {
@@ -49,6 +49,9 @@ const PRODUKTER = [
     'en-US': ["Potter's Start", '50 clay, celadon glaze, an extra kiln slot'], sv: ['Krukmakarens start', '50 lera, seladonglasyr, extra ugnsplats'] } },
   { sku: PFX + 'raku', typ: 'NON_CONSUMABLE', usd: 4.99, loc: {
     'en-US': ['Raku Kiln', 'The kiln fires twice as fast, raku glaze'], sv: ['Rakuugnen', 'Ugnen bränner dubbelt så fort, rakuglasyr'] } },
+  // p6 (1.1, rapporten 18 dec): förbrukningsköp, 60 lera
+  { sku: PFX + 'lerpase', typ: 'CONSUMABLE', usd: 0.99, loc: {
+    'en-US': ['Clay Bag', '60 clay right away'], sv: ['Lerpåse', '60 lera direkt'] } },
 ];
 // köpen på spelets övriga 13 språk (1.1): app/store/iap-sprak/iap-<spel-id>.json = { <sista delen av sku>: [namn, beskrivning] }
 const IAP_BUTIK = { de: 'de-DE', fr: 'fr-FR', es: 'es-ES', it: 'it', pt: 'pt-BR', nl: 'nl-NL', nb: 'no', da: 'da', fi: 'fi', pl: 'pl', tr: 'tr', id: 'id', cs: 'cs' };

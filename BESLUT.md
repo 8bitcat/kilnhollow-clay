@@ -129,3 +129,8 @@
   visas i glasyrfliken först när de är ens egna. Schemat räknas i spelet (fungerar utan nät); servern
   (kilnclay.8bitcat.io/handelse, nu med `typ`, driftsatt 18 dec) svarar med samma schema och kan flytta datum.
   Game Center-prestationen «vintermarknaden» gäller bara vintern. Händelser: `var_gava`, `helg_uppdrag` osv.
+- 2026-12-18 p6 Lerpåse som köp: förbrukningsköpet io.eightbitcat.kilnclay.lerpase, 60 lera för $0.99 (nytt köp, inget
+  befintligt pris ändras, ingen ny kostnad). Skapat i ASC med asc-iap.mjs (READY_TO_SUBMIT, 15 språk, 174 länder utan
+  Kina, egen granskningsbild app/store/iap/granskning-lerpase.jpg) och skickas med 1.1. I spelet: en smal rad i butiken
+  och en knapp i «För lite lera», båda bara när StoreKit har svarat med ett pris (shop.js hasPrice), så att 1.0-appen
+  med självuppdatering aldrig erbjuder ett köp som inte är godkänt.
