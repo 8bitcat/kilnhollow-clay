@@ -274,6 +274,22 @@ export default {
     "Leverera en beställning för att få mynt.": "Livre une commande pour gagner des pièces.",
     "Till torget": "Au marché",
     "Köp {0} lera": "Acheter {0} d'argile",
-    "Bränn": "Cuire"
+    "Bränn": "Cuire",
+    "Krukan är bränd! Tryck på Torget.": "Le pot est cuit ! Touche Marché.",
+    "Krukan har torkat. Tryck på Bränn och stoppa elden i det gröna.": "Le pot a séché. Touche Cuire et arrête le feu dans le vert.",
+    "Ugnen bränner av sig själv, även när du är borta. Medan du väntar kan du dreja {0}s kruka.": "Le four cuit tout seul, même quand tu es absent. En attendant, tu peux tourner le pot de {0}.",
+    "Ugnen bränner av sig själv, även när du är borta.": "Le four cuit tout seul, même quand tu es absent.",
+    "Byborna sätter upp beställningar på tavlan. Tryck på {0}s lapp.": "Les villageois affichent leurs commandes au tableau. Touche le billet de {0}.",
+    "Dra fingret längs den prickade linjen. Krukan följer fingret.": "Glisse le doigt le long des pointillés. Le pot suit ton doigt.",
+    "Bra! Tryck på Klar när krukan liknar linjen.": "Bien ! Touche Fini quand le pot suit la ligne.",
+    "Hinken är vald. Tryck på krukan för att måla hela.": "Le seau est choisi. Touche le pot pour l'émailler en entier.",
+    "Tryck på Klar. Krukan ställs på tork i fönstret.": "Touche Fini. Le pot sèche à la fenêtre.",
+    "Tryck på {0} för att lämna krukan.": "Touche {0} pour remettre le pot.",
+    "Steg {0} av {1}": "Étape {0} sur {1}",
+    "Du har råd med {0}! Tryck på Bygg.": "Tu peux t'offrir : {0} ! Touche Bâtir.",
+    "En kruka passar en beställning. Gå till torget och lämna den.": "Un pot correspond à une commande. Va au marché pour le remettre.",
+    "Ugnen bränner. Dreja nästa beställning under tiden.": "Le four cuit. Tourne la commande suivante en attendant.",
+    "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Touche le billet suivant. Quand le tableau est vide, la journée est finie.",
+    "Krukor som ingen beställt kan du sälja i ståndet.": "Les pots que personne n'a commandés se vendent à l'étal."
   }
 };

@@ -16,7 +16,8 @@ import { CLAY_PACK, CLAY_PRICE } from './data.js';
 import { startaAppuppdatering } from './appupdate.js';
 import { happyMoment } from './rate.js';
 import { makeButik } from './butik.js';
-import { makeMenus, guideSeen } from './menus.js';
+import { makeMenus } from './menus.js';
+import { drawGuide, guideClick } from './guide.js';
 import { bindSave, claimPendingClay, PRODUCTS } from './kop.js';
 import { startShop } from './shop.js';
 import { startNotify } from './notify.js';
@@ -80,7 +81,6 @@ const G = {
     if (G.menus?.open) G.menus.hide();
     G.scene = (SCENES[name] || makeStart)(G, opts);
     window.__pp.scene = G.scene;
-    if (name === 'verkstad' && (opts.guide || !guideSeen())) G.menus.show('guide');
   },
   buyClay() {
     const s = G.ensureSave();
@@ -133,7 +133,7 @@ window.addEventListener('pointerup', (e) => {
   const [x, y] = toGame(e);
   if (downRegion) {
     const r = ui.hit(x, y);
-    if (r && r.id === downRegion.id) { const o = overlay(); if (o) o.click(r); else G.scene?.click?.(r); }
+    if (r && r.id === downRegion.id) { const o = overlay(); if (o) o.click(r); else if (!guideClick(G, r)) G.scene?.click?.(r); }
     downRegion = null; ui.release();
   }
   G.scene?.up?.();
@@ -189,6 +189,7 @@ function loop(now) {
     vctx.setTransform(1, 0, 0, 1, 0, 0);
     vctx.fillStyle = '#2a1a12'; vctx.fillRect(0, 0, W, H);
     G.scene?.draw?.(vctx);
+    if (!overlay()) drawGuide(vctx, G, dt);   // u1: guiden lyser på den riktiga knappen
     if (G.flash && G.flashT > 0) drawFlash(vctx, G.flash);
     G.butik.draw(vctx, performance.now() / 1000);
     G.menus.draw(vctx);

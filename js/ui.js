@@ -58,6 +58,7 @@ export const ui = {
     for (let i = regions.length - 1; i >= 0; i--) { const r = regions[i]; if (px >= r.x && px < r.x + r.w && py >= r.y && py < r.y + r.h) return r; }
     return null;
   },
+  find(id) { for (let i = regions.length - 1; i >= 0; i--) if (regions[i].id === id) return regions[i]; return null; },   // guiden
   press(id) { pressed = id; },
   release() { pressed = null; },
   get pressed() { return pressed; },

@@ -274,6 +274,22 @@ export default {
     "Leverera en beställning för att få mynt.": "Lever en bestilling for å få mynter.",
     "Till torget": "Til torget",
     "Köp {0} lera": "Kjøp {0} leire",
-    "Bränn": "Brenn"
+    "Bränn": "Brenn",
+    "Krukan är bränd! Tryck på Torget.": "Krukken er brent! Trykk på Torget.",
+    "Krukan har torkat. Tryck på Bränn och stoppa elden i det gröna.": "Krukken har tørket. Trykk på Brenn og stopp ilden i det grønne.",
+    "Ugnen bränner av sig själv, även när du är borta. Medan du väntar kan du dreja {0}s kruka.": "Ovnen brenner av seg selv, også når du er borte. Mens du venter, kan du dreie krukken til {0}.",
+    "Ugnen bränner av sig själv, även när du är borta.": "Ovnen brenner av seg selv, også når du er borte.",
+    "Byborna sätter upp beställningar på tavlan. Tryck på {0}s lapp.": "Bygdefolket henger bestillinger på tavlen. Trykk på lappen til {0}.",
+    "Dra fingret längs den prickade linjen. Krukan följer fingret.": "Dra fingeren langs den prikkete linjen. Krukken følger fingeren.",
+    "Bra! Tryck på Klar när krukan liknar linjen.": "Bra! Trykk på Ferdig når krukken ligner linjen.",
+    "Hinken är vald. Tryck på krukan för att måla hela.": "Bøtten er valgt. Trykk på krukken for å male hele.",
+    "Tryck på Klar. Krukan ställs på tork i fönstret.": "Trykk på Ferdig. Krukken tørker i vinduet.",
+    "Tryck på {0} för att lämna krukan.": "Trykk på {0} for å levere krukken.",
+    "Steg {0} av {1}": "Steg {0} av {1}",
+    "Du har råd med {0}! Tryck på Bygg.": "Du har råd til {0}! Trykk på Bygg.",
+    "En kruka passar en beställning. Gå till torget och lämna den.": "En krukke passer til en bestilling. Gå til torget og lever den.",
+    "Ugnen bränner. Dreja nästa beställning under tiden.": "Ovnen brenner. Drei neste bestilling i mellomtiden.",
+    "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Trykk på neste lapp. Når tavlen er tom, er dagen over.",
+    "Krukor som ingen beställt kan du sälja i ståndet.": "Krukker ingen har bestilt, kan du selge i boden."
   }
 };

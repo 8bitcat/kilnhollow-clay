@@ -274,6 +274,22 @@ export default {
     "Leverera en beställning för att få mynt.": "Toimita tilaus saadaksesi kolikoita.",
     "Till torget": "Torille",
     "Köp {0} lera": "Osta {0} savea",
-    "Bränn": "Polta"
+    "Bränn": "Polta",
+    "Krukan är bränd! Tryck på Torget.": "Ruukku on poltettu! Napauta Tori.",
+    "Krukan har torkat. Tryck på Bränn och stoppa elden i det gröna.": "Ruukku on kuivunut. Napauta Polta ja pysäytä tuli vihreällä.",
+    "Ugnen bränner av sig själv, även när du är borta. Medan du väntar kan du dreja {0}s kruka.": "Uuni polttaa itsestään, myös kun olet poissa. Odottaessasi voit dreijata ruukun: {0}.",
+    "Ugnen bränner av sig själv, även när du är borta.": "Uuni polttaa itsestään, myös kun olet poissa.",
+    "Byborna sätter upp beställningar på tavlan. Tryck på {0}s lapp.": "Kyläläiset kiinnittävät tilaukset tauluun. Napauta lappua: {0}.",
+    "Dra fingret längs den prickade linjen. Krukan följer fingret.": "Vedä sormea pisteviivaa pitkin. Ruukku seuraa sormea.",
+    "Bra! Tryck på Klar när krukan liknar linjen.": "Hyvä! Napauta Valmis, kun ruukku muistuttaa viivaa.",
+    "Hinken är vald. Tryck på krukan för att måla hela.": "Ämpäri on valittu. Napauta ruukkua maalataksesi sen kokonaan.",
+    "Tryck på Klar. Krukan ställs på tork i fönstret.": "Napauta Valmis. Ruukku kuivuu ikkunalla.",
+    "Tryck på {0} för att lämna krukan.": "Napauta: {0}, niin luovutat ruukun.",
+    "Steg {0} av {1}": "Vaihe {0}/{1}",
+    "Du har råd med {0}! Tryck på Bygg.": "Sinulla on varaa: {0}! Napauta Rakenna.",
+    "En kruka passar en beställning. Gå till torget och lämna den.": "Ruukku sopii tilaukseen. Mene torille ja luovuta se.",
+    "Ugnen bränner. Dreja nästa beställning under tiden.": "Uuni polttaa. Dreijaa sillä välin seuraava tilaus.",
+    "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Napauta seuraavaa lappua. Kun taulu on tyhjä, päivä on ohi.",
+    "Krukor som ingen beställt kan du sälja i ståndet.": "Ruukut, joita kukaan ei tilannut, voit myydä kojussa."
   }
 };

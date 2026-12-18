@@ -274,6 +274,22 @@ export default {
     "Leverera en beställning för att få mynt.": "Entregue um pedido para ganhar moedas.",
     "Till torget": "Ao mercado",
     "Köp {0} lera": "Comprar {0} de argila",
-    "Bränn": "Queimar"
+    "Bränn": "Queimar",
+    "Krukan är bränd! Tryck på Torget.": "A peça está queimada! Toque em Feira.",
+    "Krukan har torkat. Tryck på Bränn och stoppa elden i det gröna.": "A peça secou. Toque em Queimar e pare o fogo no verde.",
+    "Ugnen bränner av sig själv, även när du är borta. Medan du väntar kan du dreja {0}s kruka.": "O forno queima sozinho, mesmo quando você não está. Enquanto espera, pode tornear a peça de {0}.",
+    "Ugnen bränner av sig själv, även när du är borta.": "O forno queima sozinho, mesmo quando você não está.",
+    "Byborna sätter upp beställningar på tavlan. Tryck på {0}s lapp.": "Os aldeões penduram pedidos no quadro. Toque no bilhete de {0}.",
+    "Dra fingret längs den prickade linjen. Krukan följer fingret.": "Arraste o dedo pela linha pontilhada. A peça segue o seu dedo.",
+    "Bra! Tryck på Klar när krukan liknar linjen.": "Boa! Toque em Pronto quando a peça parecer a linha.",
+    "Hinken är vald. Tryck på krukan för att måla hela.": "O balde está selecionado. Toque na peça para pintá-la toda.",
+    "Tryck på Klar. Krukan ställs på tork i fönstret.": "Toque em Pronto. A peça seca na janela.",
+    "Tryck på {0} för att lämna krukan.": "Toque em {0} para entregar a peça.",
+    "Steg {0} av {1}": "Passo {0} de {1}",
+    "Du har råd med {0}! Tryck på Bygg.": "Você pode pagar: {0}! Toque em Construir.",
+    "En kruka passar en beställning. Gå till torget och lämna den.": "Uma peça serve para um pedido. Vá à feira e entregue.",
+    "Ugnen bränner. Dreja nästa beställning under tiden.": "O forno está queimando. Torneie o próximo pedido enquanto isso.",
+    "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Toque no próximo bilhete. Quando o quadro esvaziar, o dia acaba.",
+    "Krukor som ingen beställt kan du sälja i ståndet.": "Peças que ninguém pediu podem ser vendidas na barraca."
   }
 };

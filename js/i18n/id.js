@@ -261,6 +261,22 @@ export default {
     "Leverera en beställning för att få mynt.": "Kirim pesanan untuk dapat koin.",
     "Till torget": "Ke pasar",
     "Köp {0} lera": "Beli {0} tanah liat",
-    "Bränn": "Bakar"
+    "Bränn": "Bakar",
+    "Krukan är bränd! Tryck på Torget.": "Pot sudah dibakar! Ketuk Pasar.",
+    "Krukan har torkat. Tryck på Bränn och stoppa elden i det gröna.": "Pot sudah kering. Ketuk Bakar dan hentikan api di hijau.",
+    "Ugnen bränner av sig själv, även när du är borta. Medan du väntar kan du dreja {0}s kruka.": "Tungku membakar sendiri, bahkan saat kamu pergi. Sambil menunggu, buat pot untuk {0}.",
+    "Ugnen bränner av sig själv, även när du är borta.": "Tungku membakar sendiri, bahkan saat kamu pergi.",
+    "Byborna sätter upp beställningar på tavlan. Tryck på {0}s lapp.": "Warga menempel pesanan di papan. Ketuk catatan {0}.",
+    "Dra fingret längs den prickade linjen. Krukan följer fingret.": "Geser jari di sepanjang garis titik. Pot mengikuti jarimu.",
+    "Bra! Tryck på Klar när krukan liknar linjen.": "Bagus! Ketuk Selesai saat pot mirip garisnya.",
+    "Hinken är vald. Tryck på krukan för att måla hela.": "Ember dipilih. Ketuk pot untuk mewarnai semuanya.",
+    "Tryck på Klar. Krukan ställs på tork i fönstret.": "Ketuk Selesai. Pot dijemur di jendela.",
+    "Tryck på {0} för att lämna krukan.": "Ketuk {0} untuk menyerahkan pot.",
+    "Steg {0} av {1}": "Langkah {0} dari {1}",
+    "Du har råd med {0}! Tryck på Bygg.": "Kamu mampu membeli {0}! Ketuk Bangun.",
+    "En kruka passar en beställning. Gå till torget och lämna den.": "Ada pot yang cocok dengan pesanan. Pergi ke pasar dan serahkan.",
+    "Ugnen bränner. Dreja nästa beställning under tiden.": "Tungku sedang membakar. Sementara itu, buat pesanan berikutnya.",
+    "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Ketuk catatan berikutnya. Saat papan kosong, hari selesai.",
+    "Krukor som ingen beställt kan du sälja i ståndet.": "Pot yang tak dipesan bisa dijual di kios."
   }
 };

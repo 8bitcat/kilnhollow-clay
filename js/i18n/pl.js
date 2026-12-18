@@ -261,6 +261,22 @@ export default {
     "Leverera en beställning för att få mynt.": "Zrealizuj zamówienie, by zdobyć monety.",
     "Till torget": "Na targ",
     "Köp {0} lera": "Kup {0} gliny",
-    "Bränn": "Wypal"
+    "Bränn": "Wypal",
+    "Krukan är bränd! Tryck på Torget.": "Garnek wypalony! Dotknij Targ.",
+    "Krukan har torkat. Tryck på Bränn och stoppa elden i det gröna.": "Garnek wysechł. Dotknij Wypal i zatrzymaj ogień na zielonym.",
+    "Ugnen bränner av sig själv, även när du är borta. Medan du väntar kan du dreja {0}s kruka.": "Piec wypala sam, nawet gdy cię nie ma. Czekając, możesz utoczyć garnek dla: {0}.",
+    "Ugnen bränner av sig själv, även när du är borta.": "Piec wypala sam, nawet gdy cię nie ma.",
+    "Byborna sätter upp beställningar på tavlan. Tryck på {0}s lapp.": "Mieszkańcy przypinają zamówienia do tablicy. Dotknij karteczki: {0}.",
+    "Dra fingret längs den prickade linjen. Krukan följer fingret.": "Przesuń palcem wzdłuż kropkowanej linii. Garnek podąża za palcem.",
+    "Bra! Tryck på Klar när krukan liknar linjen.": "Dobrze! Dotknij Gotowe, gdy garnek przypomina linię.",
+    "Hinken är vald. Tryck på krukan för att måla hela.": "Wiadro jest wybrane. Dotknij garnka, by pomalować cały.",
+    "Tryck på Klar. Krukan ställs på tork i fönstret.": "Dotknij Gotowe. Garnek schnie w oknie.",
+    "Tryck på {0} för att lämna krukan.": "Dotknij: {0}, by oddać garnek.",
+    "Steg {0} av {1}": "Krok {0} z {1}",
+    "Du har råd med {0}! Tryck på Bygg.": "Stać cię na: {0}! Dotknij Buduj.",
+    "En kruka passar en beställning. Gå till torget och lämna den.": "Garnek pasuje do zamówienia. Idź na targ i oddaj go.",
+    "Ugnen bränner. Dreja nästa beställning under tiden.": "Piec wypala. W tym czasie utocz kolejne zamówienie.",
+    "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Dotknij następnej karteczki. Gdy tablica opustoszeje, dzień się kończy.",
+    "Krukor som ingen beställt kan du sälja i ståndet.": "Garnki, których nikt nie zamówił, sprzedasz na straganie."
   }
 };

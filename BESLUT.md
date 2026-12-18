@@ -72,3 +72,12 @@
   öppnar Bygg (bara i verkstaden och på torget, så att en påbörjad kruka inte lämnas). +, butiken och kugghjulet tar emot
   tryck på 22–25×21–22 bildpunkter. Dagens gåva är 18 hög (förut 14). Ramen runt spelet är en mörk brädvägg i spelets
   pixelstorlek i stället för svarta schackrutor.
+- 2026-12-18 u1 Guiden följer första krukan (js/guide.js, regel 1c): lappen → drejskivan → Klar → Hinken på krukan → Klar →
+  Bränn → Torget → bybon, «Steg n av 6» med Clemmie. Steget räknas ur spelets läge, så den går vidare när spelaren trycker
+  på den riktiga knappen. I verkstaden och på torget tar bara den utpekade knappen emot tryck (spärren), på drejskivan och
+  vid glaseringen lyser bara krukan. Inga Nästa-knappar. «Hoppa över» nere till vänster. «Visa guiden» kör den på nästa
+  kruka (s.guideAgain). Den gamla rutguiden med fem Nästa är borttagen. Mätning guide_start/guide_steg_n/guide_klar/guide_hoppad.
+  Prov: node tools/guide-prov.mjs [sv|de|fi] (spärren, varje steg, klar efter leveransen).
+- 2026-12-18 m4 Medan ugnen bränner pekar guiden (utan spärr och utan stegnummer) på nästa lapp: «Medan du väntar kan du dreja X:s kruka».
+- 2026-12-18 m5 Clemmie efter guiden: resten av dag 1 (lämna på torget, nästa beställning medan ugnen bränner, nästa lapp,
+  sälja det ingen beställt i ståndet) och, vilken dag det än är, «Du har råd med Gasugnen! Tryck på Bygg».

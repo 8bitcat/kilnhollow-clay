@@ -139,6 +139,8 @@ export function makeDreja(G) {
       else if (r.id === 'tillbaka') cancel();
     },
     key(code) { if (code === 'Enter') done(); if (code === 'Escape') G.menus.show('pause'); },
+    // guiden (js/guide.js): var krukan står, hur mycket spelaren format och hur lik den är
+    get _guide() { return { rect: [CX - 42, BASE - f.rows * RH * SC - 2, 84, f.rows * RH * SC + 4], worked, q: quality() }; },
     _debug: { get prof() { return prof; }, set prof(v) { prof = v; }, target, quality, done, setWorked(v) { worked = v; } },
   };
 }

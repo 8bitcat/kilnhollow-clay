@@ -261,6 +261,22 @@ export default {
     "Leverera en beställning för att få mynt.": "Altın için bir sipariş teslim et.",
     "Till torget": "Pazara",
     "Köp {0} lera": "{0} kil al",
-    "Bränn": "Pişir"
+    "Bränn": "Pişir",
+    "Krukan är bränd! Tryck på Torget.": "Çömlek pişti! Pazar'a dokun.",
+    "Krukan har torkat. Tryck på Bränn och stoppa elden i det gröna.": "Çömlek kurudu. Pişir'e dokun ve ateşi yeşilde durdur.",
+    "Ugnen bränner av sig själv, även när du är borta. Medan du väntar kan du dreja {0}s kruka.": "Fırın sen yokken bile kendi kendine pişirir. Beklerken {0} için çömlek yapabilirsin.",
+    "Ugnen bränner av sig själv, även när du är borta.": "Fırın sen yokken bile kendi kendine pişirir.",
+    "Byborna sätter upp beställningar på tavlan. Tryck på {0}s lapp.": "Köylüler siparişlerini panoya asar. {0} adlı notun üstüne dokun.",
+    "Dra fingret längs den prickade linjen. Krukan följer fingret.": "Parmağını noktalı çizgi boyunca sürükle. Çömlek parmağını izler.",
+    "Bra! Tryck på Klar när krukan liknar linjen.": "Güzel! Çömlek çizgiye benzeyince Tamam'a dokun.",
+    "Hinken är vald. Tryck på krukan för att måla hela.": "Kova seçili. Tamamını boyamak için çömleğe dokun.",
+    "Tryck på Klar. Krukan ställs på tork i fönstret.": "Tamam'a dokun. Çömlek pencerede kurur.",
+    "Tryck på {0} för att lämna krukan.": "Çömleği vermek için {0} üstüne dokun.",
+    "Steg {0} av {1}": "Adım {0}/{1}",
+    "Du har råd med {0}! Tryck på Bygg.": "{0} için paran yetiyor! İnşa'ya dokun.",
+    "En kruka passar en beställning. Gå till torget och lämna den.": "Bir çömlek siparişe uyuyor. Pazara git ve teslim et.",
+    "Ugnen bränner. Dreja nästa beställning under tiden.": "Fırın pişiriyor. Bu arada sıradaki siparişi yap.",
+    "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Sonraki nota dokun. Pano boşalınca gün biter.",
+    "Krukor som ingen beställt kan du sälja i ståndet.": "Kimsenin sipariş etmediği çömlekleri tezgâhta satabilirsin."
   }
 };

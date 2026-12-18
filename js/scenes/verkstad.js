@@ -250,6 +250,7 @@ export function makeVerkstad(G) {
       if (code === 'Escape') { if (picker) picker = false; else G.menus.show('pause'); }
       if (fire && (code === 'Space' || code === 'Enter')) stopFire();
     },
+    get _fire() { return fire; },   // guiden tystnar medan elden brinner
     _debug: { get fire() { return fire; }, stopFire, begin, tapKiln, get picker() { return picker; } },
   };
 }

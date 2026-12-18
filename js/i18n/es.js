@@ -274,6 +274,22 @@ export default {
     "Leverera en beställning för att få mynt.": "Entrega un pedido para ganar monedas.",
     "Till torget": "Al mercado",
     "Köp {0} lera": "Comprar {0} de arcilla",
-    "Bränn": "Cocer"
+    "Bränn": "Cocer",
+    "Krukan är bränd! Tryck på Torget.": "¡La pieza está cocida! Toca Plaza.",
+    "Krukan har torkat. Tryck på Bränn och stoppa elden i det gröna.": "La pieza se ha secado. Toca Cocer y para el fuego en el verde.",
+    "Ugnen bränner av sig själv, även när du är borta. Medan du väntar kan du dreja {0}s kruka.": "El horno cuece solo, incluso cuando no estás. Mientras esperas, puedes tornear la pieza de {0}.",
+    "Ugnen bränner av sig själv, även när du är borta.": "El horno cuece solo, incluso cuando no estás.",
+    "Byborna sätter upp beställningar på tavlan. Tryck på {0}s lapp.": "Los vecinos cuelgan sus pedidos en el tablón. Toca la nota de {0}.",
+    "Dra fingret längs den prickade linjen. Krukan följer fingret.": "Desliza el dedo por la línea de puntos. La pieza sigue tu dedo.",
+    "Bra! Tryck på Klar när krukan liknar linjen.": "¡Bien! Toca Listo cuando la pieza se parezca a la línea.",
+    "Hinken är vald. Tryck på krukan för att måla hela.": "El cubo está elegido. Toca la pieza para pintarla entera.",
+    "Tryck på Klar. Krukan ställs på tork i fönstret.": "Toca Listo. La pieza se seca en la ventana.",
+    "Tryck på {0} för att lämna krukan.": "Toca a {0} para entregar la pieza.",
+    "Steg {0} av {1}": "Paso {0} de {1}",
+    "Du har råd med {0}! Tryck på Bygg.": "¡Puedes pagar: {0}! Toca Construir.",
+    "En kruka passar en beställning. Gå till torget och lämna den.": "Una pieza encaja con un pedido. Ve a la plaza y entrégala.",
+    "Ugnen bränner. Dreja nästa beställning under tiden.": "El horno está cociendo. Tornea el siguiente pedido mientras tanto.",
+    "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Toca la siguiente nota. Cuando el tablón quede vacío, acaba el día.",
+    "Krukor som ingen beställt kan du sälja i ståndet.": "Las piezas que nadie pidió puedes venderlas en el puesto."
   }
 };

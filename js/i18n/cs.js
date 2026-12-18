@@ -274,6 +274,22 @@ export default {
     "Leverera en beställning för att få mynt.": "Doruč objednávku a získej mince.",
     "Till torget": "Na trh",
     "Köp {0} lera": "Koupit {0} hlíny",
-    "Bränn": "Vypálit"
+    "Bränn": "Vypálit",
+    "Krukan är bränd! Tryck på Torget.": "Hrnec je vypálený! Klepni na Trh.",
+    "Krukan har torkat. Tryck på Bränn och stoppa elden i det gröna.": "Hrnec vyschl. Klepni na Vypálit a zastav oheň v zeleném.",
+    "Ugnen bränner av sig själv, även när du är borta. Medan du väntar kan du dreja {0}s kruka.": "Pec pálí sama, i když tu nejsi. Mezitím můžeš vytočit hrnec pro: {0}.",
+    "Ugnen bränner av sig själv, även när du är borta.": "Pec pálí sama, i když tu nejsi.",
+    "Byborna sätter upp beställningar på tavlan. Tryck på {0}s lapp.": "Vesničané věší objednávky na tabuli. Klepni na lístek: {0}.",
+    "Dra fingret längs den prickade linjen. Krukan följer fingret.": "Táhni prstem podél tečkované čáry. Hrnec sleduje prst.",
+    "Bra! Tryck på Klar när krukan liknar linjen.": "Dobře! Klepni na Hotovo, až hrnec připomíná čáru.",
+    "Hinken är vald. Tryck på krukan för att måla hela.": "Kbelík je vybraný. Klepni na hrnec a natři ho celý.",
+    "Tryck på Klar. Krukan ställs på tork i fönstret.": "Klepni na Hotovo. Hrnec schne v okně.",
+    "Tryck på {0} för att lämna krukan.": "Klepni na: {0} a předej hrnec.",
+    "Steg {0} av {1}": "Krok {0} z {1}",
+    "Du har råd med {0}! Tryck på Bygg.": "Máš na: {0}! Klepni na Stavba.",
+    "En kruka passar en beställning. Gå till torget och lämna den.": "Hrnec se hodí k objednávce. Jdi na trh a předej ho.",
+    "Ugnen bränner. Dreja nästa beställning under tiden.": "Pec pálí. Mezitím vytoč další objednávku.",
+    "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Klepni na další lístek. Až bude tabule prázdná, den končí.",
+    "Krukor som ingen beställt kan du sälja i ståndet.": "Hrnce, které nikdo neobjednal, prodáš ve stánku."
   }
 };

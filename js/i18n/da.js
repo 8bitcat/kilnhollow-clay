@@ -274,6 +274,22 @@ export default {
     "Leverera en beställning för att få mynt.": "Lever en bestilling for at få mønter.",
     "Till torget": "Til torvet",
     "Köp {0} lera": "Køb {0} ler",
-    "Bränn": "Brænd"
+    "Bränn": "Brænd",
+    "Krukan är bränd! Tryck på Torget.": "Krukken er brændt! Tryk på Torvet.",
+    "Krukan har torkat. Tryck på Bränn och stoppa elden i det gröna.": "Krukken er tør. Tryk på Brænd og stop ilden i det grønne.",
+    "Ugnen bränner av sig själv, även när du är borta. Medan du väntar kan du dreja {0}s kruka.": "Ovnen brænder af sig selv, også når du er væk. Mens du venter, kan du dreje krukken til {0}.",
+    "Ugnen bränner av sig själv, även när du är borta.": "Ovnen brænder af sig selv, også når du er væk.",
+    "Byborna sätter upp beställningar på tavlan. Tryck på {0}s lapp.": "Byens folk hænger bestillinger op på tavlen. Tryk på sedlen fra {0}.",
+    "Dra fingret längs den prickade linjen. Krukan följer fingret.": "Træk fingeren langs den prikkede linje. Krukken følger fingeren.",
+    "Bra! Tryck på Klar när krukan liknar linjen.": "Godt! Tryk på Færdig, når krukken ligner linjen.",
+    "Hinken är vald. Tryck på krukan för att måla hela.": "Spanden er valgt. Tryk på krukken for at male det hele.",
+    "Tryck på Klar. Krukan ställs på tork i fönstret.": "Tryk på Færdig. Krukken tørrer i vinduet.",
+    "Tryck på {0} för att lämna krukan.": "Tryk på {0} for at aflevere krukken.",
+    "Steg {0} av {1}": "Trin {0} af {1}",
+    "Du har råd med {0}! Tryck på Bygg.": "Du har råd til {0}! Tryk på Byg.",
+    "En kruka passar en beställning. Gå till torget och lämna den.": "En krukke passer til en bestilling. Gå til torvet og aflever den.",
+    "Ugnen bränner. Dreja nästa beställning under tiden.": "Ovnen brænder. Drej næste bestilling imens.",
+    "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Tryk på næste seddel. Når tavlen er tom, er dagen slut.",
+    "Krukor som ingen beställt kan du sälja i ståndet.": "Krukker, som ingen har bestilt, kan du sælge i boden."
   }
 };

@@ -13,6 +13,7 @@ import { restore, buy, priceText, canBuy } from './shop.js';
 import { PRODUCTS, owns } from './kop.js';
 import { APP_STORE_ID, VERSION, WEB, STATS_APP } from './config.js';
 import { CLAY_PACK, CLAY_PRICE, FORM } from './data.js';
+import { guideRestart } from './guide.js';
 import { hasEvent, eventInfo, kortDatum, ev, giftOpen, claimGift, EV_GOAL, EV_DAYS, EV_GIFT, EV_TASK, finalName } from './handelse.js';
 
 // «Fler spel från 8bitcat»: listan läses från https://appar.8bitcat.io/flerspel med js/flerspel8.js (App Store direkt,
@@ -89,19 +90,9 @@ export function streakBadge(ctx, x, y, n, tm = 0) {
 
 // Guiden (APPSTORE-regeln: 3–6 korta steg som pekar på de riktiga knapparna, kan hoppas över och öppnas igen från
 // inställningarna). Visas över verkstaden första gången spelet startar. r = knappens ruta i verkstaden, n = lappens läge.
-const GUIDE_KEY = 'kilnclay.guide';
-export const guideSeen = () => { try { return localStorage.getItem(GUIDE_KEY) === '1'; } catch { return true; } };
-const guideDone = () => { try { localStorage.setItem(GUIDE_KEY, '1'); } catch { /* privat läge */ } };
-const GUIDE = [
-  { r: [3, 23, 114, 127], n: [128, 44, 240], text: 'Byborna sätter upp beställningar på tavlan. Tryck på en lapp för att dreja den krukan.' },
-  { r: [148, 156, 90, 28], n: [96, 60, 230], text: 'Du kan också trycka Dreja och välja form själv. Forma leran med fingret och måla sedan glasyren.' },
-  { r: [261, 23, 122, 94], n: [14, 60, 236], text: 'Glaserade krukor torkar i fönstret. Tryck på ugnen och stoppa elden när visaren är i det gröna.' },
-  { r: [261, 167, 122, 32], n: [110, 92, 236], text: 'Brända krukor hamnar på hyllan. På torget lämnar du dem till byborna och får mynt och stjärnor.' },
-  { r: [2, 174, 118, 26], n: [128, 100, 240], text: 'Med mynt och stjärnor bygger du ut verkstaden. Krukboken samlar varje form i varje glasyr.' },
-];
 
 export function makeMenus(G) {
-  let kind = null, tm = 0, data = null, flash = '', flashT = 0, confetti = [], confirmNew = 0, busy = false, gStep = 0, morePage = 0;
+  let kind = null, tm = 0, data = null, flash = '', flashT = 0, confetti = [], confirmNew = 0, busy = false, morePage = 0;
   loadMore();   // listan hämtas i förväg (sparas 12 h), så rutan är klar när den öppnas
   const say = (m) => { flash = m; flashT = 2.5; };
   const M = {
@@ -110,7 +101,6 @@ export function makeMenus(G) {
       kind = k; data = d; flashT = 0; play('open');
       if (k === 'more') { G.st8?.('fler_spel'); morePage = 0; loadMore(); }
       if (k === 'offer') G.st8?.('erbjudande_' + (d?.k || ''));
-      if (k === 'guide') { gStep = 0; G.st8?.('guide_start'); }
       if (k === 'lera') G.st8?.('lera_slut');
       if (k === 'reward') confetti = Array.from({ length: 40 }, (_, i) => ({ x: 192 + (Math.random() - 0.5) * 40, y: 80, vx: (Math.random() - 0.5) * 150, vy: -60 - Math.random() * 90, c: ['#3f8f9a', '#e6b84a', '#a8673f', '#f1e2c8', '#c0463a'][i % 5] }));
     },
@@ -131,7 +121,6 @@ export function makeMenus(G) {
       else if (kind === 'reward') drawReward(ctx);
       else if (kind === 'pause') drawPause(ctx);
       else if (kind === 'offer') drawOffer(ctx);
-      else if (kind === 'guide') drawGuide(ctx);
       else if (kind === 'event') drawEvent(ctx);
       else if (kind === 'lera') drawLera(ctx);
       if (flash && flashT > 0) { const w = tw(flash) + 14; band(ctx, 192 - (w >> 1), 200, w, 11); txt(ctx, flash, 192, 203, PAPER, { align: 'center', shadow: '#56321e' }); }
@@ -154,7 +143,7 @@ export function makeMenus(G) {
         } else if (id === 'm:rate') { play('click'); G.st8?.('betyg_knapp'); if (APP_STORE_ID) open(reviewUrl()); else say(t('Betygsätt när appen finns i App Store')); }
         else if (id === 'm:privacy') { play('click'); open(WEB + 'privacy.html'); }
         else if (id === 'm:more') { kind = 'more'; play('open'); G.st8?.('fler_spel'); morePage = 0; loadMore(); }
-        else if (id === 'm:guide') { kind = null; play('click'); G.ensureSave(); G.goto('verkstad', { guide: true }); }
+        else if (id === 'm:guide') { kind = null; play('click'); guideRestart(G); G.goto('verkstad'); }   // u1: guiden följer nästa kruka
         else if (id === 'm:home') { M.hide(); G.persist(); G.goto('start'); }
         else if (id === 'm:new') { if (confirmNew > 0) { kind = null; play('click'); G.newGame(); } else { confirmNew = 2.5; play('tap'); } }
       } else if (kind === 'langs') {
@@ -178,9 +167,6 @@ export function makeMenus(G) {
       } else if (kind === 'notis') {
         if (id === 'm:notis:ja') { kind = null; play('click'); askOnce(); }
         else if (id === 'm:notis:nej') { kind = null; play('click'); declineAsk(); }
-      } else if (kind === 'guide') {
-        if (id === 'm:guide:next') { if (gStep < GUIDE.length - 1) { gStep++; play('tap'); } else { guideDone(); G.st8?.('guide_klar'); M.hide(); } }
-        else if (id === 'm:guide:skip') { guideDone(); G.st8?.('guide_hoppad'); M.hide(); }
       } else if (kind === 'event') {
         if (id === 'm:evgift') {
           const p = claimGift(G.ensureSave());
@@ -212,27 +198,9 @@ export function makeMenus(G) {
         } else if (id === 'm:later') M.hide();
       }
     },
-    key(code) { if (code === 'Escape' && kind !== 'notis') { if (kind === 'guide') guideDone(); M.hide(); } },
+    key(code) { if (code === 'Escape' && kind !== 'notis') M.hide(); },
   };
 
-  function drawGuide(ctx) {
-    const g = GUIDE[gStep], [rx, ry, rw, rh] = g.r;
-    // allt utom knappen blir mörkare
-    ctx.fillStyle = 'rgba(30,22,18,0.62)';
-    ctx.fillRect(0, 0, 384, ry); ctx.fillRect(0, ry + rh, 384, 216 - ry - rh); ctx.fillRect(0, ry, rx, rh); ctx.fillRect(rx + rw, ry, 384 - rx - rw, rh);
-    const on = ((tm * 3) | 0) % 2;
-    ctx.fillStyle = on ? '#f6d050' : '#fff8ec';
-    ctx.fillRect(rx - 2, ry - 2, rw + 4, 2); ctx.fillRect(rx - 2, ry + rh, rw + 4, 2); ctx.fillRect(rx - 2, ry, 2, rh); ctx.fillRect(rx + rw, ry, 2, rh);
-    // lappen med Clemmie
-    const [nx, ny, nw] = g.n, lines = wrap(t(g.text), nw - 52), nh = Math.max(46, lines.length * 8 + 40);
-    note(ctx, nx, ny, nw, nh, { tint: 0xfff4d0 });
-    drawStanding(ctx, clemmieSprite(tm), nx + 21, ny + nh - 6);
-    txt(ctx, t('Guide {0} av {1}', gStep + 1, GUIDE.length), nx + 42, ny + 6, CLAY);
-    lines.forEach((l, i) => txt(ctx, l, nx + 42, ny + 16 + i * 8, INK));
-    const last = gStep === GUIDE.length - 1;
-    btn(ctx, 'm:guide:next', nx + nw - 74, ny + nh - 20, 66, 15, last ? t('Börja spela') : t('Nästa'), { style: 'main', font: SMALL, icon: ICONS.arrow });
-    if (!last) btn(ctx, 'm:guide:skip', nx + 42, ny + nh - 20, 66, 15, t('Hoppa över'), { style: 'paper', font: SMALL });
-  }
   // vintermarknaden (handelse.js): datum, dagens gåva, dagens uppdrag och de fem dagarna till slutbelöningen
   function drawEvent(ctx) {
     const H = eventInfo(), s = G.save;

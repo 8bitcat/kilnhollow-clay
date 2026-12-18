@@ -274,6 +274,22 @@ export default {
     "Leverera en beställning för att få mynt.": "Lever een bestelling voor munten.",
     "Till torget": "Naar de markt",
     "Köp {0} lera": "{0} klei kopen",
-    "Bränn": "Bakken"
+    "Bränn": "Bakken",
+    "Krukan är bränd! Tryck på Torget.": "De pot is gebakken! Tik op Markt.",
+    "Krukan har torkat. Tryck på Bränn och stoppa elden i det gröna.": "De pot is droog. Tik op Bakken en stop het vuur in het groen.",
+    "Ugnen bränner av sig själv, även när du är borta. Medan du väntar kan du dreja {0}s kruka.": "De oven bakt vanzelf, ook als je weg bent. Terwijl je wacht, kun je de pot van {0} draaien.",
+    "Ugnen bränner av sig själv, även när du är borta.": "De oven bakt vanzelf, ook als je weg bent.",
+    "Byborna sätter upp beställningar på tavlan. Tryck på {0}s lapp.": "Dorpelingen hangen bestellingen op het bord. Tik op het briefje van {0}.",
+    "Dra fingret längs den prickade linjen. Krukan följer fingret.": "Sleep je vinger langs de stippellijn. De pot volgt je vinger.",
+    "Bra! Tryck på Klar när krukan liknar linjen.": "Goed! Tik op Klaar als de pot op de lijn lijkt.",
+    "Hinken är vald. Tryck på krukan för att måla hela.": "De emmer is gekozen. Tik op de pot om hem helemaal te glazuren.",
+    "Tryck på Klar. Krukan ställs på tork i fönstret.": "Tik op Klaar. De pot droogt in het raam.",
+    "Tryck på {0} för att lämna krukan.": "Tik op {0} om de pot te geven.",
+    "Steg {0} av {1}": "Stap {0} van {1}",
+    "Du har råd med {0}! Tryck på Bygg.": "Je kunt {0} betalen! Tik op Bouwen.",
+    "En kruka passar en beställning. Gå till torget och lämna den.": "Een pot past bij een bestelling. Ga naar de markt en geef hem af.",
+    "Ugnen bränner. Dreja nästa beställning under tiden.": "De oven bakt. Draai intussen de volgende bestelling.",
+    "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Tik op het volgende briefje. Als het bord leeg is, is de dag voorbij.",
+    "Krukor som ingen beställt kan du sälja i ståndet.": "Potten die niemand bestelde, verkoop je bij het kraampje."
   }
 };

@@ -12,6 +12,7 @@ import { hint, drawClemmie } from '../clemmie.js';
 import { orderText } from './verkstad.js';
 import { play, music } from '../sound.js';
 import { t } from '../i18n.js';
+import { guideActive, guideFinish } from '../guide.js';
 import { hasEvent, onDeliver, snow, ev, EV_GOAL, finalName } from '../handelse.js';
 
 const THANKS = ['Tack! Precis som jag ville ha den.', 'Så fin! Den får stå i fönstret.', 'Underbart, tack ska du ha!', 'Vilken glans! Tack!', 'Perfekt till kalaset!'];
@@ -45,6 +46,7 @@ export function makeTorg(G) {
       else setTimeout(() => G.menus.show('reward', { title: t('Dagens specialbeställning'), lines: [t('Ny glasyr: {0}!', t(GLAZE[res.unlocked].name)), t('+{0} mynt  +{1} stjärnor', res.coins, res.stars)], glaze: res.unlocked }), 900);
     }
     // första leveransen: handledningen är klar, första vinsten och notisfrågan
+    if (guideActive(s)) guideFinish(G);   // u1: guiden är klar när första krukan är lämnad
     if (s.tut < 99) {
       s.tut = 99; G.st8('intro_klar'); G.st8('forsta_vinst');
       G.notisAsk = true;

@@ -4,7 +4,7 @@
 // ljus – den riktiga färgen kommer i ugnen (en liten förhandsvisning visar hur den blir).
 import { ui, btn, txt, wrap, fit, toast, plank, note, meter, ICONS, INK, INK_SOFT, GOLD, GOLD_INK, OK_LIGHT, BAD_LIGHT, PAPER, TEAL, WOOD_TXT, CLAY, BIG, SMALL } from '../ui.js';
 import { workshopBg, drawAt, drawStanding, shadow, selout, PAL, stars as drawStars } from '../art.js';
-import { potCanvasLive, COLS, cellsValid, cellIx, potStats, glazeQuality, potCellAt, potSize } from '../pottery.js';
+import { potCanvasLive, RH, COLS, cellsValid, cellIx, potStats, glazeQuality, potCellAt, potSize } from '../pottery.js';
 import { FORM, GLAZES, GLAZE, VILLAGER, starsFor } from '../data.js';
 import { glazesOwned, rackFree, finishGlaze } from '../state.js';
 import { drawHud, hudClick } from '../hud.js';
@@ -175,6 +175,7 @@ export function makeGlasyr(G) {
       else if (r.id === 'klar') done();
     },
     key(code) { if (code === 'Enter') done(); if (code === 'Escape') G.menus.show('pause'); },
+    get _guide() { return { rect: [CX - 62, BASE - f.rows * RH * SC - 2, 124, f.rows * RH * SC + 4], painted: cells.some((c) => c !== '.') }; },   // guiden
     _debug: { get cells() { return cells; }, fill(gId) { gsel = own.findIndex((g) => g.id === gId); tool = 'hink'; paint(valid.findIndex(Boolean)); }, done, stats, cellAt },
   };
 }

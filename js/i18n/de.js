@@ -274,6 +274,22 @@ export default {
     "Leverera en beställning för att få mynt.": "Liefere eine Bestellung für Münzen.",
     "Till torget": "Zum Markt",
     "Köp {0} lera": "{0} Ton kaufen",
-    "Bränn": "Brennen"
+    "Bränn": "Brennen",
+    "Krukan är bränd! Tryck på Torget.": "Der Topf ist gebrannt! Tippe auf Markt.",
+    "Krukan har torkat. Tryck på Bränn och stoppa elden i det gröna.": "Der Topf ist trocken. Tippe auf Brennen und stoppe das Feuer im Grünen.",
+    "Ugnen bränner av sig själv, även när du är borta. Medan du väntar kan du dreja {0}s kruka.": "Der Ofen brennt von selbst, auch wenn du weg bist. Während du wartest, kannst du den Topf für {0} drehen.",
+    "Ugnen bränner av sig själv, även när du är borta.": "Der Ofen brennt von selbst, auch wenn du weg bist.",
+    "Byborna sätter upp beställningar på tavlan. Tryck på {0}s lapp.": "Die Dorfbewohner hängen Bestellungen an die Tafel. Tippe auf den Zettel von {0}.",
+    "Dra fingret längs den prickade linjen. Krukan följer fingret.": "Zieh den Finger an der gepunkteten Linie entlang. Der Topf folgt dem Finger.",
+    "Bra! Tryck på Klar när krukan liknar linjen.": "Gut! Tippe auf Fertig, wenn der Topf der Linie gleicht.",
+    "Hinken är vald. Tryck på krukan för att måla hela.": "Der Eimer ist gewählt. Tippe auf den Topf, um ihn ganz zu bemalen.",
+    "Tryck på Klar. Krukan ställs på tork i fönstret.": "Tippe auf Fertig. Der Topf trocknet am Fenster.",
+    "Tryck på {0} för att lämna krukan.": "Tippe auf {0}, um den Topf zu übergeben.",
+    "Steg {0} av {1}": "Schritt {0} von {1}",
+    "Du har råd med {0}! Tryck på Bygg.": "Du kannst dir {0} leisten! Tippe auf Bauen.",
+    "En kruka passar en beställning. Gå till torget och lämna den.": "Ein Topf passt zu einer Bestellung. Geh zum Markt und gib ihn ab.",
+    "Ugnen bränner. Dreja nästa beställning under tiden.": "Der Ofen brennt. Dreh in der Zwischenzeit die nächste Bestellung.",
+    "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Tippe auf den nächsten Zettel. Ist die Tafel leer, ist der Tag vorbei.",
+    "Krukor som ingen beställt kan du sälja i ståndet.": "Töpfe, die niemand bestellt hat, kannst du am Stand verkaufen."
   }
 };

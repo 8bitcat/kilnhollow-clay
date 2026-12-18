@@ -274,6 +274,22 @@ export default {
     "Leverera en beställning för att få mynt.": "Consegna un ordine per avere monete.",
     "Till torget": "Al mercato",
     "Köp {0} lera": "Compra {0} argilla",
-    "Bränn": "Cuoci"
+    "Bränn": "Cuoci",
+    "Krukan är bränd! Tryck på Torget.": "Il vaso è cotto! Tocca Mercato.",
+    "Krukan har torkat. Tryck på Bränn och stoppa elden i det gröna.": "Il vaso è asciutto. Tocca Cuoci e ferma il fuoco nel verde.",
+    "Ugnen bränner av sig själv, även när du är borta. Medan du väntar kan du dreja {0}s kruka.": "Il forno cuoce da solo, anche quando non ci sei. Mentre aspetti puoi tornire il vaso di {0}.",
+    "Ugnen bränner av sig själv, även när du är borta.": "Il forno cuoce da solo, anche quando non ci sei.",
+    "Byborna sätter upp beställningar på tavlan. Tryck på {0}s lapp.": "Gli abitanti appendono gli ordini alla bacheca. Tocca il biglietto di {0}.",
+    "Dra fingret längs den prickade linjen. Krukan följer fingret.": "Trascina il dito lungo la linea tratteggiata. Il vaso segue il dito.",
+    "Bra! Tryck på Klar när krukan liknar linjen.": "Bene! Tocca Fatto quando il vaso somiglia alla linea.",
+    "Hinken är vald. Tryck på krukan för att måla hela.": "Il secchio è scelto. Tocca il vaso per smaltarlo tutto.",
+    "Tryck på Klar. Krukan ställs på tork i fönstret.": "Tocca Fatto. Il vaso si asciuga alla finestra.",
+    "Tryck på {0} för att lämna krukan.": "Tocca {0} per consegnare il vaso.",
+    "Steg {0} av {1}": "Passo {0} di {1}",
+    "Du har råd med {0}! Tryck på Bygg.": "Puoi permetterti: {0}! Tocca Costruisci.",
+    "En kruka passar en beställning. Gå till torget och lämna den.": "Un vaso va bene per un ordine. Vai al mercato e consegnalo.",
+    "Ugnen bränner. Dreja nästa beställning under tiden.": "Il forno sta cuocendo. Intanto tornisci il prossimo ordine.",
+    "Tryck på nästa lapp. När tavlan är tom är dagen slut.": "Tocca il prossimo biglietto. Quando la bacheca è vuota, la giornata è finita.",
+    "Krukor som ingen beställt kan du sälja i ståndet.": "I vasi che nessuno ha ordinato puoi venderli alla bancarella."
   }
 };
