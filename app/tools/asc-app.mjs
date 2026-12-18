@@ -35,7 +35,18 @@ function jwt() {
   return `${h}.${p}.${crypto.sign('sha256', Buffer.from(`${h}.${p}`), { key, dsaEncoding: 'ieee-p1363' }).toString('base64url')}`;
 }
 const API = 'https://api.appstoreconnect.apple.com';
+let senast = 0;
 async function call(method, p, body, forsok = 0) {
+  // tornets gemensamma paus (D:/GamesProjects/_lock/asc-paus.json, {till: ms}) och högst ett anrop var 3:e sekund,
+  // som asc-gamecenter.mjs – nyckeln delas av alla sessioner
+  for (;;) {
+    let till = 0; try { till = JSON.parse(fs.readFileSync('D:/GamesProjects/_lock/asc-paus.json', 'utf8')).till || 0; } catch { /* ingen paus */ }
+    if (Date.now() >= till) break;
+    console.log(`ASC-paus (tornet) till ${new Date(till).toLocaleTimeString('sv-SE')} – väntar`);
+    await new Promise((res) => setTimeout(res, Math.min(till - Date.now() + 1000, 60000)));
+  }
+  const vanta = senast + 3000 - Date.now(); if (vanta > 0) await new Promise((res) => setTimeout(res, vanta));
+  senast = Date.now();
   const r = await fetch(p.startsWith('http') ? p : API + p, { method, headers: { Authorization: `Bearer ${jwt()}`, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
   const txt = await r.text(); let j = null; try { j = JSON.parse(txt); } catch { /* tomt */ }
   // delad nyckel: vid 429 vänta och försök igen (APPLE-FEL: pausa 60 s vid 429)
