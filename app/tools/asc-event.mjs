@@ -54,7 +54,7 @@ const publicera = () => {
 };
 export const EVENTS = {
   vintermarknad: {
-    ref: 'Vintermarknaden (19 dec – 6 jan)', lank: 'kilnclay://vintermarknaden', badge: 'SPECIAL_EVENT', purpose: 'APPROPRIATE_FOR_ALL_USERS', priority: 'HIGH',
+    ref: 'Vintermarknaden (19 dec – 6 jan)', lank: 'https://apps.apple.com/app/id6846880461',   // Apple kräver länk vid inskick; 1.0 saknar URL-schema → appens sida (byt till kilnclay:// i 1.1) badge: 'SPECIAL_EVENT', purpose: 'APPROPRIATE_FOR_ALL_USERS', priority: 'HIGH',
     publish: publicera(), start: EV_START, slut: EV_SLUT,
     text: {
       sv: ['Vintermarknaden', 'Snö i byn, en gåva och ett uppdrag varje dag', 'Det snöar i Kilnhollow. Ta vintergåvan, lämna tre krukor om dagen och få seladonglasyren efter fem dagar.'],
@@ -115,13 +115,15 @@ if (cmd === 'skapa') {
   if (a1 && !EVENTS[a1]) throw new Error(`okänd händelse: ${a1}`);
   for (const [id, E] of Object.entries(EVENTS).filter(([id]) => !a1 || id === a1)) {
     let ev = har.find((x) => x.attributes.referenceName === E.ref);
-    const attrs = { referenceName: E.ref, deepLink: E.lank, badge: E.badge, primaryLocale: 'en-US', priority: E.priority, purpose: E.purpose, purchaseRequirement: 'NO_COST_ASSOCIATED',
+    const attrs = { referenceName: E.ref, ...(E.lank ? { deepLink: E.lank } : {}), badge: E.badge, primaryLocale: 'en-US', priority: E.priority, purpose: E.purpose, purchaseRequirement: 'NO_COST_ASSOCIATED',
       territorySchedules: [{ territories: terr, publishStart: E.publish, eventStart: E.start, eventEnd: E.slut }] };
     await steg(`händelse ${id}`, async () => {
       if (ev) { await call('PATCH', `/v1/appEvents/${ev.id}`, { data: { type: 'appEvents', id: ev.id, attributes: attrs } }); return `uppdaterad ${ev.id}`; }
       ev = (await call('POST', '/v1/appEvents', { data: { type: 'appEvents', attributes: attrs, relationships: { app: { data: { type: 'apps', id: APP } } } } })).data;
       return `skapad ${ev.id}`;
     });
+    // Apple hoppar tyst över badge, priority och purpose när de kommer tillsammans med territorySchedules (18 dec): egen PATCH
+    if (ev) await steg(`  ${id} märke och prio`, async () => { await call('PATCH', `/v1/appEvents/${ev.id}`, { data: { type: 'appEvents', id: ev.id, attributes: { badge: E.badge, priority: E.priority, purpose: E.purpose, ...(E.lank ? { deepLink: E.lank } : {}) } } }); return E.badge; });
     if (!ev) continue;
     const lok = await alla(`/v1/appEvents/${ev.id}/localizations?limit=50`);
     for (const [l, [name, shortDescription, longDescription]] of Object.entries(E.text)) {

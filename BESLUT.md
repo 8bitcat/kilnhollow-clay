@@ -47,3 +47,6 @@
   ingen knapp, 61 av 69 knappar under 44 pt, och ingen form kan nå 3 stjärnor på drejskivan (bästa möjliga 49–84 %). 0 köp, App Store-
   sidan har gamla bilderna (0 hämtningar av 9 sidvisningar). Carl 17 dec «genomför allt den kommer fram till» → alla förslag byggs;
   OTA där det går, resten (In-App Event, nya bilder, nytt köp, PPO) i 1.1. Likhetskoll mot kilnhollow-pottery före inskick (>30 % = stopp).
+- 2026-12-18 p1 In-App Event «Vintermarknaden» (6849233654) skapad på 15 språk med kort och sida, inskickad till App Review
+  (inskick 00648915…, WAITING_FOR_REVIEW). Apple kräver en djuplänk och 1.0 saknar URL-schema → länken är appens App Store-sida
+  (rekommenderat val). badge/priority/purpose måste PATCH:as för sig, annars sparas de inte (verktyget rättat). Byt länk till kilnclay:// i 1.1.
