@@ -194,8 +194,8 @@ export function makeVerkstad(G) {
           fire = null; loop('eld', 0); G.persist(); play('ugn');
         }
       }
-      // startpaketet erbjuds efter dag 3 (en gång, gäller 72 timmar i butiken)
-      if (!fire && !picker && !G.menus.open && !G.butik.open && s.day >= 4 && !s.starterOffered && !owns('starter') && !owns('keys')) {
+      // startpaketet: p5 (rapporten 18 dec) visar det på torget efter en lyckad leverans dag 3–4; här bara som reserv dag 5
+      if (!fire && !picker && !G.menus.open && !G.butik.open && s.day >= 5 && !s.starterOffered && !owns('starter') && !owns('keys')) {
         s.starterOffered = Date.now(); G.persist(); G.menus.show('offer', { k: 'starter' });
       }
     },

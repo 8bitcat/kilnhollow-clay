@@ -88,3 +88,6 @@
   bybor kommer gående från höger, och siffrorna stiger rakt över bybon. Dagens ruta kommer efter 2 s i stället för 1,3 s.
 - 2026-12-18 a4 Mynten och stjärnorna flyger från bybon till remsan, som räknar upp (G.hudLag) och studsar (G.hudBump).
   Prov: node tools/remsa.mjs (bildremsa med falsk klocka).
+- 2026-12-18 p5 Startpaketet visas på torget 1,8 s efter en lyckad leverans (kvalitet ≥ 60 %) från dag 3, när ingen annan
+  belöningsruta kommer, i stället för att hoppa upp när man går in i verkstaden dag 4 (verkstaden är reserv från dag 5).
+  Påsen i remsan har en röd prick de 72 timmar erbjudandet gäller. Priset är oförändrat ($2.99).

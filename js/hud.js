@@ -3,6 +3,8 @@
 import { ui, txt, meter, btn, fit, ICONS, INK, GOLD, PAPER, WOOD_TXT, BIG, SMALL } from './ui.js';
 import { stageOf, stageReady, bookCount, bookTotal } from './state.js';
 import { CLAY_PACK, CLAY_PRICE } from './data.js';
+import { dot } from './ui.js';
+import { owns } from './kop.js';
 import { t } from './i18n.js';
 
 export const HUD_H = 18;
@@ -43,6 +45,8 @@ export function drawHud(ctx, s, G, { pause = false } = {}) {
   } else meter(ctx, x + 1, 11, 110, 3, g.book);
   ui.add('hud:shop', 338, 0, 25, 22); ui.add(pause ? 'hud:pause' : 'hud:gear', 363, 0, 21, 22);   // u2: större tryckytor
   btn(ctx, 'hud:shop', 344, 1, 19, 15, '', { style: 'paper', icon: ICONS.bag });
+  // p5: påsen får ett märke så länge startpaketet erbjuds (72 timmar)
+  if (s.starterOffered && Date.now() - s.starterOffered < 72 * 3600000 && !owns('starter') && !owns('keys')) dot(ctx, 360, 0, performance.now() / 1000);
   btn(ctx, pause ? 'hud:pause' : 'hud:gear', 364, 1, 19, 15, '', { style: pause ? 'wood' : 'paper', icon: pause ? ICONS.pause : ICONS.gear });
 }
 export function hudClick(G, r) {

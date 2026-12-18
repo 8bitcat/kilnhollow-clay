@@ -13,6 +13,7 @@ import { orderText } from './verkstad.js';
 import { play, music } from '../sound.js';
 import { t } from '../i18n.js';
 import { guideActive, guideFinish } from '../guide.js';
+import { owns } from '../kop.js';
 import { hasEvent, onDeliver, snow, ev, EV_GOAL, finalName } from '../handelse.js';
 
 const THANKS = ['Tack! Precis som jag ville ha den.', 'Så fin! Den får stå i fönstret.', 'Underbart, tack ska du ha!', 'Vilken glans! Tack!', 'Perfekt till kalaset!'];
@@ -77,6 +78,11 @@ export function makeTorg(G) {
         if (lines[1]) extras.push({ text: lines[1], glaze: evr.final || null, snow: !evr.final });
       } else setTimeout(() => G.menus.show('reward', { title: t('Vinteruppdraget klart!'), lines, glaze: evr.final || null }), res.unlocked ? 2600 : 900);
       if (evr.final || evr.finalKr) { G.st8('vinter_klar'); G.happy('vinter'); }
+    }
+    // p5: startpaketet efter en lyckad leverans dag 3–4 (förut hoppade det upp när man gick in i verkstaden dag 4)
+    if (!last && s.day >= 3 && pot.q >= 0.6 && !s.starterOffered && !owns('starter') && !owns('keys') && !res.unlocked && !evr) {
+      s.starterOffered = Date.now();
+      setTimeout(() => { if (!G.menus.open && G.scene?.name === 'torg') G.menus.show('offer', { k: 'starter' }); }, 1800);
     }
     G.persist();
     if (last) setTimeout(() => { summary = { ...endDay(s), extras }; G.persist(); play('niva'); G.happy('dag'); G.st8('dag_' + Math.min(summary.day, 7)); }, 2000);
