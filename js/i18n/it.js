@@ -265,6 +265,7 @@ export default {
     "Dag {0} av {1}": "Giorno {0} di {1}",
     "Vinteruppdraget klart!": "Sfida d'inverno vinta!",
     "Vinteruppdraget klart i dag!": "Sfida d'inverno vinta oggi!",
-    "Vinteruppdrag: {0}/{1} krukor": "Sfida d'inverno: {0}/{1} vasi"
+    "Vinteruppdrag: {0}/{1} krukor": "Sfida d'inverno: {0}/{1} vasi",
+    "Forma om": "Rifai"
   }
 };

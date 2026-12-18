@@ -265,6 +265,7 @@ export default {
     "Dag {0} av {1}": "Dia {0} de {1}",
     "Vinteruppdraget klart!": "Missão cumprida!",
     "Vinteruppdraget klart i dag!": "Missão de inverno cumprida hoje!",
-    "Vinteruppdrag: {0}/{1} krukor": "Missão de inverno: {0}/{1} peças"
+    "Vinteruppdrag: {0}/{1} krukor": "Missão de inverno: {0}/{1} peças",
+    "Forma om": "Refazer"
   }
 };

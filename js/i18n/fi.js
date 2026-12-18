@@ -265,6 +265,7 @@ export default {
     "Dag {0} av {1}": "Päivä {0}/{1}",
     "Vinteruppdraget klart!": "Talvitehtävä tehty!",
     "Vinteruppdraget klart i dag!": "Talvitehtävä tehty tänään!",
-    "Vinteruppdrag: {0}/{1} krukor": "Talvitehtävä: {0}/{1} ruukkua"
+    "Vinteruppdrag: {0}/{1} krukor": "Talvitehtävä: {0}/{1} ruukkua",
+    "Forma om": "Uudelleen"
   }
 };

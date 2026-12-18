@@ -24,24 +24,35 @@ export function makeDreja(G) {
   loop('drej', 0.32);
 
   function rowAt(y) { return (BASE - y) / (RH * SC) - 0.5; }
+  // målformens radie på en höjd mellan två rader
+  function targetAt(row) {
+    const r = Math.max(0, Math.min(f.rows - 1, row)), i0 = Math.floor(r), i1 = Math.min(f.rows - 1, i0 + 1);
+    return target[i0] + (target[i1] - target[i0]) * (r - i0);
+  }
+  // Rapporten 18 dec (m1): förut drogs alla grannrader mot fingrets radie, så krukans kurva plattades till och ingen form
+  // kunde nå tre stjärnor (bäst 49–84 %). Nu går varje rad mot sitt eget mål plus fingrets avvikelse från linjen där
+  // fingret är: följer man linjen exakt blir krukan exakt, och 100 % går att nå.
   function shape(dt) {
     if (!touch) return;
-    const row = rowAt(touch.y), rad = Math.min(1, Math.max(0.14, Math.abs(touch.x - CX) / (HW * SC)));
+    const row = rowAt(touch.y), rad = Math.min(1, Math.max(0.05, Math.abs(touch.x - CX) / (HW * SC)));
     if (row < -1.5 || row > f.rows + 1.5) return;
+    const off = rad - targetAt(row);
     let moved = 0;
     for (let i = 0; i < prof.length; i++) {
       const w = Math.exp(-((i - row) ** 2) / (2 * 1.15 ** 2));
       if (w < 0.02) continue;
-      const k = Math.min(1, dt * 9 * w), d = (rad - prof[i]) * k;
+      const goal = Math.max(0.05, Math.min(1, target[i] + off));
+      const k = Math.min(1, dt * 9 * w), d = (goal - prof[i]) * k;
       prof[i] += d; moved += Math.abs(d);
     }
     worked += moved;
     if (moved > 0.002) spin = Math.min(1, spin + dt * 4);
   }
   function smooth(dt) {
-    // våt lera: ojämnheter jämnar ut sig lite, och den yttersta raden följer sin granne
-    const k = Math.min(1, dt * 0.8), p = prof.slice();
-    for (let i = 1; i < p.length - 1; i++) prof[i] += ((p[i - 1] + p[i + 1]) / 2 - p[i]) * k * 0.5;
+    // våt lera: ojämnheter jämnar ut sig lite. Det är avvikelsen från målformen som jämnas ut, inte formen själv,
+    // annars drar utjämningen bort krukans kurva (m1)
+    const k = Math.min(1, dt * 0.8), dv = prof.map((x, i) => x - target[i]);
+    for (let i = 1; i < dv.length - 1; i++) prof[i] += ((dv[i - 1] + dv[i + 1]) / 2 - dv[i]) * k * 0.5;
   }
   const quality = () => throwQuality(prof, target);
   function done() {
@@ -49,6 +60,7 @@ export function makeDreja(G) {
     const q = quality();
     work.pot.prof = prof.map((x) => Math.round(x * 100) / 100);
     work.pot.qThrow = q;
+    s.throwDemo = (s.throwDemo || 0) + 1;   // fingret som visar (u3) syns de tre första gångerna
     G.st8(s.fires === 0 ? 'dreja_forsta' : 'dreja');
     loop('drej', 0); play('ok');
     G.persist();
@@ -82,6 +94,14 @@ export function makeDreja(G) {
         const r = (target[i0] + (target[i1] - target[i0]) * Math.max(0, Math.min(1, row - i0))) * HW * SC;
         ctx.fillRect(Math.round(CX - r) - 1, BASE - y, 2, 1); ctx.fillRect(Math.round(CX + r) - 1, BASE - y, 2, 1);
       }
+      // u3: de tre första gångerna drar ett finger längs linjen tills spelaren själv börjar forma
+      if (!touch && worked < 0.05 && (s.throwDemo || 0) < 3) {
+        const ph = (tm % 2.6) / 2.2;
+        if (ph <= 1) {
+          const h = f.rows * RH * SC, y = ph * h, row = y / (RH * SC) - 0.5, r = targetAt(row) * HW * SC;
+          ctx.drawImage(ICONS.peka, Math.round(CX + r) - 1, Math.round(BASE - y) - 1);
+        }
+      }
       // fingret
       if (touch) { ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillRect(touch.x - 2, touch.y - 2, 5, 5); ctx.fillStyle = INK; ctx.fillRect(touch.x, touch.y, 1, 1); }
       // panelen till höger: beställningen, likheten och knapparna
@@ -100,7 +120,7 @@ export function makeDreja(G) {
       meter(ctx, px + 8, py + 62, 102, 5, q, { col: q >= 0.85 ? '#67a63e' : q >= 0.6 ? '#f6d050' : '#e8604c' });
       drawStars(ctx, px + 8, py + 72, starsFor(q));
       btn(ctx, 'klar', px + 8, py + 88, 102, 24, t('Klar'), { style: 'main', font: BIG, icon: ICONS.check });
-      btn(ctx, 'om', px + 8, py + 116, 49, 16, t('Om'), { style: 'clay', font: SMALL });
+      btn(ctx, 'om', px + 8, py + 116, 49, 16, t('Forma om'), { style: 'clay', font: SMALL });
       btn(ctx, 'tillbaka', px + 61, py + 116, 49, 16, t('Tillbaka'), { style: 'wood', font: SMALL, icon: ICONS.back });
       txt(ctx, t('{0} lera', f.clay), px + 8, py + 139, INK_SOFT);
       const h0 = hint(s, 'dreja');

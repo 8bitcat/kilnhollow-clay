@@ -250,6 +250,7 @@ const IC = {
   row: [['aaaaaa', 'bbbbbb'], { a: VAT[1], b: VAT[3] }],
   bucket: [['.a..a.', '.aaaa.', 'bccccd', 'beeeed', '.dddd.'], { a: STEN[2], b: STEN[0], c: VAT[1], e: STEN[1], d: STEN[3] }],
   eraser: [['..aab', '.aabb', 'ccbb.', 'cdb..'], { a: PINK[0], b: PINK[2], c: VITT[0], d: VITT[2] }],
+  peka: [['..a.....', '.aab....', '.aab....', '.aabaa..', '.aabaab.', 'aaaaaaab', 'aaaaaaab', '.aaaaab.', '..aaabb.', '...bbb..'], { a: 0xffe0c0, b: 0xd8986e }],   // pekfingret (guiden, drejskivan)
   hand: [['..a.a..', '.aaaa.a', '.aaaaaa', '.aaaaab', '.aaaab.', '..abb..'], { a: 0xffe0c0, b: 0xd8986e }],
   music: [['..aaa', '..a.a', '..a.a', 'aaa.a', 'aaa..'], { a: TRA[3] }],
   snow: [['..a..', 'a.b.a', '.bab.', 'abcba', '.bab.', 'a.b.a', '..a..'], { a: VAT[1], b: 0xc8e0ec, c: VITT[0] }],

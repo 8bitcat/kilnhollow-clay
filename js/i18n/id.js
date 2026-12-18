@@ -252,6 +252,7 @@ export default {
     "Dag {0} av {1}": "Hari {0} dari {1}",
     "Vinteruppdraget klart!": "Misi musim dingin beres!",
     "Vinteruppdraget klart i dag!": "Misi musim dingin hari ini selesai!",
-    "Vinteruppdrag: {0}/{1} krukor": "Misi musim dingin: {0}/{1} gerabah"
+    "Vinteruppdrag: {0}/{1} krukor": "Misi musim dingin: {0}/{1} gerabah",
+    "Forma om": "Ulangi"
   }
 };

@@ -265,6 +265,7 @@ export default {
     "Dag {0} av {1}": "Den {0} z {1}",
     "Vinteruppdraget klart!": "Zimní úkol splněn!",
     "Vinteruppdraget klart i dag!": "Zimní úkol pro dnešek splněn!",
-    "Vinteruppdrag: {0}/{1} krukor": "Zimní úkol: {0}/{1} nádoby"
+    "Vinteruppdrag: {0}/{1} krukor": "Zimní úkol: {0}/{1} nádoby",
+    "Forma om": "Znovu"
   }
 };

@@ -252,6 +252,7 @@ export default {
     "Dag {0} av {1}": "Gün {0}/{1}",
     "Vinteruppdraget klart!": "Kış görevi tamam!",
     "Vinteruppdraget klart i dag!": "Bugünkü kış görevi tamam!",
-    "Vinteruppdrag: {0}/{1} krukor": "Kış görevi: {0}/{1} çömlek"
+    "Vinteruppdrag: {0}/{1} krukor": "Kış görevi: {0}/{1} çömlek",
+    "Forma om": "Yeniden"
   }
 };

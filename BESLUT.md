@@ -50,3 +50,8 @@
 - 2026-12-18 p1 In-App Event «Vintermarknaden» (6849233654) skapad på 15 språk med kort och sida, inskickad till App Review
   (inskick 00648915…, WAITING_FOR_REVIEW). Apple kräver en djuplänk och 1.0 saknar URL-schema → länken är appens App Store-sida
   (rekommenderat val). badge/priority/purpose måste PATCH:as för sig, annars sparas de inte (verktyget rättat). Byt länk till kilnclay:// i 1.1.
+- 2026-12-18 m1 Drejningen: varje lerrad går mot sitt eget mål plus fingrets avvikelse, och utjämningen jämnar bara ut
+  avvikelsen. Exakt finger ger 100 % på alla sex former (förut bäst 49–84 %, ingen kunde ge tre stjärnor); 3 punkter fel
+  ger 63 %. Prov: node tools/dreja-prov.mjs.
+- 2026-12-18 u3 Drejskivan: «Om» heter «Forma om» (egen text: översättningarna av «Börja om» fick inte plats på 49 punkter),
+  och ett pekfinger (ny ikon `peka`) drar längs linjen de tre första drejningarna tills spelaren börjar forma.

@@ -155,4 +155,5 @@ export const EN = {
   '{0} dagar ger glasyren {1}': '{0} days give the {1} glaze', 'Dag {0} av {1}': 'Day {0} of {1}',
   'Vinteruppdraget klart!': 'Winter task done!', 'Vinteruppdraget klart i dag!': 'Winter task done for today!',
   'Vinteruppdrag: {0}/{1} krukor': 'Winter task: {0}/{1} pots',
+  'Forma om': 'Reshape',
 };

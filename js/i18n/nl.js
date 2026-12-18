@@ -265,6 +265,7 @@ export default {
     "Dag {0} av {1}": "Dag {0} van {1}",
     "Vinteruppdraget klart!": "Winteropdracht klaar!",
     "Vinteruppdraget klart i dag!": "Winteropdracht klaar vandaag!",
-    "Vinteruppdrag: {0}/{1} krukor": "Winteropdracht: {0}/{1} potten"
+    "Vinteruppdrag: {0}/{1} krukor": "Winteropdracht: {0}/{1} potten",
+    "Forma om": "Opnieuw"
   }
 };

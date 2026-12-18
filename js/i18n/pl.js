@@ -252,6 +252,7 @@ export default {
     "Dag {0} av {1}": "Dzień {0} z {1}",
     "Vinteruppdraget klart!": "Zimowe zadanie wykonane!",
     "Vinteruppdraget klart i dag!": "Zimowe zadanie na dziś wykonane!",
-    "Vinteruppdrag: {0}/{1} krukor": "Zimowe zadanie: {0}/{1} szt."
+    "Vinteruppdrag: {0}/{1} krukor": "Zimowe zadanie: {0}/{1} szt.",
+    "Forma om": "Od nowa"
   }
 };
