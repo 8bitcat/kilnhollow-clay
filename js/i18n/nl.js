@@ -300,6 +300,8 @@ export default {
     "Pip drejade {0} skålar": "Pip draaide {0} kommen",
     "Galleriet gav {0} mynt": "De galerie bracht {0} munten op",
     "Dagens gåva väntar": "Het cadeau van vandaag wacht",
-    "Hämta {0} mynt": "{0} munten ophalen"
+    "Hämta {0} mynt": "{0} munten ophalen",
+    "Brådskande! Dubbla mynt om {0} får krukan inom 10 minuter.": "Haast! Dubbele munten als {0} de pot binnen 10 minuten krijgt.",
+    "I tid! x2": "Op tijd! x2"
   }
 };

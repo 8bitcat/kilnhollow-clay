@@ -300,6 +300,8 @@ export default {
     "Pip drejade {0} skålar": "Pip a tourné {0} bols",
     "Galleriet gav {0} mynt": "La galerie a rapporté {0} pièces",
     "Dagens gåva väntar": "Le cadeau du jour t'attend",
-    "Hämta {0} mynt": "Prendre {0} pièces"
+    "Hämta {0} mynt": "Prendre {0} pièces",
+    "Brådskande! Dubbla mynt om {0} får krukan inom 10 minuter.": "Urgent ! Pièces doublées si {0} reçoit le pot en 10 minutes.",
+    "I tid! x2": "À temps ! x2"
   }
 };

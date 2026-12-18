@@ -300,6 +300,8 @@ export default {
     "Pip drejade {0} skålar": "Pip dreijasi {0} kulhoa",
     "Galleriet gav {0} mynt": "Galleria tuotti {0} kolikkoa",
     "Dagens gåva väntar": "Päivän lahja odottaa",
-    "Hämta {0} mynt": "Nouda {0} kolikkoa"
+    "Hämta {0} mynt": "Nouda {0} kolikkoa",
+    "Brådskande! Dubbla mynt om {0} får krukan inom 10 minuter.": "Kiire! Tuplakolikot, jos {0} saa ruukun 10 minuutissa.",
+    "I tid! x2": "Ajoissa! x2"
   }
 };

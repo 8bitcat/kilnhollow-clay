@@ -287,6 +287,8 @@ export default {
     "Pip drejade {0} skålar": "Pip {0} kase yaptı",
     "Galleriet gav {0} mynt": "Galeri {0} para kazandı",
     "Dagens gåva väntar": "Günün hediyesi bekliyor",
-    "Hämta {0} mynt": "{0} para al"
+    "Hämta {0} mynt": "{0} para al",
+    "Brådskande! Dubbla mynt om {0} får krukan inom 10 minuter.": "Acil! {0} çömleği 10 dakika içinde alırsa çift para.",
+    "I tid! x2": "Zamanında! x2"
   }
 };

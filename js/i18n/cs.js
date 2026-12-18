@@ -300,6 +300,8 @@ export default {
     "Pip drejade {0} skålar": "Pip vytočil misek: {0}",
     "Galleriet gav {0} mynt": "Galerie vydělala mincí: {0}",
     "Dagens gåva väntar": "Dárek dne čeká",
-    "Hämta {0} mynt": "Vybrat mince: {0}"
+    "Hämta {0} mynt": "Vybrat mince: {0}",
+    "Brådskande! Dubbla mynt om {0} får krukan inom 10 minuter.": "Spěchá! Dvojité mince, když {0} dostane nádobu do 10 minut.",
+    "I tid! x2": "Včas! x2"
   }
 };

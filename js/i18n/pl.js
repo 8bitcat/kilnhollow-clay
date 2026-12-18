@@ -287,6 +287,8 @@ export default {
     "Pip drejade {0} skålar": "Pip utoczył misy: {0}",
     "Galleriet gav {0} mynt": "Galeria zarobiła monet: {0}",
     "Dagens gåva väntar": "Prezent dnia czeka",
-    "Hämta {0} mynt": "Odbierz monety: {0}"
+    "Hämta {0} mynt": "Odbierz monety: {0}",
+    "Brådskande! Dubbla mynt om {0} får krukan inom 10 minuter.": "Pilne! Podwójne monety, jeśli {0} dostanie naczynie w 10 minut.",
+    "I tid! x2": "Na czas! x2"
   }
 };

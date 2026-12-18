@@ -148,16 +148,23 @@ export function topUpOrders(s, now = Date.now()) {
     const special = s.tut >= 99 && s.specialDay !== dayKey(now) && !s.orders.some((o) => o.special);
     if (special) s.specialDay = dayKey(now);
     s.orders.push(makeOrder(s, r, special));
+    // s5 (rapporten 18 dec): ibland är en beställning brådskande – dubbla mynt om krukan lämnas inom 10 minuter
+    if (!special && s.tut >= 99 && s.day >= 3 && !s.orders.some((o) => o.rush) && r() < RUSH_CHANCE) s.orders[s.orders.length - 1].rush = now + RUSH_MS;
     added++;
   }
   return added;
 }
+
+export const RUSH_MS = 10 * 60000, RUSH_CHANCE = 0.22;
+export const rushLeft = (o, now = Date.now()) => (o?.rush ? Math.max(0, o.rush - now) : 0);
+export const clock = (ms) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
 
 // ---------- ugnen ----------
 // tar bort brända krukor ur ugnen till hyllan (så långt hyllan räcker), Pips skålar och galleriets mynt.
 // Körs varje bildruta och när appen kommer tillbaka. → { fired: antal nya på hyllan, pip: antal skålar }
 export function tick(s, now = Date.now()) {
   let fired = 0, pip = 0;
+  for (const o of s.orders) if (o.rush && now >= o.rush) delete o.rush;   // s5: för sent – vanligt pris igen
   while (s.kiln.length < kilnSlots(s)) s.kiln.push(null);
   for (let i = 0; i < s.kiln.length; i++) {
     const k = s.kiln[i];
@@ -247,6 +254,8 @@ export function deliver(s, orderIx, shelfIx) {
   const o = s.orders[orderIx], pot = s.shelf[shelfIx];
   if (!o || !pot || !potFits(pot, o)) return null;
   const pr = priceOf(pot, o.special);
+  pr.rush = rushLeft(o) > 0;
+  if (pr.rush) { pr.coins *= 2; pr.tip *= 2; }
   s.coins += pr.coins; s.stars += pr.stars; s.earned += pr.coins;
   s.dayEarn += pr.coins; s.dayStars += pr.stars;
   s.delivered += 1;

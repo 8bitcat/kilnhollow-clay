@@ -6,7 +6,7 @@ import { ui, btn, txt, tw, wrap, fit, toast, plank, note, dim, ICONS, INK, INK_S
 import { marketBg, drawStall, drawAt, drawStanding, villagerSprite, animalSprite, bubble, selout, PAL, stars as drawStars } from '../art.js';
 import { potSprite, miniPot } from '../pottery.js';
 import { VILLAGER, GLAZE, FORM, CLAY_PACK, CLAY_PRICE } from '../data.js';
-import { bestFor, deliver, sellRest, potFits, endDay, priceOf, buyClay, shelfCap } from '../state.js';
+import { bestFor, deliver, sellRest, potFits, endDay, priceOf, buyClay, shelfCap, rushLeft, clock } from '../state.js';
 import { drawHud, hudClick } from '../hud.js';
 import { hint, drawClemmie } from '../clemmie.js';
 import { orderText } from './verkstad.js';
@@ -46,6 +46,7 @@ export function makeTorg(G) {
     fx.push({ pot, x: 112 + (j % 8) * 20, y: 150, tx: vx, ty: sp.y - 26, t: 0 });
     fx.push({ text: '+' + res.coins, col: '#fff0a0', x: vx + 2, y: sp.y - 66, t: -0.45, icon: ICONS.coin });
     fx.push({ text: '+' + res.stars, col: '#ffe070', x: vx + 2, y: sp.y - 77, t: -0.55, icon: ICONS.star });
+    if (res.rush) { fx.push({ text: t('I tid! x2'), col: '#ffb070', x: vx + 2, y: sp.y - 88, t: -0.65 }); G.st8('bradskande_klar'); }   // s5
     // a4: mynten och stjärnorna flyger till remsan, som räknar upp och studsar när de kommer fram
     G.hudLag.coins += res.coins; G.hudLag.stars += res.stars;
     const nc = Math.min(6, Math.max(2, Math.round(res.coins / 6))), ns = Math.min(4, Math.max(1, res.stars));
@@ -145,6 +146,8 @@ export function makeTorg(G) {
         ctx.drawImage(ic, bx + ((iw - ic.width) >> 1), by);
         txt(ctx, nm, bx + (iw >> 1), by + ic.height + 1, '#5a3a26', { align: 'center' });
         if (sp.o.special) ctx.drawImage(ICONS.star, bx - 8, by - 6);
+        const rush = rushLeft(sp.o);
+        if (rush) { const m = 'x2 ' + clock(rush), mw = tw(m) + 6; ctx.fillStyle = '#c0463a'; ctx.fillRect(bx + (iw >> 1) - (mw >> 1), by - 12, mw, 8); txt(ctx, m, bx + (iw >> 1), by - 11, '#fff8ec', { align: 'center' }); }   // s5
         if (bestFor(s, sp.o) >= 0 && ((tm * 2) | 0) % 2) ctx.drawImage(ICONS.check, sp.x + 9, sp.y - img.height - 4);
       }
       // lerhandlaren Olle till höger

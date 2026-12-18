@@ -300,6 +300,8 @@ export default {
     "Pip drejade {0} skålar": "Pip drejede {0} skåle",
     "Galleriet gav {0} mynt": "Galleriet gav {0} mønter",
     "Dagens gåva väntar": "Dagens gave venter",
-    "Hämta {0} mynt": "Hent {0} mønter"
+    "Hämta {0} mynt": "Hent {0} mønter",
+    "Brådskande! Dubbla mynt om {0} får krukan inom 10 minuter.": "Haster! Dobbelte mønter, hvis {0} får krukken inden for 10 minutter.",
+    "I tid! x2": "I tide! x2"
   }
 };

@@ -287,6 +287,8 @@ export default {
     "Pip drejade {0} skålar": "Pip membuat {0} mangkuk",
     "Galleriet gav {0} mynt": "Galeri menghasilkan {0} koin",
     "Dagens gåva väntar": "Hadiah hari ini menunggu",
-    "Hämta {0} mynt": "Ambil {0} koin"
+    "Hämta {0} mynt": "Ambil {0} koin",
+    "Brådskande! Dubbla mynt om {0} får krukan inom 10 minuter.": "Mendesak! Koin ganda jika {0} menerima pot dalam 10 menit.",
+    "I tid! x2": "Tepat waktu! x2"
   }
 };

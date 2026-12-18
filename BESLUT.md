@@ -107,3 +107,7 @@
   eller torget en ruta med krukorna som blev klara i ugnen (på en liten hylla), krukor som väntar för att hyllan är full,
   Pips skålar, galleriets mynt och dagens gåva. «Hämta N mynt»/«Fortsätt» hämtar galleriet, «Dagens gåva» öppnar gåvan.
   Visas inte under guiden. Händelsen `valkommen` i statistiken.
+- 2026-12-18 s5 Brådskande beställningar: från dag 3 blir en ny beställning brådskande med 22 % chans (högst en åt
+  gången, aldrig dagens special). Lappen blir orange med nedräkning och «x2», bybon på torget får en röd skylt
+  «x2 9:39», och leverans i tid ger dubbla mynt («I tid! x2»). Efter 10 minuter blir den en vanlig beställning.
+  Händelserna `bradskande_ny` och `bradskande_klar`.

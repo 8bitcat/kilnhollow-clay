@@ -6,7 +6,7 @@ import { ui, btn, txt, tw, wrap, fit, note, meter, plank, board, band, dim, dot,
 import { workshopBg, drawWheel, kilnBg, kilnDoor, shelfBoard, drawAt, drawStanding, shadow, villagerSprite, pipSprite, stars as drawStars, PAL } from '../art.js';
 import { potSprite, miniPot } from '../pottery.js';
 import { FORMS, FORM, GLAZE, VILLAGER, STAGES } from '../data.js';
-import { stageOf, stageN, kilnSlots, shelfCap, fireSecs, formOpen, startPot, kilnFree, loadKiln, tick, bestFor, stageReady, needsCredit, takeCredit, bookBonus, galleryOpen, galleryPending, galleryFull, nextReady } from '../state.js';
+import { stageOf, stageN, kilnSlots, shelfCap, fireSecs, formOpen, startPot, kilnFree, loadKiln, tick, bestFor, stageReady, needsCredit, takeCredit, bookBonus, galleryOpen, galleryPending, galleryFull, nextReady, rushLeft, clock } from '../state.js';
 import { owns } from '../kop.js';
 import { drawHud, hudClick, HUD_H } from '../hud.js';
 import { hint, drawClemmie } from '../clemmie.js';
@@ -92,7 +92,7 @@ export function makeVerkstad(G, opts = {}) {
     G.seenOrders = G.seenOrders || new Set();
     let queue = 0;
     s.orders.forEach((o, i) => {
-      if (!G.seenOrders.has(o.id)) { G.seenOrders.add(o.id); appear[o.id] = tm + 0.15 + queue++ * 0.22; }
+      if (!G.seenOrders.has(o.id)) { G.seenOrders.add(o.id); appear[o.id] = tm + 0.15 + queue++ * 0.22; if (rushLeft(o) > 0) { say(t('Brådskande! Dubbla mynt om {0} får krukan inom 10 minuter.', t(VILLAGER[o.who].name))); G.st8('bradskande_ny'); } }
       const k = appear[o.id] == null ? 1 : Math.max(0, Math.min(1, (tm - appear[o.id]) / 0.3));
       if (appear[o.id] != null && k >= 1) { delete appear[o.id]; play('tick'); }
       const x = 10, y = 39 + i * 26, w = 100, h = 24, id = 'order:' + i;
@@ -100,12 +100,14 @@ export function makeVerkstad(G, opts = {}) {
       if (tm < (appear[o.id] ?? 0)) return;
       const d = (ui.pressed === id ? 1 : 0) - Math.round((1 - k) * (1 - k) * 18), ready = bestFor(s, o) >= 0;
       const dx = ui.pressed === id ? 1 : 0;
-      note(ctx, x + dx, y + d, w, h, { tint: o.special ? 0xfff0a0 : ready ? 0xd8f0b8 : 0xf2e0b8, pinCol: o.special ? '#f6d050' : '#c23e3a', pin: k >= 1 });
+      const rush = rushLeft(o);
+      note(ctx, x + dx, y + d, w, h, { tint: o.special ? 0xfff0a0 : ready ? 0xd8f0b8 : rush ? 0xffd8b8 : 0xf2e0b8, pinCol: o.special ? '#f6d050' : rush ? '#e07a20' : '#c23e3a', pin: k >= 1 });
       const v = VILLAGER[o.who];
       ctx.drawImage(miniPot(o.form, o.glaze, o.accent), x + 2 + dx, y + h - miniPot(o.form, o.glaze, o.accent).height - 1 + d);
       txt(ctx, fit(t(v.name), 58), x + 22 + dx, y + 3 + d, o.special ? GOLD_INK : CLAY);
       wrap(orderText(o), 74).slice(0, 2).forEach((l, j) => txt(ctx, l, x + 22 + dx, y + 10 + j * 6 + d, INK));
       if (o.special) { ctx.drawImage(ICONS.star, x + w - 11 + dx, y + 2 + d); }
+      else if (rush) { txt(ctx, clock(rush), x + w - 3 + dx, y + 3 + d, '#c0463a', { align: 'right' }); txt(ctx, 'x2', x + w - 3 + dx, y + 10 + d, '#c0463a', { align: 'right' }); }   // s5
       if (ready) ctx.drawImage(ICONS.check, x + w - 11 + dx, y + h - 9 + d);   // (guiden lyser på första lappen, js/guide.js)
     });
   }
